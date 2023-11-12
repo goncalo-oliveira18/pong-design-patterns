@@ -1,4 +1,4 @@
-package elements;
+package Pong.elements;
 
 public interface PowerStrategy {
 }

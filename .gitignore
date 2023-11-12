@@ -1,0 +1,12 @@
+## Gradle ##
+.gradle/
+gradle/
+gradlew.bat
+gradlew
+**/build/
+
+##IntelliJ
+out/
+*.iml
+.idea/
+

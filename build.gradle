@@ -12,7 +12,7 @@ repositories {
 sourceSets {
     test {
         java {
-            srcDirs = ['src/test/java', 'src/test/java/Pong']
+            srcDirs = ['src/test/java', 'src/test/java/Pong', 'src/test/java/Pong/elements']
         }
     }
 }

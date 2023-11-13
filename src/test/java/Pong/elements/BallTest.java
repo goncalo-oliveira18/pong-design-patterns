@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.*;
 
 public class BallTest {
     private Ball ball;
@@ -20,5 +21,21 @@ public class BallTest {
         assertNotNull(position);
         assertEquals(5, position.getX());
         assertEquals(10, position.getY());
+    }
+
+    @Test
+    public void testSetPosition() {
+        Ball mock_ball = mock(Ball.class);
+        mock_ball.setXDirection(5);
+        mock_ball.setXDirection(5);
+        mock_ball.setXDirection(10);
+        verify(mock_ball, times(2)).setXDirection(5);
+        verify(mock_ball, times(1)).setXDirection(10);
+
+        mock_ball.setYDirection(5);
+        mock_ball.setYDirection(5);
+        mock_ball.setYDirection(10);
+        verify(mock_ball, times(2)).setYDirection(5);
+        verify(mock_ball, times(1)).setYDirection(10);
     }
 }

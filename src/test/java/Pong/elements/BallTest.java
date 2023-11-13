@@ -38,4 +38,20 @@ public class BallTest {
         verify(mock_ball, times(2)).setYDirection(5);
         verify(mock_ball, times(1)).setYDirection(10);
     }
+
+    @Test
+    public void testMove() {
+        ball.setXDirection(1);
+        ball.setYDirection(-1);
+        ball.move();
+        assertEquals(8, ball.getPosition().getX());
+        assertEquals(7, ball.getPosition().getY());
+
+        ball.setXDirection(-1);
+        ball.setYDirection(1);
+        ball.move();
+        assertEquals(5, ball.getPosition().getX());
+        assertEquals(10, ball.getPosition().getY());
+
+    }
 }

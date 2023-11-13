@@ -6,7 +6,7 @@ import java.util.Random;
 
 public class Ball extends Element{
     Random random;
-    int speed;
+    int speed = 3;
     int x_direction;
     int y_direction;
 
@@ -20,6 +20,11 @@ public class Ball extends Element{
 
     public void setYDirection(int y_direction){
         this.y_direction = y_direction;
+    }
+
+    public void move(){
+        position.setX(position.getX() + x_direction * speed);
+        position.setY(position.getY() + y_direction * speed);
     }
     @Override
     public void draw(TextGraphics graphics) {

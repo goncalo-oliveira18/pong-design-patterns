@@ -25,6 +25,8 @@ public class Ball extends Element{
     public void setYDirection(int y_direction){
         this.y_direction = y_direction;
     }
+    public int getXDirection(){return x_direction;}
+    public int getYDirection(){return y_direction;}
 
     public Position move(){
         return new Position(position.getX() + x_direction * speed, position.getY() + y_direction * speed);

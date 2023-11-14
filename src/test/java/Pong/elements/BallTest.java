@@ -24,7 +24,7 @@ public class BallTest {
     }
 
     @Test
-    public void testSetPosition() {
+    public void testSetDirection() {
         Ball mock_ball = mock(Ball.class);
         mock_ball.setXDirection(5);
         mock_ball.setXDirection(5);
@@ -37,6 +37,21 @@ public class BallTest {
         mock_ball.setYDirection(10);
         verify(mock_ball, times(2)).setYDirection(5);
         verify(mock_ball, times(1)).setYDirection(10);
+    }
+
+    @Test
+    public void testGetDirection() {
+        ball.setXDirection(5);
+        ball.setYDirection(6);
+      
+        assertEquals(5,ball.getXDirection());
+        assertEquals(6,ball.getYDirection());
+
+        ball.setXDirection(7);
+        ball.setYDirection(8);
+
+        assertEquals(7,ball.getXDirection());
+        assertEquals(8,ball.getYDirection());
     }
 
     @Test

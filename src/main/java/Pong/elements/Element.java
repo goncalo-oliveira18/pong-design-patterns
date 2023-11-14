@@ -22,4 +22,8 @@ public abstract class Element {
     }
     public abstract void draw(TextGraphics graphics);
 
+    public boolean collision(Element two){
+        return true;
+    }
+
 }

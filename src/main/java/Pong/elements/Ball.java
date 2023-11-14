@@ -6,13 +6,15 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import java.util.Random;
 
 public class Ball extends Element{
-    Random random;
     int speed = 3;
     int x_direction;
     int y_direction;
 
     public Ball(int x, int y, int radius) {
         super(x, y, radius, radius);
+        Random random = new Random();
+        x_direction = random.nextBoolean() ? 1 : -1;
+        y_direction = random.nextBoolean() ? 1 : -1;
     }
 
     public void setXDirection(int x_direction){

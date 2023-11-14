@@ -1,5 +1,5 @@
 package Pong.elements;
 
 public interface PowerStrategy {
-    void applyPower();
+    void applyPower(Ball ball);
 }

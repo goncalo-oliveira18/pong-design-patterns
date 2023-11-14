@@ -1,8 +1,9 @@
 package Pong.elements;
 
 public class SpeedPower implements PowerStrategy{
+    private int multiplier = 2;
     @Override
-    public void applyPower() {
-
+    public void applyPower(Ball ball) {
+        ball.setSpeed(ball.getSpeed() * multiplier);
     }
 }

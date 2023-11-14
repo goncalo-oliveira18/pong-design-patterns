@@ -22,7 +22,6 @@ public class Ball extends Element{
     public void setXDirection(int x_direction){
         this.x_direction = x_direction;
     }
-
     public void setYDirection(int y_direction){
         this.y_direction = y_direction;
     }

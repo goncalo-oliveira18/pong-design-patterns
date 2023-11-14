@@ -23,7 +23,18 @@ public abstract class Element {
     public abstract void draw(TextGraphics graphics);
 
     public boolean collision(Element two){
-        return true;
+        int oneX = position.getX();
+        int oneY = position.getY();
+        int oneW = width;
+        int oneH = oneY + height;
+        int twoX = two.position.getX();
+        int twoY = two.position.getY();
+        int twoW = twoX + width;
+        int twoH = twoY + height;
+
+        if(oneW <= twoX || twoW <= oneX) return true;
+        if(oneH <= twoY || twoH <= oneY) return true;
+        return false;
     }
 
 }

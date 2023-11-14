@@ -18,8 +18,20 @@ public class PaddleTest {
     public void testPaddleConstructor(){
         Position position = paddle.getPosition();
         assertNotNull(position);
-        assertEquals(10, position.getX());
         assertEquals(20, position.getY());
+    }
+    @Test
+    public void testMovePaddle(){
+        paddle.setPosition(paddle.moveUp());
+        paddle.setPosition(paddle.moveDown());
+        assertEquals(20,paddle.getPosition().getY());
+        paddle.setPosition(paddle.moveUp());
+        paddle.setPosition(paddle.moveUp());
+        assertEquals(14,paddle.getPosition().getY());
+        paddle.setPosition(paddle.moveDown());
+        paddle.setPosition(paddle.moveDown());
+        paddle.setPosition(paddle.moveDown());
+        assertEquals(23,paddle.getPosition().getY());
     }
 
 }

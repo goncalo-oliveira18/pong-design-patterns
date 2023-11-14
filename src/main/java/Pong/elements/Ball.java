@@ -17,6 +17,8 @@ public class Ball extends Element{
         y_direction = random.nextBoolean() ? 1 : -1;
     }
 
+    public void setSpeed(int speed){this.speed = speed;}
+    public int getSpeed(){return speed;}
     public void setXDirection(int x_direction){
         this.x_direction = x_direction;
     }

@@ -57,4 +57,13 @@ public class BallTest {
         assertEquals( expectedPosition2.getY(), p2.getY());
 
     }
+
+    @Test
+    public void testSetGetSpeed() {
+        ball.setSpeed(5);
+        assertEquals(5, ball.getSpeed());
+        ball.setSpeed(7);
+        assertEquals(7, ball.getSpeed());
+
+    }
 }

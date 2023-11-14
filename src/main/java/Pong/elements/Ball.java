@@ -10,8 +10,8 @@ public class Ball extends Element{
     int x_direction;
     int y_direction;
 
-    public Ball(int x, int y, int width, int height) {
-        super(x, y, width, height);
+    public Ball(int x, int y, int radius) {
+        super(x, y, radius, radius);
     }
 
     public void setXDirection(int x_direction){

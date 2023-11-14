@@ -12,7 +12,7 @@ public class BallTest {
 
     @BeforeEach
     public void setup(){
-        ball = new Ball(5, 10, 4, 4);
+        ball = new Ball(5, 10, 4);
     }
 
     @Test

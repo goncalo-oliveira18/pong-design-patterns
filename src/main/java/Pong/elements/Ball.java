@@ -1,5 +1,6 @@
 package Pong.elements;
 
+import Pong.Position;
 import com.googlecode.lanterna.graphics.TextGraphics;
 
 import java.util.Random;
@@ -22,9 +23,8 @@ public class Ball extends Element{
         this.y_direction = y_direction;
     }
 
-    public void move(){
-        position.setX(position.getX() + x_direction * speed);
-        position.setY(position.getY() + y_direction * speed);
+    public Position move(){
+        return new Position(position.getX() + x_direction * speed, position.getY() + y_direction * speed);
     }
     @Override
     public void draw(TextGraphics graphics) {

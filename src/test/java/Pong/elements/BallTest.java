@@ -43,15 +43,18 @@ public class BallTest {
     public void testMove() {
         ball.setXDirection(1);
         ball.setYDirection(-1);
-        ball.move();
-        assertEquals(8, ball.getPosition().getX());
-        assertEquals(7, ball.getPosition().getY());
+        Position p1 = ball.move();
+        Position expectedPosition1 = new Position(8, 7);
+        assertEquals(expectedPosition1.getX(), p1.getX());
+        assertEquals(expectedPosition1.getY(), p1.getY());
+
 
         ball.setXDirection(-1);
         ball.setYDirection(1);
-        ball.move();
-        assertEquals(5, ball.getPosition().getX());
-        assertEquals(10, ball.getPosition().getY());
+        Position p2 = ball.move();
+        Position expectedPosition2 = new Position(2, 13);
+        assertEquals(expectedPosition2.getX(), p2.getX());
+        assertEquals( expectedPosition2.getY(), p2.getY());
 
     }
 }

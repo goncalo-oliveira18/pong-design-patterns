@@ -6,8 +6,8 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 public class Paddle extends Element{
     int speed=3;
 
-    public Paddle(Position position, int paddleWidth,int paddleHeight){
-        super(position.getX(), position.getY(), paddleWidth,paddleHeight );
+    public Paddle(int x,int y, int paddleWidth,int paddleHeight){
+        super(x, y, paddleWidth,paddleHeight );
 
     }
     public Position moveUp(){

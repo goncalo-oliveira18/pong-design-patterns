@@ -15,7 +15,16 @@ public class Court {
     public Court(int width,int height){
         this.width=width;
         this.height=height;
-        
+        newPaddles();
+        newBall();
+    }
+
+    public void newPaddles(){
+        this.paddle1=new Paddle(0,(height/2)-(PADDLE_HEIGHT/2),Paddle_WIDTH,PADDLE_HEIGHT);
+        this.paddle2=new Paddle(width-Paddle_WIDTH,(height/2)-(PADDLE_HEIGHT/2),Paddle_WIDTH,PADDLE_HEIGHT);
+    }
+    public void newBall(){
+        this.ball=new Ball((width/2)-(BALL_DIAMETER/2),(height/2)-(BALL_DIAMETER/2),BALL_DIAMETER);
     }
 
 }

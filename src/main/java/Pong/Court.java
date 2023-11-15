@@ -1,5 +1,23 @@
 package Pong;
 
+import Pong.elements.Ball;
+import Pong.elements.Paddle;
+
 public class Court {
+    protected Paddle paddle1;
+    private Paddle paddle2;
+    private Ball ball;
+    private int width;
+    private int height;
+    static int PADDLE_HEIGHT=8;
+    static int Paddle_WIDTH=4;
+    static int BALL_DIAMETER=2;
+    public Court(int width,int height){
+        this.width=width;
+        this.height=height;
+        this.paddle1=new Paddle(new Position(0,(height/2)-(PADDLE_HEIGHT/2)),Paddle_WIDTH,PADDLE_HEIGHT);
+        this.paddle2=new Paddle(new Position(width-Paddle_WIDTH,(height/2)-(PADDLE_HEIGHT/2)),Paddle_WIDTH,PADDLE_HEIGHT);
+        this.ball=new Ball((width/2)-(BALL_DIAMETER/2),(height/2)-(BALL_DIAMETER/2),BALL_DIAMETER);
+    }
 
 }

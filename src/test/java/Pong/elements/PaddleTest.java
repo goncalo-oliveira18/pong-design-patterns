@@ -12,7 +12,7 @@ public class PaddleTest {
     private Paddle paddle;
     @BeforeEach
     public void setUp(){
-        paddle=new Paddle(new Position(10,20),4,8);
+        paddle=new Paddle(10,20,4,8);
     }
     @Test
     public void testPaddleConstructor(){

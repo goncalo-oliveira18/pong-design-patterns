@@ -26,6 +26,12 @@ public class Court {
     public Paddle getPaddle2(){
         return paddle2;
     }
+    public void setPaddle1(Paddle paddle1){
+        this.paddle1=paddle1;
+    }
+    public void setPaddle2(Paddle paddle2){
+        this.paddle2=paddle2;
+    }
     public void newPaddles(){
         this.paddle1=new Paddle(0,(height/2)-(PADDLE_HEIGHT/2),Paddle_WIDTH,PADDLE_HEIGHT);
         this.paddle2=new Paddle(width-Paddle_WIDTH,(height/2)-(PADDLE_HEIGHT/2),Paddle_WIDTH,PADDLE_HEIGHT);
@@ -43,4 +49,17 @@ public class Court {
         }
         return true;
     }
+    public void movePaddle(Position position, int player) {
+        if (player == 1) {
+            if (canPaddleMove(position)) {
+                getPaddle1().setPosition(position);
+            }
+        } else if (player == 2) {
+            if (canPaddleMove(position)) {
+                getPaddle2().setPosition(position);
+            }
+
+        }
+    }
+
 }

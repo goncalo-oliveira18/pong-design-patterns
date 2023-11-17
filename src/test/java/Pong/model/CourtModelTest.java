@@ -1,24 +1,21 @@
-import Pong.Court;
 import Pong.Position;
-import Pong.elements.Paddle;
+import Pong.model.CourtModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-public class CourtTest {
-    private Court court;
+public class CourtModelTest {
+    private CourtModel courtModel;
     @BeforeEach
     public void setUp(){
-        court=new Court(170,50);
+        courtModel=new CourtModel(170,50);
     }
     @Test
     public void testCourtConstructor(){
-        Position paddle1Position=court.getPaddle1().getPosition();
-        Position paddle2Position=court.getPaddle2().getPosition();
+        Position paddle1Position=courtModel.getPaddle1().getPosition();
+        Position paddle2Position=courtModel.getPaddle2().getPosition();
         assertEquals(21,paddle1Position.getY());
         assertEquals(0,paddle1Position.getX());
         assertEquals(21,paddle2Position.getY());
@@ -32,12 +29,12 @@ public class CourtTest {
         Position position4=new Position(10,25);
         Position position5=new Position(20,42);
         Position position6=new Position(20,80);
-        assertFalse(court.canPaddleMove(position1));
-        assertFalse(court.canPaddleMove(position2));
-        assertTrue(court.canPaddleMove(position3));
-        assertTrue(court.canPaddleMove(position4));
-        assertTrue(court.canPaddleMove(position5));
-        assertFalse(court.canPaddleMove(position6));
+        assertFalse(courtModel.canPaddleMove(position1));
+        assertFalse(courtModel.canPaddleMove(position2));
+        assertTrue(courtModel.canPaddleMove(position3));
+        assertTrue(courtModel.canPaddleMove(position4));
+        assertTrue(courtModel.canPaddleMove(position5));
+        assertFalse(courtModel.canPaddleMove(position6));
 
     }
     /*

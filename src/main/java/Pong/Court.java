@@ -23,9 +23,7 @@ public class Court {
     public Paddle getPaddle1(){
         return paddle1;
     }
-    public Paddle getPaddle2(){
-        return paddle2;
-    }
+    public Paddle getPaddle2(){return paddle2;}
     public void setPaddle1(Paddle paddle1){
         this.paddle1=paddle1;
     }
@@ -39,7 +37,6 @@ public class Court {
     public void newBall(){
         this.ball=new Ball((width/2)-(BALL_DIAMETER/2),(height/2)-(BALL_DIAMETER/2),BALL_DIAMETER);
     }
-
 
     public boolean canPaddleMove(Position position) {
         if (position.getY()  < 0) {

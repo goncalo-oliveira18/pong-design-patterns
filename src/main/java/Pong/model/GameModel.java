@@ -10,7 +10,7 @@ public class GameModel {
     private GameState gameState;
 
     public GameModel(){
-        this.gameState = GameState.MENU;
+        //this.gameState = GameState.MENU;
 
     }
 

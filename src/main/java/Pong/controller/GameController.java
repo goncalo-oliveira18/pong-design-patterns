@@ -3,7 +3,7 @@ package Pong.controller;
 import Pong.model.GameModel;
 import Pong.view.GameView;
 
-public class GameController {
+public class GameController extends Controller{
     private GameModel model;
     private GameView view;
 

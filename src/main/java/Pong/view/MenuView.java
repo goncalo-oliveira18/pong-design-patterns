@@ -1,4 +1,4 @@
 package Pong.view;
 
-public class MenuView {
+public class MenuView extends View{
 }

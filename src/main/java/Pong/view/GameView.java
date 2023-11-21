@@ -1,4 +1,4 @@
 package Pong.view;
 
-public class GameView {
+public class GameView extends View{
 }

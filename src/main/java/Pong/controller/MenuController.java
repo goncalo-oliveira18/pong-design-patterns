@@ -1,4 +1,4 @@
 package Pong.controller;
 
-public class MenuController {
+public class MenuController extends Controller{
 }

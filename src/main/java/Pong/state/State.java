@@ -5,9 +5,9 @@ import Pong.model.Model;
 import Pong.view.View;
 
 public abstract class State {
-    private Model model;
-    private View view;
-    private Controller controller;
+    protected Model model;
+    protected View view;
+    protected Controller controller;
     public State(Model model){
         this.model=model;
         setView();

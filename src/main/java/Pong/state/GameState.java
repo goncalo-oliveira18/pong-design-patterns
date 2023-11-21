@@ -7,7 +7,8 @@ public class GameState extends State{
         super(model);
     }
     @Override
-    public void setView(){}
+    public void setView(){
+    }
 
     @Override
     public void setController() {

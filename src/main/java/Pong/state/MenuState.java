@@ -1,5 +1,6 @@
 package Pong.state;
 
+import Pong.Command;
 import Pong.model.MenuModel;
 
 public class MenuState extends State{
@@ -8,7 +9,11 @@ public class MenuState extends State{
     public void setView(){}
 
     @Override
-    public void setController() {
+    public void setController() {}
 
+    @Override
+    public Command getCommand() {
+        return null;
     }
+
 }

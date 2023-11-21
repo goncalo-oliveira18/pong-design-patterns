@@ -1,5 +1,6 @@
 package Pong.state;
 
+import Pong.Command;
 import Pong.controller.Controller;
 import Pong.model.Model;
 import Pong.view.View;
@@ -17,4 +18,5 @@ public abstract class State {
     public abstract void setView();
     public abstract void setController();
     public void update(){}
+    public abstract Command getCommand();
 }

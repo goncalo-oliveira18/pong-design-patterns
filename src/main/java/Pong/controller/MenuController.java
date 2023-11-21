@@ -23,8 +23,8 @@ public class MenuController extends Controller{
     public void processKey(){} //will invoke menuModel
     public void draw(){} //will invoke menuView
     public void upgrade(){
-       // menuModel.processKey();
-       // menuView.draw();
+       processKey();
+       draw();
     }
 
 }

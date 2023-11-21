@@ -9,9 +9,6 @@ public abstract class State {
     private View view;
     private Controller controller;
     public State(){}
-    public Controller getController(){
-        return controller;
-    }
     public abstract void setView();
     public abstract void setModel();
     public void update(){}

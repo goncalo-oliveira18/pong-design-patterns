@@ -1,4 +1,4 @@
 package Pong.state;
 
-public class GameState {
+public class GameState extends State{
 }

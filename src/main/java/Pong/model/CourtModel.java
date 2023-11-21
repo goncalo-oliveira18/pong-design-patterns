@@ -5,7 +5,7 @@ import Pong.Position;
 import Pong.elements.Ball;
 import Pong.elements.Paddle;
 
-public class CourtModel {
+public class CourtModel extends Model{
     private Paddle paddle1;
     private Paddle paddle2;
     private Ball ball;

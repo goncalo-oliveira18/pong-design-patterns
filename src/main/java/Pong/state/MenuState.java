@@ -1,4 +1,4 @@
 package Pong.state;
 
-public class MenuState {
+public class MenuState extends State{
 }

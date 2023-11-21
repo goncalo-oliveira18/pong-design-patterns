@@ -1,4 +1,4 @@
 package Pong.model;
 
-public class MenuModel {
+public class MenuModel extends Model{
 }

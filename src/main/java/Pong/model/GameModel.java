@@ -6,7 +6,7 @@ import Pong.elements.Ball;
 import Pong.elements.Paddle;
 import Pong.state.GameState;
 
-public class GameModel {
+public class GameModel extends Model{
     private GameState gameState;
 
     public GameModel(){

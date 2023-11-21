@@ -6,17 +6,12 @@ import Pong.model.Model;
 import Pong.view.View;
 
 public abstract class State {
-    protected Model model;
-    protected View view;
+    //protected Gui gui
     protected Controller controller;
-    public State(Model model){
-        this.model=model;
-        setView();
-        setController();
-
+    public State(){ //vai receber Gui gui
+        createController();
     }
-    public abstract void setView();
-    public abstract void setController();
+    public abstract void createController();
     public void update(){}
     public abstract Command getCommand();
 }

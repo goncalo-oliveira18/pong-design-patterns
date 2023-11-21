@@ -4,18 +4,14 @@ import Pong.Command;
 import Pong.model.Model;
 
 public class GameState extends State{
-    public GameState(Model model) {
-        super(model);
+    public GameState() {
+
+        //super(gui);
     }
     @Override
-    public void setView(){
-    }
-
-    @Override
-    public void setController() {
+    public void createController() {
 
     }
-
     @Override
     public Command getCommand() {
         return null;

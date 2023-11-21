@@ -1,6 +1,14 @@
 package Pong.state;
 
+import Pong.model.MenuModel;
+
 public class MenuState extends State{
+    public MenuState(MenuModel model){super(model);}
+    @Override
     public void setView(){}
-    public void setModel(){}
+
+    @Override
+    public void setController() {
+
+    }
 }

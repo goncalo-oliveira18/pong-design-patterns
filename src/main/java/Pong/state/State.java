@@ -8,8 +8,13 @@ public abstract class State {
     private Model model;
     private View view;
     private Controller controller;
-    public State(){}
+    public State(Model model){
+        this.model=model;
+        setView();
+        setController();
+
+    }
     public abstract void setView();
-    public abstract void setModel();
+    public abstract void setController();
     public void update(){}
 }

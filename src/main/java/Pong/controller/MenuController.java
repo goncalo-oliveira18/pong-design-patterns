@@ -18,7 +18,7 @@ public class MenuController extends Controller{
         menuModel = new MenuModel();
     }
     private void createView(){
-        menuView = new MenuView(Model menuModel); //vai passar Gui
+        menuView = new MenuView(menuModel); //vai passar Gui
     }
     public void processKey(){} //will invoke menuModel
     public void draw(){} //will invoke menuView

@@ -7,9 +7,15 @@ import Pong.view.CourtView;
 import Pong.view.elements.BallView;
 
 public class BallController extends ElementController{
-    BallController(Model model){
-        super(model);
+    public BallController(Model courtModel){
+        super(courtModel);
     }
+
+    @Override
+    public void execute(Game game) {
+
+    }
+
     @Override
     protected void setView(){
         view = new BallView(getModel()); //vai passar Gui

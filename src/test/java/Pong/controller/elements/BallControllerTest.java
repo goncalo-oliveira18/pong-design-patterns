@@ -38,6 +38,7 @@ public class BallControllerTest {
         when(model.getBall()).thenReturn(mock(BallModel.class));
         ballController.moveBall();
         verify(model, times(1)).getBall();
+        verifyNoMoreInteractions(model);
     }
 
 

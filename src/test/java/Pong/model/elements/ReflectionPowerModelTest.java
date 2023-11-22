@@ -1,5 +1,3 @@
-package elements;
-
 import Pong.model.elements.BallModel;
 import Pong.model.elements.ReflectionPowerModel;
 import org.junit.jupiter.api.Test;

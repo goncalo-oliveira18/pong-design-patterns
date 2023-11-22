@@ -13,6 +13,7 @@ public class BallController extends ElementController{
 
     @Override
     public void execute(Game game) {
+
     }
     @Override
     public void setView(){

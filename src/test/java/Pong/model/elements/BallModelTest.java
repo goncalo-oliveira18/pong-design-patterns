@@ -1,5 +1,3 @@
-package elements;
-
 import Pong.model.Position;
 import Pong.model.elements.BallModel;
 import org.junit.jupiter.api.BeforeEach;

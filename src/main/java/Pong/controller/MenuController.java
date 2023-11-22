@@ -8,16 +8,12 @@ import Pong.view.View;
 
 public class MenuController extends Controller{
     //private Gui gui;
-    public MenuController() {//vai receber Gui para o MenuView
-        super();
+    public MenuController(Model menuModel) {//vai receber Gui para o MenuView
+        super(menuModel);
     }
     @Override
-    protected Model createModel(){
-        return new MenuModel();
-    }
-    @Override
-    protected View createView(){
-        return new MenuView(getModel()); //vai passar Gui
+    protected void setView(){
+        view = new MenuView(getModel()); //vai passar Gui
     }
     @Override
     protected void processKey(Game game){} //will invoke menuModel, needs game to change game status

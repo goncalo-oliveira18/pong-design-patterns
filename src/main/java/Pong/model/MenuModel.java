@@ -16,7 +16,7 @@ public class MenuModel extends Model{
     }
     public void setPreviousOption(){
         currentOption--;
-        if(currentOption < 1) currentOption = 1;
+        if(currentOption < 1) currentOption = 3;
     }
 
 }

@@ -1,0 +1,2 @@
+public class MenuControllerTest {
+}

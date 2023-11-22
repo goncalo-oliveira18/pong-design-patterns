@@ -7,4 +7,5 @@ public class BallView extends ElementView{
     public BallView(CourtModel BallModel) {
         super(BallModel);
     }
+    public void draw(){}
 }

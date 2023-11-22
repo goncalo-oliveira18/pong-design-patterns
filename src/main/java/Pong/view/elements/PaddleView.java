@@ -8,4 +8,5 @@ public class PaddleView extends ElementView{
     public PaddleView(CourtModel paddleModel){
         super(paddleModel);
     }
+    public void draw(){}
 }

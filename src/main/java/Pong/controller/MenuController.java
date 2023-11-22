@@ -6,9 +6,9 @@ import Pong.model.Model;
 import Pong.view.MenuView;
 import Pong.view.View;
 
-public class MenuController extends Controller{
+public class MenuController extends Controller<MenuModel>{
     //private Gui gui;
-    public MenuController(Model menuModel) {//vai receber Gui para o MenuView
+    public MenuController(MenuModel menuModel) {//vai receber Gui para o MenuView
         super(menuModel);
     }
     @Override

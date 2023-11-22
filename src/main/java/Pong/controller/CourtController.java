@@ -8,9 +8,9 @@ import Pong.view.CourtView;
 import Pong.view.MenuView;
 import Pong.view.View;
 
-public class CourtController extends Controller{
+public class CourtController extends Controller<CourtModel>{
     //private Gui gui;
-    public CourtController(Model courtModel) {//vai receber Gui para o MenuView
+    public CourtController(CourtModel courtModel) {//vai receber Gui para o MenuView
         super(courtModel);
     }
     @Override

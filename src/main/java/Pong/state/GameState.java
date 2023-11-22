@@ -7,16 +7,16 @@ import Pong.model.CourtModel;
 import Pong.model.MenuModel;
 import Pong.model.Model;
 
-public class GameState extends State{
+public class GameState extends State<CourtModel>{
     public GameState() {
         //super(gui);
     }
     @Override
-    public Model createModel() {
+    public CourtModel createModel() {
         return new CourtModel();
     }
     @Override
-    public void createController(Model model) {
+    public void createController(CourtModel model) {
         controller = new CourtController(model);
     }
     @Override

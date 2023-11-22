@@ -6,14 +6,14 @@ import Pong.controller.Controller;
 import Pong.model.Model;
 import Pong.view.View;
 
-public abstract class State {
+public abstract class State <T> {
     //protected Gui gui
-    protected Controller controller;
+    protected Controller<T> controller;
     public State(){ //vai receber Gui gui
         createController(createModel());
     }
-    public abstract Model createModel();
-    public abstract void createController(Model model);
+    public abstract T createModel();
+    public abstract void createController(T model);
     public void update(Game game){}
     public abstract Command getCommand();
 }

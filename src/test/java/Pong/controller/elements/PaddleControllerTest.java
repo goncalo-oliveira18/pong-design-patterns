@@ -14,8 +14,7 @@ public class PaddleControllerTest {
     @BeforeEach
     public void setUp(){
         CourtModel model = Mockito.mock(CourtModel.class);
-        this.paddleController=new PaddleController(model);
-
+        paddleController=new PaddleController(model);
     }
     @Test
     public void canPaddleMoveTest() {

@@ -15,9 +15,12 @@ public class BallController extends ElementController{
     public void execute(Game game) {
     }
     @Override
-    protected void setView(){
+    public void setView(){
         view = new BallView(getModel()); //vai passar Gui
     }
     @Override
-    protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status
+    public void processKey(Game game){} //will invoke CourtModel, needs game to change game status
+    public void moveBall(){
+        model.getBall().move();
+    }
 }

@@ -21,6 +21,7 @@ public class MenuController extends Controller<MenuModel>{
 
     @Override
     public void execute(Game game) {
+        draw();
     }
 
 }

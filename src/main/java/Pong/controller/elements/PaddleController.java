@@ -16,4 +16,3 @@ public class PaddleController extends ElementController{
     @Override
     protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status
 }
-}

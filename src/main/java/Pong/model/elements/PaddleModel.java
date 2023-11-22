@@ -5,8 +5,7 @@ import Pong.model.Model;
 import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class PaddleModel extends ElementModel {
-    private Model model;
-    int speed=3;
+    private int speed=3;
 
     public PaddleModel(int x, int y, int paddleWidth, int paddleHeight){
         super(x, y, paddleWidth,paddleHeight );

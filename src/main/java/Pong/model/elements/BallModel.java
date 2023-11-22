@@ -6,9 +6,9 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import java.util.Random;
 
 public class BallModel extends ElementModel {
-    int speed = 3;
-    int x_direction;
-    int y_direction;
+    private int speed = 3;
+    private int x_direction;
+    private int y_direction;
 
     public BallModel(int x, int y, int diameter) {
         super(x, y, diameter, diameter);

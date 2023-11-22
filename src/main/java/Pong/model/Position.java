@@ -1,4 +1,4 @@
-package Pong;
+package Pong.model;
 
 public class Position {
     private int x;

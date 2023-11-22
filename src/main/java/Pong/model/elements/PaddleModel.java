@@ -1,8 +1,6 @@
 package Pong.model.elements;
 
-import Pong.Position;
-import Pong.model.Model;
-import com.googlecode.lanterna.graphics.TextGraphics;
+import Pong.model.Position;
 
 public class PaddleModel extends ElementModel {
     private int speed=3;

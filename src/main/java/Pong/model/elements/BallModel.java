@@ -1,7 +1,6 @@
 package Pong.model.elements;
 
-import Pong.Position;
-import com.googlecode.lanterna.graphics.TextGraphics;
+import Pong.model.Position;
 
 import java.util.Random;
 

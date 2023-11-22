@@ -1,5 +1,6 @@
 package Pong;
 
+import Pong.model.Position;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
 

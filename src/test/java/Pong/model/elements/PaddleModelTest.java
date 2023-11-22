@@ -1,6 +1,6 @@
 
 
-import Pong.Position;
+import Pong.model.Position;
 import Pong.model.elements.PaddleModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

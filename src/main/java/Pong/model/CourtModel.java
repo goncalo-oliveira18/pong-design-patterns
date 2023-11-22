@@ -29,6 +29,7 @@ public class CourtModel extends Model{
         this.paddle2=new PaddleModel(COURT_WIDTH-PADDLE_WIDTH,(COURT_HEIGHT/2)-(PADDLE_HEIGHT/2),PADDLE_WIDTH,PADDLE_HEIGHT);
     }
     public static int getPaddleHeight(){return PADDLE_HEIGHT;}
+    public static int getCourtHeight(){return COURT_HEIGHT;}
     public static int getPaddleWidth(){return PADDLE_WIDTH;}
     public static int getBallDiameter(){return BALL_DIAMETER;}
     public void newBall(){

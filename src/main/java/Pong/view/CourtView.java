@@ -1,13 +1,11 @@
 package Pong.view;
 
 import Pong.elements.Paddle;
+import Pong.model.Model;
 
 public class CourtView extends View{
-    private int width;
-    private int height;
-    public CourtView(int width,int height){
-
-    }
+    public CourtView(Model model){super(model);}
+    @Override
     public void draw(){
     }
 }

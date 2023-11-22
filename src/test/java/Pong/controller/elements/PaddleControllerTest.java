@@ -1,5 +1,3 @@
-
-
 import Pong.controller.elements.PaddleController;
 import Pong.model.CourtModel;
 import Pong.model.Model;

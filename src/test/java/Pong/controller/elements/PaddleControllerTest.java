@@ -6,6 +6,7 @@ import Pong.model.Model;
 import Pong.model.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -14,7 +15,8 @@ public class PaddleControllerTest {
     private PaddleController paddleController;
     @BeforeEach
     public void setUp(){
-        this.paddleController=new PaddleController(new CourtModel());
+        CourtModel model = Mockito.mock(CourtModel.class);
+        this.paddleController=new PaddleController(model);
 
     }
     @Test

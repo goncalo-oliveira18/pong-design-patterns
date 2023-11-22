@@ -12,7 +12,5 @@ public class Game {
     }
     public void setState(State state){}
     public void run(){
-
     }
-
 }

@@ -3,6 +3,10 @@ package Pong;
 import Pong.model.Position;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class Court {
     protected PaddleModel paddle1;
@@ -38,7 +42,15 @@ public class Court {
     public void newBall(){
         this.ball=new BallModel((width/2)-(BALL_DIAMETER/2),(height/2)-(BALL_DIAMETER/2),BALL_DIAMETER);
     }
+/*
+    public void draw(TextGraphics graphics)
+        int i;
+        graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
+        graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(width, height), ' ');
+        paddle1.draw(graphics,i = 1);
+        paddle2.draw(graphics,i = 2);
+        ball.draw(graphics);
+        //ball.draw(graphics);
 
-
-
+*/
 }

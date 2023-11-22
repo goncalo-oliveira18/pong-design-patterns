@@ -19,7 +19,6 @@ public class PowerBoxController extends ElementController{
     protected void processKey(Game game) {
 
     }
-
     @Override
     public void execute(Game game) {
 

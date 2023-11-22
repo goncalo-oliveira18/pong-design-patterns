@@ -13,9 +13,7 @@ public class BallController extends ElementController{
 
     @Override
     public void execute(Game game) {
-
     }
-
     @Override
     protected void setView(){
         view = new BallView(getModel()); //vai passar Gui

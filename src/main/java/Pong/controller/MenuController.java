@@ -5,6 +5,7 @@ import Pong.model.MenuModel;
 import Pong.model.Model;
 import Pong.view.MenuView;
 import Pong.view.View;
+import com.googlecode.lanterna.input.KeyType;
 
 public class MenuController extends Controller<MenuModel>{
     //private Gui gui;
@@ -20,7 +21,6 @@ public class MenuController extends Controller<MenuModel>{
 
     @Override
     public void execute(Game game) {
-
     }
 
 }

@@ -2,7 +2,7 @@ package Pong.view;
 import Pong.model.Model;
 
 public class CourtView extends View{
-    public CourtView(Model model){super(model);}
+    public CourtView(Model courtModel){super(courtModel);}
     @Override
     public void draw(){
     }

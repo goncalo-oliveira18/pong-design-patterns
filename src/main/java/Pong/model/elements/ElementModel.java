@@ -1,8 +1,9 @@
 package Pong.model.elements;
+import Pong.model.Model;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import Pong.Position;
 
-public abstract class ElementModel {
+public abstract class ElementModel extends Model {
     protected Position position;
     int width, height;
 

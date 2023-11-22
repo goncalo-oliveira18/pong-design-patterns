@@ -1,4 +1,9 @@
 package Pong.view.elements;
 
-public class BallView {
+import Pong.model.Model;
+
+public class BallView extends ElementView{
+    public BallView(Model BallModel) {
+        super(BallModel);
+    }
 }

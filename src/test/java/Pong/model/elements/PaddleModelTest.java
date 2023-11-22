@@ -1,4 +1,4 @@
-package elements;
+
 
 import Pong.Position;
 import Pong.model.elements.PaddleModel;

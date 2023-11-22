@@ -39,16 +39,6 @@ public class Court {
         this.ball=new BallModel((width/2)-(BALL_DIAMETER/2),(height/2)-(BALL_DIAMETER/2),BALL_DIAMETER);
     }
 
-    public boolean canPaddleMove(Position position) {
-        if (position.getY()  < 0) {
-            return false;
-        }
-
-        else if (position.getY() > height-PADDLE_HEIGHT) {
-            return false;
-        }
-        return true;
-    }
 
 
 }

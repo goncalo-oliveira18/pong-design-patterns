@@ -6,10 +6,10 @@ import Pong.model.Position;
 import Pong.model.Model;
 import Pong.view.elements.PaddleView;
 
-import static Pong.model.CourtModel.PADDLE_HEIGHT;
+
 
 public class PaddleController extends ElementController{
-    public PaddleController(Model courtModel){
+    public PaddleController(CourtModel courtModel){
         super(courtModel);
     }
     @Override
@@ -35,15 +35,15 @@ public class PaddleController extends ElementController{
 
         }
     }
-        public boolean canPaddleMove(Position position) {
-            if (position.getY()  < 0) {
-                return false;
-            }
-            else if (position.getY() > CourtModel.getCourtHeight() - CourtModel.getPaddleHeight()) {
-                return false;
-            }
-            return true;
+    public boolean canPaddleMove(Position position) {
+        if (position.getY()  < 0) {
+            return false;
         }
+        else if (position.getY() > CourtModel.getCourtHeight() - CourtModel.getPaddleHeight()) {
+            return false;
+        }
+        return true;
     }
 }
+
 

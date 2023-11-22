@@ -7,7 +7,7 @@ import Pong.view.CourtView;
 import Pong.view.elements.BallView;
 
 public class BallController extends ElementController{
-    public BallController(Model courtModel){
+    public BallController(CourtModel courtModel){
         super(courtModel);
     }
 

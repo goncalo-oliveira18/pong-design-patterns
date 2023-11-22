@@ -10,7 +10,7 @@ import Pong.view.View;
 
 public abstract class Controller <T> {
     protected T model;
-    protected View view;
+    protected View<T> view;
     public Controller(T model){
         this.model = model;
         setView();

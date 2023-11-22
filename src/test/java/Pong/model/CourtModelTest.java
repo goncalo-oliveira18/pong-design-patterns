@@ -21,22 +21,7 @@ public class CourtModelTest {
         assertEquals(21,paddle2Position.getY());
         assertEquals(166,paddle2Position.getX());
     }
-@Test
-    public void canPaddleMoveTest(){
-        Position position1=new Position(0,-1);
-        Position position2=new Position(0,-100);
-        Position position3=new Position(30,0);
-        Position position4=new Position(10,25);
-        Position position5=new Position(20,42);
-        Position position6=new Position(20,80);
-        assertFalse(courtModel.canPaddleMove(position1));
-        assertFalse(courtModel.canPaddleMove(position2));
-        assertTrue(courtModel.canPaddleMove(position3));
-        assertTrue(courtModel.canPaddleMove(position4));
-        assertTrue(courtModel.canPaddleMove(position5));
-        assertFalse(courtModel.canPaddleMove(position6));
 
-    }
     /*
     @Test
     public void movePaddleTest(){

@@ -48,17 +48,6 @@ public class Court {
         }
         return true;
     }
-    public void movePaddle(Position position, int player) {
-        if (player == 1) {
-            if (canPaddleMove(position)) {
-                getPaddle1().setPosition(position);
-            }
-        } else if (player == 2) {
-            if (canPaddleMove(position)) {
-                getPaddle2().setPosition(position);
-            }
 
-        }
-    }
 
 }

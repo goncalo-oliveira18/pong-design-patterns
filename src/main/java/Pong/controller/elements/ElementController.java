@@ -1,11 +1,14 @@
 package Pong.controller.elements;
 
+import Pong.Game;
 import Pong.controller.Controller;
+import Pong.model.CourtModel;
 import Pong.model.Model;
 
-public abstract class ElementController extends Controller{
-    public ElementController(Model model){
-        super(model);
+public abstract class ElementController extends Controller<CourtModel> {
+    public ElementController(CourtModel courtModel){
+        super(courtModel);
     }
+    public abstract void execute(Game game);
 
 }

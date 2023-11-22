@@ -8,21 +8,18 @@ import Pong.view.CourtView;
 import Pong.view.MenuView;
 import Pong.view.View;
 
-public abstract class Controller {
-    protected Model model;
+public abstract class Controller <T> {
+    protected T model;
     protected View view;
-    public Controller(Model model){
+    public Controller(T model){
         this.model = model;
         setView();
     }
-    protected Model getModel(){return model;}
+    protected T getModel(){return model;}
     protected abstract void setView();
     protected abstract void processKey(Game game);
     protected void draw() {
         //view.draw();
     }
-    public void upgrade(Game game){
-        processKey(game);
-        draw();
-    }
+    public abstract void execute(Game game);
 }

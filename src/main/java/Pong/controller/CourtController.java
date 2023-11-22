@@ -20,4 +20,9 @@ public class CourtController extends Controller{
     @Override
     protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status
 
+    @Override
+    public void execute(Game game) {
+
+    }
+
 }

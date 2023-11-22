@@ -5,10 +5,10 @@ public class ScoreboardModel extends Model{
     private int score2=0;
     public ScoreboardModel(){
     }
-    public void score1(){
+    public void increaseScore1(){
         score1++;
     }
-    public void score2(){
+    public void increaseScore2(){
         score2++;
     }
 }

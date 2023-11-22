@@ -10,16 +10,12 @@ import Pong.view.View;
 
 public class CourtController extends Controller{
     //private Gui gui;
-    public CourtController() {//vai receber Gui para o MenuView
-        super();
+    public CourtController(Model courtModel) {//vai receber Gui para o MenuView
+        super(courtModel);
     }
     @Override
-    protected Model createModel(){
-        return new CourtModel();
-    }
-    @Override
-    protected View createView(){
-        return new CourtView(getModel()); //vai passar Gui
+    protected void setView(){
+        view = new CourtView(getModel()); //vai passar Gui
     }
     @Override
     protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status

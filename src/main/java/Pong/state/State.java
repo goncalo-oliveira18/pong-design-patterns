@@ -10,9 +10,10 @@ public abstract class State {
     //protected Gui gui
     protected Controller controller;
     public State(){ //vai receber Gui gui
-        createController();
+        createController(createModel());
     }
-    public abstract void createController();
+    public abstract Model createModel();
+    public abstract void createController(Model model);
     public void update(Game game){}
     public abstract Command getCommand();
 }

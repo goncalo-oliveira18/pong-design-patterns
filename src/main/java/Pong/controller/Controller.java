@@ -9,15 +9,14 @@ import Pong.view.MenuView;
 import Pong.view.View;
 
 public abstract class Controller {
-    private Model model;
-    private View view;
-    public Controller(){
-        model = createModel();
-        view = createView();
+    protected Model model;
+    protected View view;
+    public Controller(Model model){
+        this.model = model;
+        setView();
     }
     protected Model getModel(){return model;}
-    protected abstract Model createModel();
-    protected abstract View createView();
+    protected abstract void setView();
     protected abstract void processKey(Game game);
     protected void draw() {
         //view.draw();

@@ -1,18 +1,18 @@
-
+package elements;
 
 import Pong.Position;
-import Pong.elements.Paddle;
+import Pong.model.elements.PaddleModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-public class PaddleTest {
-    private Paddle paddle;
+public class PaddleModelTest {
+    private PaddleModel paddle;
     @BeforeEach
     public void setUp(){
-        paddle=new Paddle(10,20,4,8);
+        paddle=new PaddleModel(10,20,4,8);
     }
     @Test
     public void testPaddleConstructor(){

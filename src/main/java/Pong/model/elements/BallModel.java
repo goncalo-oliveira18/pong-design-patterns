@@ -1,16 +1,16 @@
-package Pong.elements;
+package Pong.model.elements;
 
 import Pong.Position;
 import com.googlecode.lanterna.graphics.TextGraphics;
 
 import java.util.Random;
 
-public class Ball extends Element{
+public class BallModel extends ElementModel {
     int speed = 3;
     int x_direction;
     int y_direction;
 
-    public Ball(int x, int y, int diameter) {
+    public BallModel(int x, int y, int diameter) {
         super(x, y, diameter, diameter);
         Random random = new Random();
         x_direction = random.nextBoolean() ? 1 : -1;
@@ -31,8 +31,6 @@ public class Ball extends Element{
     public Position move(){
         return new Position(position.getX() + x_direction * speed, position.getY() + y_direction * speed);
     }
-    @Override
-    public void draw(TextGraphics graphics) {
-    }
+
 
 }

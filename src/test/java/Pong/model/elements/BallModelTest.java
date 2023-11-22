@@ -1,5 +1,7 @@
+package elements;
+
 import Pong.Position;
-import Pong.elements.Ball;
+import Pong.model.elements.BallModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -7,12 +9,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;
 
-public class BallTest {
-    private Ball ball;
+public class BallModelTest {
+    private BallModel ball;
 
     @BeforeEach
     public void setup(){
-        ball = new Ball(5, 10, 4);
+        ball = new BallModel(5, 10, 4);
     }
 
     @Test
@@ -25,7 +27,7 @@ public class BallTest {
 
     @Test
     public void testSetDirection() {
-        Ball mock_ball = mock(Ball.class);
+        BallModel mock_ball = mock(BallModel.class);
         mock_ball.setXDirection(5);
         mock_ball.setXDirection(5);
         mock_ball.setXDirection(10);

@@ -1,7 +1,5 @@
 package Pong;
 
-import Pong.elements.Ball;
-import Pong.elements.Paddle;
 import Pong.state.State;
 
 public class Game {

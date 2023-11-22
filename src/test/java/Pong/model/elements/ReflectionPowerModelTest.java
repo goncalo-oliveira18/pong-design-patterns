@@ -1,14 +1,16 @@
-import Pong.elements.Ball;
-import Pong.elements.ReflectionPower;
+package elements;
+
+import Pong.model.elements.BallModel;
+import Pong.model.elements.ReflectionPowerModel;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import org.mockito.Mockito;
-public class ReflectionPowerTest {
+public class ReflectionPowerModelTest {
 
-    ReflectionPower reflectionPower = new ReflectionPower();
+    ReflectionPowerModel reflectionPower = new ReflectionPowerModel();
     @Test
     public void testApplyPower(){
-        Ball ball = Mockito.mock(Ball.class);
+        BallModel ball = Mockito.mock(BallModel.class);
         Mockito.when(ball.getXDirection()).thenReturn(1);
         Mockito.when(ball.getYDirection()).thenReturn(1);
         reflectionPower.applyPower(ball);

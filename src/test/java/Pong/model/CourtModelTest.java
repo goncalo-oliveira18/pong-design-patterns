@@ -10,7 +10,7 @@ public class CourtModelTest {
     private CourtModel courtModel;
     @BeforeEach
     public void setUp(){
-        courtModel=new CourtModel(170,50);
+        courtModel=new CourtModel();
     }
     @Test
     public void testCourtConstructor(){

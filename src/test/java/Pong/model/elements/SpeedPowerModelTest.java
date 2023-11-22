@@ -1,13 +1,15 @@
-import Pong.elements.Ball;
-import Pong.elements.SpeedPower;
+package elements;
+
+import Pong.model.elements.BallModel;
+import Pong.model.elements.SpeedPowerModel;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import org.mockito.Mockito;
-public class SpeedPowerTest {
-    SpeedPower speedPower = new SpeedPower();
+public class SpeedPowerModelTest {
+    SpeedPowerModel speedPower = new SpeedPowerModel();
     @Test
     public void testApplyPower(){
-        Ball ball = Mockito.mock(Ball.class);
+        BallModel ball = Mockito.mock(BallModel.class);
         Mockito.when(ball.getSpeed()).thenReturn(3);
         speedPower.applyPower(ball);
         verify(ball, times(1)).setSpeed(6);

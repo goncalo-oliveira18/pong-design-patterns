@@ -1,6 +1,4 @@
 package Pong.view;
-
-import Pong.elements.Paddle;
 import Pong.model.Model;
 
 public class CourtView extends View{

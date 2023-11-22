@@ -1,5 +1,6 @@
 package Pong.controller;
 
+import Pong.Game;
 import Pong.model.MenuModel;
 import Pong.model.Model;
 import Pong.view.MenuView;
@@ -20,10 +21,10 @@ public class MenuController extends Controller{
     private void createView(){
         menuView = new MenuView(menuModel); //vai passar Gui
     }
-    public void processKey(){} //will invoke menuModel
+    public void processKey(Game game){} //will invoke menuModel, needs game to change game status
     public void draw(){} //will invoke menuView
-    public void upgrade(){
-       processKey();
+    public void upgrade(Game game){
+       processKey(game);
        draw();
     }
 

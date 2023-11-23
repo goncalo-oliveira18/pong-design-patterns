@@ -1,10 +1,10 @@
 import Pong.model.Position;
 import Pong.model.elements.BallModel;
+import Pong.model.elements.PaddleModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 public class BallModelTest {
@@ -79,6 +79,37 @@ public class BallModelTest {
         assertEquals(5, ball.getSpeed());
         ball.setSpeed(7);
         assertEquals(7, ball.getSpeed());
+
+    }
+                    //5, 10, 4
+    @Test
+    public void testCollisionWithPaddle(){
+        PaddleModel paddleLeftCollision = new PaddleModel(1, 10, 4, 4);
+        PaddleModel paddleRightCollision = new PaddleModel(9, 10, 4, 4);
+        PaddleModel paddleLeftNoCollision = new PaddleModel(0, 10, 4, 4);
+        PaddleModel paddleRightNoCollision = new PaddleModel(10, 10, 4, 4);
+        assertTrue(ball.collision(paddleLeftCollision));
+        assertTrue(ball.collision(paddleRightCollision));
+        assertFalse(ball.collision(paddleLeftNoCollision));
+        assertFalse(ball.collision(paddleRightNoCollision));
+
+        PaddleModel paddleUpCollision = new PaddleModel(5, 7, 4, 3);
+        PaddleModel paddleDownCollision = new PaddleModel(5, 14, 4, 3);
+        PaddleModel paddleUpNoCollision = new PaddleModel(5, 6, 4, 3);
+        PaddleModel paddleDownNoCollision = new PaddleModel(5, 15, 4, 3);
+        assertTrue(ball.collision(paddleUpCollision));
+        assertTrue(ball.collision(paddleDownCollision));
+        assertFalse(ball.collision(paddleUpNoCollision));
+        assertFalse(ball.collision(paddleDownNoCollision));
+
+        PaddleModel paddleOtherCollision1 = new PaddleModel(7, 7, 4, 3);
+        PaddleModel paddleOtherCollision2 = new PaddleModel(8, 13, 4, 3);
+        PaddleModel paddleOtherNoCollision1 = new PaddleModel(0, 0, 2, 1);
+        PaddleModel paddleOtherNoCollision2 = new PaddleModel(23, 27, 1, 2);
+        assertTrue(ball.collision(paddleUpCollision));
+        assertTrue(ball.collision(paddleDownCollision));
+        assertFalse(ball.collision(paddleUpNoCollision));
+        assertFalse(ball.collision(paddleDownNoCollision));
 
     }
 }

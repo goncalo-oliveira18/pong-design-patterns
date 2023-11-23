@@ -13,6 +13,8 @@ public abstract class ElementModel extends Model {
     }
     public ElementModel(int x, int y, int width, int height){
         position = new Position(x, y);
+        this.width = width;
+        this.height = height;
     }
     public Position getPosition() {
         return position;
@@ -25,16 +27,16 @@ public abstract class ElementModel extends Model {
     public boolean collision(ElementModel two){
         int oneX = position.getX();
         int oneY = position.getY();
-        int oneW = width;
+        int oneW = oneX + width;
         int oneH = oneY + height;
         int twoX = two.position.getX();
         int twoY = two.position.getY();
-        int twoW = twoX + width;
-        int twoH = twoY + height;
-
-        if(oneW <= twoX || twoW <= oneX) return true;
-        if(oneH <= twoY || twoH <= oneY) return true;
-        return false;
+        int twoW = twoX + two.width;
+        int twoH = twoY + two.height;
+        System.out.println("Ball(x,y): from (" + oneX + "," + oneY + ") to (" + oneW + "," + oneH + ")\nPaddle (x,y): from (" + twoX + "," + twoY + ") to (" + twoW + "," + twoH + ")");
+        if(oneW < twoX || twoW < oneX) return false;
+        if(oneH < twoY || twoH < oneY) return false;
+        return true;
     }
 
 }

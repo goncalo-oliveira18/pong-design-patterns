@@ -1,29 +1,28 @@
 package Pong.controller;
 
 import Pong.Game;
-import Pong.controller.elements.BallController;
-import Pong.controller.elements.PaddleController;
-import Pong.controller.elements.PowerBoxController;
+import Pong.controller.elements.*;
 import Pong.model.CourtModel;
-import Pong.model.MenuModel;
-import Pong.model.Model;
 import Pong.view.CourtView;
-import Pong.view.MenuView;
-import Pong.view.View;
 
 public class CourtController extends Controller<CourtModel>{
     //private Gui gui;
     private BallController ballController;
-    private PaddleController paddleController;
+    private PaddleController paddleController1;
+    private PaddleController paddleController2;
     private PowerBoxController powerBoxController;
-    public CourtController(CourtModel courtModel) {//vai receber Gui para o MenuView
-        super(courtModel);
-        paddleController = createPaddleController(model);
+    public CourtController(CourtModel model) {//vai receber Gui para o MenuView
+        super(model);
+        paddleController1 = createPaddleController1(model);
+        paddleController2=createPaddleController2(model);
         ballController = createBallController(model);
         powerBoxController = createPowerBoxController(model);
     }
-    private PaddleController createPaddleController(CourtModel modelArg){
-        return new PaddleController(modelArg);
+    private PaddleController createPaddleController1(CourtModel modelArg){
+        return new PaddleController1(modelArg);
+    }
+    private PaddleController createPaddleController2(CourtModel modelArg){
+        return new PaddleController2(modelArg);
     }
     private BallController createBallController(CourtModel modelArg){
         return new BallController(modelArg);
@@ -33,7 +32,7 @@ public class CourtController extends Controller<CourtModel>{
     }
     @Override
     protected void setView(){
-        view = new CourtView(getModel()); //vai passar Gui
+        view = new CourtView(model); //vai passar Gui
     }
     @Override
     protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status
@@ -41,7 +40,8 @@ public class CourtController extends Controller<CourtModel>{
     @Override
     public void execute(Game game) {
         draw();
-        paddleController.execute(game);
+        paddleController1.execute(game);
+        paddleController2.execute(game);
         ballController.execute(game);
         powerBoxController.execute(game);
     }

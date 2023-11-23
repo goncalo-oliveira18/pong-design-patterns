@@ -4,38 +4,33 @@ import Pong.Game;
 import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
 import Pong.model.Position;
-import Pong.model.Model;
+import Pong.model.elements.PaddleModel;
 import Pong.view.elements.PaddleView;
 
+public abstract class PaddleController extends ElementController implements KeyObserver {
+    protected PaddleModel paddleModel;
 
-
-public class PaddleController extends ElementController implements KeyObserver {
-    public PaddleController(CourtModel courtModel){
-        super(courtModel);
+    public PaddleController(CourtModel model) {
+        super(model);
     }
+    public abstract void createPaddleModel();
     @Override
     protected void setView(){
-        view = new PaddleView(getModel()); //vai passar Gui
+        view = new PaddleView(model); //vai passar Gui
     }
     @Override
-    protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status
+    protected void processKey(Game game){}
 
     @Override
     public void execute(Game game) {
     }
 
-    public void movePaddle(Position position, int player) {
-        if (player == 1) {
-            if (canPaddleMove(position)) {
-                model.getPaddle1().setPosition(position);
-            }
-        } else if (player == 2) {
-            if (canPaddleMove(position)) {
-                model.getPaddle2().setPosition(position);
-            }
-
+    public void movePaddle(Position position) {
+        if (canPaddleMove(position)) {
+            paddleModel.setPosition(position);
         }
     }
+
     public boolean canPaddleMove(Position position) {
         if (position.getY()  < 0) {
             return false;
@@ -48,18 +43,16 @@ public class PaddleController extends ElementController implements KeyObserver {
 
     @Override
     public void keyPressed() {
-
     }
 
     @Override
     public void moveUp() {
-        movePaddle(model.getPaddle1().moveUp(), 1);
+        movePaddle(paddleModel.moveUp());
     }
 
     @Override
     public void moveDown() {
-        movePaddle(model.getPaddle1().moveDown(), 1);
+        movePaddle(paddleModel.moveDown());
     }
+
 }
-
-

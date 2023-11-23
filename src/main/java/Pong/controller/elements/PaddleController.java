@@ -1,6 +1,7 @@
 package Pong.controller.elements;
 
 import Pong.Game;
+import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
 import Pong.model.Position;
 import Pong.model.Model;
@@ -8,7 +9,7 @@ import Pong.view.elements.PaddleView;
 
 
 
-public class PaddleController extends ElementController{
+public class PaddleController extends ElementController implements KeyObserver {
     public PaddleController(CourtModel courtModel){
         super(courtModel);
     }
@@ -43,6 +44,21 @@ public class PaddleController extends ElementController{
             return false;
         }
         return true;
+    }
+
+    @Override
+    public void keyPressed() {
+
+    }
+
+    @Override
+    public void moveUp() {
+        movePaddle(model.getPaddle1().moveUp(), 1);
+    }
+
+    @Override
+    public void moveDown() {
+        movePaddle(model.getPaddle1().moveDown(), 1);
     }
 }
 

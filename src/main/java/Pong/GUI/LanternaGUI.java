@@ -35,7 +35,7 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawball(Position position) {
+    public void drawBall(Position position) {
 
     }
 

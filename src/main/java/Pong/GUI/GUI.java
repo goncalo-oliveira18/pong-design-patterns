@@ -8,6 +8,9 @@ public interface GUI {
     void drawPadlle(Position position);
     void drawPowerbox(Position position);
     void drawText(Position position, String text, String color);
+    void drawCourt();
+    void drawMenu();
+    void drawScoreBoard(Position position);
     void clear();
     void refresh() throws IOException;
     void close() throws IOException;

@@ -8,7 +8,7 @@ import Pong.model.elements.PaddleModel;
 import Pong.view.elements.PaddleView;
 
 public class PaddleController extends ElementController implements KeyObserver {
-    protected PaddleModel paddleModel;
+    private PaddleModel paddleModel;
 
     public PaddleController(CourtModel model, PaddleModel paddleModel) {
         super(model);

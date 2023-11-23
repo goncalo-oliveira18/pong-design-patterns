@@ -15,5 +15,4 @@ public abstract class State <T> {
     public abstract T createModel();
     public abstract void createController(T model);
     public void update(Game game){}
-    public abstract Command getCommand();
 }

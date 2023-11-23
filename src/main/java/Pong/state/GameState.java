@@ -19,8 +19,5 @@ public class GameState extends State<CourtModel>{
     public void createController(CourtModel model) {
         controller = new CourtController(model);
     }
-    @Override
-    public Command getCommand() {
-        return null;
-    }
+
 }

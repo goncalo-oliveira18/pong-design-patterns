@@ -7,7 +7,7 @@ import Pong.view.CourtView;
 
 public class PongGame {
     public static void main(String[] args) {
-        Game game = new Game(170, 50);
+        Game game = new Game();
         game.run();
     }
 }

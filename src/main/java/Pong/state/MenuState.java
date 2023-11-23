@@ -17,10 +17,6 @@ public class MenuState extends State<MenuModel>{
     public void createController(MenuModel model) {
         controller = new MenuController(model);
     }
-    @Override
-    public Command getCommand() {
-        return null;
-    }
 
 
 }

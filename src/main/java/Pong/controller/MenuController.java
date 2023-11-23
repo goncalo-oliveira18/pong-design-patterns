@@ -37,6 +37,6 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
 
     @Override
     public void moveDown() {
-
+        model.setNextOption();
     }
 }

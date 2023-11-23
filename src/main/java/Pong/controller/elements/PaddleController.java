@@ -7,14 +7,13 @@ import Pong.model.Position;
 import Pong.model.elements.PaddleModel;
 import Pong.view.elements.PaddleView;
 
-public abstract class PaddleController extends ElementController implements KeyObserver {
+public class PaddleController extends ElementController implements KeyObserver {
     protected PaddleModel paddleModel;
 
-    public PaddleController(CourtModel model) {
+    public PaddleController(CourtModel model, PaddleModel paddleModel) {
         super(model);
-        createPaddleModel();
+        this.paddleModel = paddleModel;
     }
-    public abstract void createPaddleModel();
     @Override
     protected void setView(){
         view = new PaddleView(model); //vai passar Gui

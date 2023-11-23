@@ -1,5 +1,4 @@
-import Pong.controller.elements.PaddleController1;
-import Pong.controller.elements.PaddleController2;
+import Pong.controller.elements.PaddleController;
 import Pong.model.CourtModel;
 import Pong.model.Position;
 import Pong.model.elements.PaddleModel;
@@ -9,17 +8,17 @@ import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.*;
 
 public class PaddleControllerTest {
-    private PaddleController1 paddleController1;
-    private PaddleController2 paddleController2;
+    private PaddleController paddleController1;
+    private PaddleModel paddleModel;
+
     @BeforeEach
     public void setUp(){
         CourtModel model = Mockito.mock(CourtModel.class);
-        paddleController1=new PaddleController1(model);
-        paddleController2=new PaddleController2(model);
+        paddleModel = Mockito.mock(PaddleModel.class);
+        paddleController1=new PaddleController(model, paddleModel);
     }
     @Test
     public void canPaddleMoveTest() {
@@ -37,20 +36,24 @@ public class PaddleControllerTest {
         assertFalse(paddleController1.canPaddleMove(position6));
     }
     @Test
-    public void movePaddleTest(){
-        Mockito.when()
+    public void movePaddleTest() {
+        PaddleController paddleControllerSpy = spy(paddleController1);
 
+        Position validPosition = new Position(1, 1);
+        doReturn(true).when(paddleControllerSpy).canPaddleMove(validPosition);
+        paddleControllerSpy.movePaddle(validPosition);
+
+        verify(paddleControllerSpy, times(1)).movePaddle(validPosition);
+        verify(paddleControllerSpy, times(1)).canPaddleMove(validPosition);
+        verify(paddleModel, times(1)).setPosition(validPosition);
+
+        Position invalidPosition = new Position(2, 2);
+
+        doReturn(false).when(paddleControllerSpy).canPaddleMove(invalidPosition);
+        paddleControllerSpy.movePaddle(invalidPosition);
+        verify(paddleControllerSpy, times(1)).movePaddle(invalidPosition);
+        verify(paddleControllerSpy, times(1)).canPaddleMove(invalidPosition);
+        verify(paddleModel, times(0)).setPosition(invalidPosition);
     }
 }
 
-/*
-Position position = new Position(10, 10);
-        CourtModel court1 = Mockito.mock(CourtModel.class);
-        PaddleModel paddle1 = Mockito.mock(PaddleModel.class);
-        PaddleModel paddle2 = Mockito.mock(PaddleModel.class);
-        Mockito.when(court1.getPaddle1()).thenReturn(paddle1);
-        Mockito.when(court1.getPaddle2()).thenReturn(paddle2);
-        Mockito.when(court1.canPaddleMove(position)).thenReturn(true);
-        court1.movePaddle(position, 1);
-        verify(paddle1, times(1)).setPosition(position);
- */

@@ -1,8 +1,9 @@
 plugins {
     id("java")
+    id 'info.solidsoft.pitest' version '1.6.0'
 }
 
-group = "Pong"
+group = "Png"
 version = "1.0-SNAPSHOT"
 
 repositories {
@@ -32,3 +33,6 @@ tasks.test {
     useJUnitPlatform()
 }
 
+pitest {
+    junit5PluginVersion = '0.12'
+}

@@ -19,10 +19,10 @@ public class CourtController extends Controller<CourtModel>{
         powerBoxController = createPowerBoxController(model);
     }
     private PaddleController createPaddleController1(CourtModel modelArg){
-        return new PaddleController1(modelArg);
+        return new PaddleController(modelArg, modelArg.getPaddle1());
     }
     private PaddleController createPaddleController2(CourtModel modelArg){
-        return new PaddleController2(modelArg);
+        return new PaddleController(modelArg, modelArg.getPaddle2());
     }
     private BallController createBallController(CourtModel modelArg){
         return new BallController(modelArg);

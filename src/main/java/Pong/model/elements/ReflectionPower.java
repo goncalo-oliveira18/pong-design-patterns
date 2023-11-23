@@ -1,7 +1,7 @@
 package Pong.model.elements;
 
-public class ReflectionPowerModel implements PowerStrategyModel {
-    public ReflectionPowerModel(){}
+public class ReflectionPower implements PowerStrategy {
+    public ReflectionPower(){}
     @Override
     public void applyPower(BallModel ball) {
         ball.setXDirection(-1 * ball.getXDirection());

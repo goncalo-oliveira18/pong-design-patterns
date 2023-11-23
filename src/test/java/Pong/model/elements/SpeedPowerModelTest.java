@@ -1,10 +1,10 @@
 import Pong.model.elements.BallModel;
-import Pong.model.elements.SpeedPowerModel;
+import Pong.model.elements.SpeedPower;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import org.mockito.Mockito;
 public class SpeedPowerModelTest {
-    SpeedPowerModel speedPower = new SpeedPowerModel();
+    SpeedPower speedPower = new SpeedPower();
     @Test
     public void testApplyPower(){
         BallModel ball = Mockito.mock(BallModel.class);

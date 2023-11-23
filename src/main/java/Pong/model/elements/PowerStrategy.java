@@ -1,5 +1,5 @@
 package Pong.model.elements;
 
-public interface PowerStrategyModel {
+public interface PowerStrategy {
     void applyPower(BallModel ball);
 }

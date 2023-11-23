@@ -1,9 +1,9 @@
 package Pong.model.elements;
 
 public class PowerBoxModel extends ElementModel {
-    private final PowerStrategyModel strategy;
+    private final PowerStrategy strategy;
 
-    public PowerBoxModel(PowerStrategyModel strategy){
+    public PowerBoxModel(PowerStrategy strategy){
         this.strategy = strategy;
     }
 

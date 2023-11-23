@@ -1,11 +1,8 @@
 package Pong.state;
 
-import Pong.Command;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.Controller;
-import Pong.model.Model;
-import Pong.view.View;
 
 public abstract class State <T> {
     //protected Gui gui

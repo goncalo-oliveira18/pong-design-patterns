@@ -19,8 +19,6 @@ public class PaddleController extends ElementController implements KeyObserver {
     protected void setView(GUI gui){
         view = new PaddleView(model, gui); //vai passar Gui
     }
-    @Override
-    protected void processKey(Game game){}
 
     @Override
     public void execute(Game game) {

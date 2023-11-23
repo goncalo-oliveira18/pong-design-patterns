@@ -35,8 +35,6 @@ public class CourtController extends Controller<CourtModel>{
     protected void setView(GUI gui){
         view = new CourtView(model, gui); //vai passar Gui
     }
-    @Override
-    protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status
 
     @Override
     public void execute(Game game) {

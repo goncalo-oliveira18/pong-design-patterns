@@ -18,7 +18,7 @@ public abstract class Controller <T> {
     }
     protected T getModel(){return model;}
     protected abstract void setView(GUI gui);
-    protected abstract void processKey(Game game);
+
     public abstract void execute(Game game);
     protected void draw(){
         view.draw();

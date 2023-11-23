@@ -6,8 +6,8 @@ import Pong.model.CourtModel;
 import Pong.model.Model;
 
 public abstract class ElementController extends Controller<CourtModel> {
-    public ElementController(CourtModel courtModel){
-        super(courtModel);
+    public ElementController(CourtModel model){
+        super(model);
     }
     @Override
     public abstract void execute(Game game);

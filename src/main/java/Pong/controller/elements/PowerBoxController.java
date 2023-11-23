@@ -6,8 +6,8 @@ import Pong.model.Model;
 
 public class PowerBoxController extends ElementController{
 
-    public PowerBoxController(CourtModel courtModel) {
-        super(courtModel);
+    public PowerBoxController(CourtModel model) {
+        super(model);
     }
 
     @Override

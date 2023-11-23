@@ -9,12 +9,12 @@ import com.googlecode.lanterna.input.KeyType;
 
 public class MenuController extends Controller<MenuModel>{
     //private Gui gui;
-    public MenuController(MenuModel menuModel) {//vai receber Gui para o MenuView
-        super(menuModel);
+    public MenuController(MenuModel model) {//vai receber Gui para o MenuView
+        super(model);
     }
     @Override
     protected void setView(){
-        view = new MenuView(getModel()); //vai passar Gui
+        view = new MenuView(model); //vai passar Gui
     }
     @Override
     protected void processKey(Game game){} //will invoke menuModel, needs game to change game status

@@ -11,7 +11,7 @@ public class ScoreBoardController extends Controller<ScoreboardModel> {
     }
     @Override
     protected void setView() {
-        view=new ScoreBoardView(getModel());
+        view=new ScoreBoardView(model);
     }
 
     @Override

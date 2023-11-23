@@ -16,8 +16,8 @@ public class CourtController extends Controller<CourtModel>{
     private BallController ballController;
     private PaddleController paddleController;
     private PowerBoxController powerBoxController;
-    public CourtController(CourtModel courtModel) {//vai receber Gui para o MenuView
-        super(courtModel);
+    public CourtController(CourtModel model) {//vai receber Gui para o MenuView
+        super(model);
         paddleController = createPaddleController(model);
         ballController = createBallController(model);
         powerBoxController = createPowerBoxController(model);
@@ -33,7 +33,7 @@ public class CourtController extends Controller<CourtModel>{
     }
     @Override
     protected void setView(){
-        view = new CourtView(getModel()); //vai passar Gui
+        view = new CourtView(model); //vai passar Gui
     }
     @Override
     protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status

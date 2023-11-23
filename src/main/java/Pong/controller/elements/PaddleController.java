@@ -14,7 +14,7 @@ public class PaddleController extends ElementController{
     }
     @Override
     protected void setView(){
-        view = new PaddleView(getModel()); //vai passar Gui
+        view = new PaddleView(model); //vai passar Gui
     }
     @Override
     protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status

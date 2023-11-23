@@ -12,6 +12,7 @@ public abstract class PaddleController extends ElementController implements KeyO
 
     public PaddleController(CourtModel model) {
         super(model);
+        createPaddleModel();
     }
     public abstract void createPaddleModel();
     @Override

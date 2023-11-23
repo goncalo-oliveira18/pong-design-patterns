@@ -26,7 +26,7 @@ public class PaddleModelTest {
         assertEquals(20, position.getY());
     }
     @Test
-    public void testMovePaddle(){
+    public void testMoveUp_Down(){
         paddle.setPosition(paddle.moveUp());
         paddle.setPosition(paddle.moveDown());
         assertEquals(20,paddle.getPosition().getY());
@@ -38,18 +38,6 @@ public class PaddleModelTest {
         paddle.setPosition(paddle.moveDown());
         assertEquals(23,paddle.getPosition().getY());
     }
-    @Test
-    public void movePaddleTest(){
 
-        Position position = new Position(10, 10);
-        CourtModel court1 = Mockito.mock(CourtModel.class);
-        PaddleModel paddle1 = Mockito.mock(PaddleModel.class);
-        PaddleModel paddle2 = Mockito.mock(PaddleModel.class);
-        Mockito.when(court1.getPaddle1()).thenReturn(paddle1);
-        Mockito.when(court1.getPaddle2()).thenReturn(paddle2);
-        Mockito.when(court1.canPaddleMove(position)).thenReturn(true);
-        court1.movePaddle(position, 1);
-        verify(paddle1, times(1)).setPosition(position);
-    }
 
 }

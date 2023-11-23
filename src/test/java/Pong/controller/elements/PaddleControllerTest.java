@@ -1,3 +1,4 @@
+import Pong.GUI.GUI;
 import Pong.controller.elements.PaddleController;
 import Pong.model.CourtModel;
 import Pong.model.Position;
@@ -18,7 +19,8 @@ public class PaddleControllerTest {
     public void setUp(){
         CourtModel model = Mockito.mock(CourtModel.class);
         paddleModel = Mockito.mock(PaddleModel.class);
-        paddleController1=new PaddleController(model, paddleModel);
+        GUI gui = mock(GUI.class);
+        paddleController1=new PaddleController(model, gui, paddleModel);
     }
     @Test
     public void canPaddleMoveTest() {

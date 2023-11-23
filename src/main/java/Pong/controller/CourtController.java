@@ -1,5 +1,6 @@
 package Pong.controller;
 
+import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.elements.*;
 import Pong.model.CourtModel;
@@ -11,28 +12,28 @@ public class CourtController extends Controller<CourtModel>{
     private PaddleController paddleController1;
     private PaddleController paddleController2;
     private PowerBoxController powerBoxController;
-    public CourtController(CourtModel model) {//vai receber Gui para o MenuView
-        super(model);
-        paddleController1 = createPaddleController1(model);
-        paddleController2=createPaddleController2(model);
-        ballController = createBallController(model);
-        powerBoxController = createPowerBoxController(model);
+    public CourtController(CourtModel model, GUI gui) {//vai receber Gui para o MenuView
+        super(model, gui);
+        paddleController1 = createPaddleController1(model, gui);
+        paddleController2=createPaddleController2(model, gui);
+        ballController = createBallController(model, gui);
+        powerBoxController = createPowerBoxController(model, gui);
     }
-    private PaddleController createPaddleController1(CourtModel modelArg){
-        return new PaddleController(modelArg, modelArg.getPaddle1());
+    private PaddleController createPaddleController1(CourtModel modelArg, GUI gui){
+        return new PaddleController(modelArg, gui, modelArg.getPaddle1());
     }
-    private PaddleController createPaddleController2(CourtModel modelArg){
-        return new PaddleController(modelArg, modelArg.getPaddle2());
+    private PaddleController createPaddleController2(CourtModel modelArg, GUI gui){
+        return new PaddleController(modelArg, gui, modelArg.getPaddle2());
     }
-    private BallController createBallController(CourtModel modelArg){
-        return new BallController(modelArg);
+    private BallController createBallController(CourtModel modelArg, GUI gui){
+        return new BallController(modelArg, gui);
     }
-    private PowerBoxController createPowerBoxController(CourtModel modelArg){
-        return new PowerBoxController(modelArg);
+    private PowerBoxController createPowerBoxController(CourtModel modelArg, GUI gui){
+        return new PowerBoxController(modelArg, gui);
     }
     @Override
-    protected void setView(){
-        view = new CourtView(model); //vai passar Gui
+    protected void setView(GUI gui){
+        view = new CourtView(model, gui); //vai passar Gui
     }
     @Override
     protected void processKey(Game game){} //will invoke CourtModel, needs game to change game status

@@ -1,3 +1,4 @@
+import Pong.GUI.GUI;
 import Pong.controller.elements.BallController;
 import Pong.model.CourtModel;
 import Pong.model.elements.BallModel;
@@ -14,7 +15,8 @@ public class BallControllerTest {
     @BeforeEach
     public void setUp(){
         model = mock(CourtModel.class);
-        ballController = new BallController(model);
+        GUI gui = mock(GUI.class);
+        ballController = new BallController(model, gui);
 
     }
     @Test

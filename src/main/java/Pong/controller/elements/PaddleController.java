@@ -1,5 +1,6 @@
 package Pong.controller.elements;
 
+import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
@@ -10,13 +11,13 @@ import Pong.view.elements.PaddleView;
 public class PaddleController extends ElementController implements KeyObserver {
     protected PaddleModel paddleModel;
 
-    public PaddleController(CourtModel model, PaddleModel paddleModel) {
-        super(model);
+    public PaddleController(CourtModel model, GUI gui, PaddleModel paddleModel) {
+        super(model,gui);
         this.paddleModel = paddleModel;
     }
     @Override
-    protected void setView(){
-        view = new PaddleView(model); //vai passar Gui
+    protected void setView(GUI gui){
+        view = new PaddleView(model, gui); //vai passar Gui
     }
     @Override
     protected void processKey(Game game){}

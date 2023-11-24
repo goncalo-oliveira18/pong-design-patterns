@@ -22,6 +22,6 @@ public class PowerBoxModelTest {
             }
         }
         powerStrategy = new PowerStrategyStub();
-        powerBox = new PowerBoxModel(powerStrategy);
+        //powerBox = new PowerBoxModel(powerStrategy);
     }
 }

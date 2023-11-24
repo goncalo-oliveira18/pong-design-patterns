@@ -1,9 +1,10 @@
 package Pong.model.elements;
 
 public class PowerBoxModel extends ElementModel {
-    private final PowerStrategy strategy;
+    protected final PowerStrategy strategy;
 
-    public PowerBoxModel(PowerStrategy strategy){
+    public PowerBoxModel(int x, int y, int width, int height, PowerStrategy strategy){
+        super(x, y, width, height);
         this.strategy = strategy;
     }
 

@@ -4,7 +4,7 @@ import Pong.model.Position;
 
 public abstract class ElementModel extends Model {
     protected Position position;
-    int width, height;
+    protected int width, height;
 
     public ElementModel(){
         position = new Position(0, 0);

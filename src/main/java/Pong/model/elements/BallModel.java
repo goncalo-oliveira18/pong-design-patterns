@@ -8,6 +8,12 @@ public class BallModel extends ElementModel {
     private int speed = 3;
     private int x_direction;
     private int y_direction;
+    public BallModel(int x, int y, int width, int height){
+        super(x, y, width, height);
+        Random random = new Random();
+        x_direction = random.nextBoolean() ? 1 : -1;
+        y_direction = random.nextBoolean() ? 1 : -1;
+    }
 
     public BallModel(int x, int y, int diameter) {
         super(x, y, diameter, diameter);

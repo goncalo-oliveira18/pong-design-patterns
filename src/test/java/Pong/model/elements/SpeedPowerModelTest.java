@@ -2,11 +2,17 @@ package Pong.model.elements;
 
 import Pong.model.elements.BallModel;
 import Pong.model.elements.SpeedPower;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import org.mockito.Mockito;
 public class SpeedPowerModelTest {
-    SpeedPower speedPower = new SpeedPower();
+    SpeedPower speedPower;
+    @BeforeEach
+    public void setup(){
+        speedPower = new SpeedPower();
+    }
+
     @Test
     public void testApplyPower(){
         BallModel ball = Mockito.mock(BallModel.class);

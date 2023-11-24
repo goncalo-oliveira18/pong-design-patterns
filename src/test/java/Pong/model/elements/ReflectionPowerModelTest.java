@@ -2,12 +2,17 @@ package Pong.model.elements;
 
 import Pong.model.elements.BallModel;
 import Pong.model.elements.ReflectionPower;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import org.mockito.Mockito;
 public class ReflectionPowerModelTest {
 
-    ReflectionPower reflectionPower = new ReflectionPower();
+    ReflectionPower reflectionPower;
+    @BeforeEach
+    public void setup(){
+        reflectionPower = new ReflectionPower();
+    }
     @Test
     public void testApplyPower(){
         BallModel ball = Mockito.mock(BallModel.class);

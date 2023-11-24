@@ -47,10 +47,10 @@ public class CourtModel extends Model{
     public void newBall(){
         this.ball=ballCreator.create((COURT_WIDTH/2)-(BALL_DIAMETER/2),(COURT_HEIGHT/2)-(BALL_DIAMETER/2),BALL_DIAMETER, BALL_DIAMETER);
     }
-    /*
+
     public void newPowerBox(){
-        this.powerBoxList.add(PowerBoxCreator.create((COURT_WIDTH/2)-(BALL_DIAMETER/2),(COURT_HEIGHT/2)-(BALL_DIAMETER/2),BALL_DIAMETER, BALL_DIAMETER));
-    }*/
+       
+    }
     public PaddleModel getPaddle1(){
         return paddle1;
     }

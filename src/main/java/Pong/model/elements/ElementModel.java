@@ -33,7 +33,6 @@ public abstract class ElementModel extends Model {
         int twoY = two.position.getY();
         int twoW = twoX + two.width;
         int twoH = twoY + two.height;
-        System.out.println("Ball(x,y): from (" + oneX + "," + oneY + ") to (" + oneW + "," + oneH + ")\nPaddle (x,y): from (" + twoX + "," + twoY + ") to (" + twoW + "," + twoH + ")");
         if(oneW < twoX || twoW < oneX) return false;
         if(oneH < twoY || twoH < oneY) return false;
         return true;

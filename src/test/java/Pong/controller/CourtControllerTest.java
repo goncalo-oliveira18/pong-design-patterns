@@ -1,3 +1,5 @@
+package Pong.controller;
+
 import Pong.controller.CourtController;
 import Pong.model.CourtModel;
 import org.junit.jupiter.api.BeforeEach;

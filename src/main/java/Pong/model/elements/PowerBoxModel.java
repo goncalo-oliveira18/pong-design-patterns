@@ -12,3 +12,4 @@ public class PowerBoxModel extends ElementModel {
     }
 
 }
+

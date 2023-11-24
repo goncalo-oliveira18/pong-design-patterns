@@ -1,3 +1,5 @@
+package Pong.controller.elements;
+
 import Pong.GUI.GUI;
 import Pong.controller.elements.PaddleController;
 import Pong.model.CourtModel;

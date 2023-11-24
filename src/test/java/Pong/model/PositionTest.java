@@ -1,3 +1,5 @@
+package Pong.model;
+
 import Pong.model.Position;
 import org.junit.jupiter.api.Test;
 

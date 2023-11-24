@@ -1,4 +1,4 @@
-
+package Pong.model.elements;
 
 import Pong.controller.CourtController;
 import Pong.model.CourtModel;

@@ -1,3 +1,5 @@
+package Pong.model.elements;
+
 import Pong.model.elements.BallModel;
 import Pong.model.elements.SpeedPower;
 import org.junit.jupiter.api.Test;

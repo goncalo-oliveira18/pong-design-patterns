@@ -1,5 +1,6 @@
 package Pong.GUI;
 
+import Pong.controller.KeyObserver;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -13,12 +14,15 @@ import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 
 import Pong.model.Position;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class LanternaGUI implements GUI{
     private final Screen screen;
-
+    private List<KeyObserver> keyObservers;
     public LanternaGUI(Screen screen) {
         this.screen = screen;
+        keyObservers = new ArrayList<>();
     }
 
     public ACTION getNextAction() throws IOException {
@@ -33,6 +37,8 @@ public class LanternaGUI implements GUI{
 
         return ACTION.NONE;
     }
+
+    public void notifyObservers(){}
 
     @Override
     public void drawBall(Position position) {

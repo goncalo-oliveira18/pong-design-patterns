@@ -19,9 +19,11 @@ This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás S
 > This section is similar to the previous one but should list the features that are not yet implemented. Instead of screenshots you should include GUI mock-ups for the planned features.
 
 - **Menu** - When the game is initialized, a Menu is displayed.
+- **Game Screen** After selecting the option to start the game in the Menu, there will be a Game Screen.
 - **Instructions** - The Instructions Menu option will show the controls for the game.
 - **Bouncing Ball** - The ball should bounce and change its direction when it hits a paddle, a Power Box or the upper and lower walls.
 - **Randomly Spawned Power Boxes** - Along the game, Power Boxes will spawn randomly within the court, with a random Power type.
+- **Scoreboard** - During the game, with each point, there will be a scoreboard showing the current score.
 
 ### DESIGN
 

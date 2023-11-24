@@ -59,9 +59,10 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 
 These classes can be found in the following files:
 
-- [Game](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [MenuState](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [GameState](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
+- [Game](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/Game.java)
+- [State](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/State.java)
+- [MenuState](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/MenuState.java)
+- [GameState](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/GameState.java)
 
 **Consequences**
 
@@ -93,33 +94,33 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 These classes can be found in the following files:
 
 Controller classes:
-- [Controller](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [MenuController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [CourtController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [ScoreboardController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
-- [ElementController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [BallController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [PaddleController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [PowerBoxController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
+- [Controller](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/Controller.java)
+- [MenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/MenuController.java)
+- [CourtController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/CourtController.java)
+- [ScoreBoardController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/ScoreBoardController.java)
+- [ElementController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/ElementController.java)
+- [BallController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/BallController.java)
+- [PaddleController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/PaddleController.java)
+- [PowerBoxController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/PowerBoxController.java)
 
 Model classes:
-- [MenuModel](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [CourtModel](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [ScoreboardModel](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
-- [ElementModel](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [BallModel](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [PaddleModel](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [PowerBoxModel](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
+- [MenuModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/MenuModel.java)
+- [CourtModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/CourtModel.java)
+- [ScoreBoardModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/ScoreBoardModel.java)
+- [ElementModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/ElementModel.java)
+- [BallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/BallModel.java)
+- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleModel.java)
+- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerBoxModel.java)
 
 View classes:
-- [View](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [MenuView](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [CourtView](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [ScoreboardView](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
-- [ElementView](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [BallView](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [PaddleView](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [PowerBoxView](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
+- [View](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/View.java)
+- [MenuView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/MenuView.java)
+- [CourtView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/CourtView.java)
+- [ScoreBoardView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/ScoreBoardView.java)
+- [ElementView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/elements/ElementView.java)
+- [BallView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/elements/BallView.java)
+- [PaddleView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/elements/PaddleView.java)
+- [PowerBoxView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/elements/PowerBoxView.java)
 
 
 **Consequences**

@@ -11,6 +11,7 @@ public class PowerBoxController extends ElementController{
         super(model, gui);
     }
 
+
     @Override
     protected void setView(GUI gui) {
         view = new PowerBoxView(getModel(), gui);

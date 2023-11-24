@@ -16,6 +16,9 @@ public abstract class ElementModel extends Model {
         this.width = width;
         this.height = height;
     }
+
+    public int getWidth(){return width;}
+    public int getHeight(){return height;}
     public Position getPosition() {
         return position;
     }

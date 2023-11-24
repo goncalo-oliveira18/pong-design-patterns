@@ -13,7 +13,7 @@ public class PowerStrategyCreator {
     }
 
     public PowerStrategy createPowerStrategy(){
-        if(option == 1) return createReflectionPower();
+        if(option == 0) return createReflectionPower();
         else return createSpeedPower();
     }
     public PowerStrategy createReflectionPower(){

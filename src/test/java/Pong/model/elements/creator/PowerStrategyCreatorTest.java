@@ -11,7 +11,7 @@ public class PowerStrategyCreatorTest {
 
     @Test
     public void createReflectionPower() {
-        PowerStrategyCreator creator = new PowerStrategyCreator(1);
+        PowerStrategyCreator creator = new PowerStrategyCreator(0);
         PowerStrategy reflectionPower = creator.createReflectionPower();
         assertNotNull(reflectionPower);
         assertTrue(reflectionPower instanceof ReflectionPower);
@@ -19,7 +19,7 @@ public class PowerStrategyCreatorTest {
 
     @Test
     public void createSpeedPower() {
-        PowerStrategyCreator creator = new PowerStrategyCreator(2);
+        PowerStrategyCreator creator = new PowerStrategyCreator(1);
 
         PowerStrategy speedPower = creator.createSpeedPower();
 

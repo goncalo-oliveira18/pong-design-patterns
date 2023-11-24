@@ -7,7 +7,9 @@ public class PowerBoxModel extends ElementModel {
         super(x, y, width, height);
         this.strategy = strategy;
     }
-
+    public PowerStrategy getPowerStrategy(){
+        return strategy;
+    }
     public void applyPower(BallModel ball){
         strategy.applyPower(ball);
     }

@@ -9,10 +9,15 @@ This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás S
 
 > This section should contain a list of implemented features and their descriptions. In the end of the section, include two or three screenshots that illustrate the most important features.
 
+- **Read from keyboard** - Each keyboard key pressed will be processed by the LanternaGUI class.
 - **Collision detection between two objects** - The game analyzes if two objects collide. It will be important for allowing the ball to bounce.
 - **Applying power to the ball when it collides with a Power Box** - When the ball hits a Power Box, its characteristic will change, according to the type of the Power Box.
 - **Random Ball direction** - The initial direction of the ball is randomly chosen.
 - **Ball movement** - The ball is able to move according to its direction and speed.
+
+The following figure shows a Mockup of how the Menu feature will be displayed:
+
+![img](image/Features/Collision.png)
 
 ### PLANNED FEATURES
 
@@ -24,9 +29,11 @@ This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás S
 - **Scoreboard** - During the game, with each point, there will be a scoreboard showing the current score.
 
 The following figure shows a Mockup of how the Menu feature will be displayed:
+
 ![img](image/Mockups/MenuMockup.png)
 
 The following figure shows a Mockup of how the Game Screen feature will be displayed:
+
 ![img](image/Mockups/GameScreenMockup.png)
 
 ### DESIGN

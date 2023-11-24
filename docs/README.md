@@ -39,15 +39,6 @@ The following figure shows a Mockup of how the Game Screen feature will be displ
 
 ### DESIGN
 
-- **Problem in Context.** The description of the design context and the concrete problem that motivated the instantiation of the pattern. Someone else other than the original developer should be able to read and understand all the motivations for the decisions made. When refering to the implementation before the pattern was applied, don’t forget to [link to the relevant lines of code](https://help.github.com/en/articles/creating-a-permanent-link-to-a-code-snippet) in the appropriate version.
-- **The Pattern.** Identify the design pattern to be applied, why it was selected and how it is a good fit considering the existing design context and the problem at hand.
-- **Implementation.** Show how the pattern roles, operations and associations were mapped to the concrete design classes. Illustrate it with a UML class diagram, and refer to the corresponding source code with links to the relevant lines (these should be [relative links](https://help.github.com/en/articles/about-readmes#relative-links-and-image-paths-in-readme-files). When doing this, always point to the latest version of the code.
-- **Consequences.** Benefits and liabilities of the design after the pattern instantiation, eventually comparing these consequences with those of alternative solutions.
-
-**Example of one of such subsections**:
-
-------
-
 #### GameState and MenuState (State Pattern) Design
 
 **Problem in Context**
@@ -209,6 +200,40 @@ The use of the Observer Pattern in the current design allows the following benef
 - Scalability: New game components can easily be added as observers without modifying existing code, contributing to a scalable and extensible architecture.
 
 - Reusability: The KeyObserver interface allows for the reuse of observer logic across different game components.
+
+#### Factory Method Pattern in Pong Game
+
+**Problem in Context**
+
+In the Pong game, there is a need to create various game elements such as paddles, balls, and power boxes. Each of these elements requires specific instantiation logic, and the game may evolve to introduce new types of elements with different creation processes.
+Therefore, there was the need for flexibility, extensibility, and easy substitution of different types of elements.
+
+**The Pattern**
+
+The **Factory Method** design pattern is a creational design pattern that defines an interface for creating an object but leaves the choice of its type to the subclasses, creating an instance of a particular class.
+
+**Implementation**
+
+The following figure shows how the pattern’s roles were mapped to the application classes.
+
+![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg)
+
+These classes can be found in the following files:
+
+- [ElementCreator](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
+- [PaddleCreator](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
+- [PowerBoxCreator](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
+- [PowerStrategyCreator](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
+
+**Consequences**
+
+The use of the Observer Pattern in the current design allows the following benefits:
+
+- Flexibility and Extensibility: The Factory Method pattern allows for easy extension of the game elements without modifying existing code. New factories can be added to create new types of elements.
+
+- Separation of Concerns: The creation logic for each type of game element is encapsulated within its respective factory, promoting a clean separation of concerns.
+
+- Ease of Testing: The use of interfaces facilitates the substitution of actual factories with mock implementations during testing, enabling focused unit tests for each game element.
 
 #### KNOWN CODE SMELLS
 

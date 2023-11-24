@@ -49,7 +49,7 @@ The implemented states are the "MenuState", which corresponds to the initial env
 
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
-![img](image/State.drawio.png)
+![img](image/UML/State.drawio.png)
 
 These classes can be found in the following files:
 
@@ -169,7 +169,8 @@ In the Pong Game project, there was a need to efficiently handle and notify diff
 
 **The Pattern**
 
-The **Observer** design pattern was chosen to address the challenge of efficiently notifying multiple game components about keyboard input events. The Observer pattern defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
+The **Observer** design pattern was chosen to address the challenge of efficiently notifying multiple game components about keyboard input events.
+The Observer pattern defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
 
 **Implementation**
 
@@ -186,9 +187,9 @@ These classes can be found in the following files:
 
 **Consequences**
 
-The use of the Strategy Pattern in the current design allows the following benefits:
+The use of the Observer Pattern in the current design allows the following benefits:
 
-- Decoupling: The Observer pattern decouples the subject (keyboard input) from its observers (game components). This allows for a more modular and maintainable design, where changes in one part of the system do not necessitate changes in others.
+- Decoupling: The Observer pattern decouples the subject (keyboard input) from its observers (KeyObservers). This allows for a more modular and maintainable design, where changes in one part of the system do not necessitate changes in others.
 
 - Scalability: New game components can easily be added as observers without modifying existing code, contributing to a scalable and extensible architecture.
 

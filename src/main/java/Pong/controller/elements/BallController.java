@@ -12,7 +12,7 @@ public class BallController extends ElementController{
 
     @Override
     public void execute(Game game) {
-
+        moveBall();
     }
     @Override
     public void setView(GUI gui){

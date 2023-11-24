@@ -4,6 +4,7 @@ import Pong.model.elements.PaddleModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -21,6 +22,10 @@ public class BallModelTest {
         assertNotNull(position);
         assertEquals(5, position.getX());
         assertEquals(10, position.getY());
+        int x_direction = ball.getXDirection();
+        int y_direction = ball.getYDirection();
+        assertTrue(x_direction == 1 || x_direction == -1);
+        assertTrue(y_direction == 1 || y_direction == -1);
     }
 
     @Test

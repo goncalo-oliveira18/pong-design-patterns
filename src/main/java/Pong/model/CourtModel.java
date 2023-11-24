@@ -49,7 +49,7 @@ public class CourtModel extends Model{
     }
 
     public void newPowerBox(){
-       
+
     }
     public PaddleModel getPaddle1(){
         return paddle1;

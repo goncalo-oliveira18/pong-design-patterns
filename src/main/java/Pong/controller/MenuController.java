@@ -29,21 +29,20 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
 
     @Override
     public void moveUpOne() {
-        model.setPreviousOption();
+        //Do nothing
     }
 
     @Override
-    public void moveDownOne() {
-        model.setNextOption();
+    public void moveDownOne() {//Do nothing
     }
 
     @Override
     public void moveUpTwo() {
-        //Do nothing
+        model.setPreviousOption();
     }
 
     @Override
     public void moveDownTwo() {
-        //Do nothing
+        model.setNextOption();
     }
 }

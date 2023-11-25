@@ -16,15 +16,37 @@ This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás S
 
 The following figure shows how the **Collision detection between two objects** feature was implemented:
 
-![img](image/Features/Collision.png)
+<p align="center" justify="center">
+  <img src="image/Features/Collision.png"/>
+</p>
+<p align="center">
+  <b><i>Image 1. Collision feature</i></b>
+</p>
+<br>
+<br/>
 
 The following figure shows how the **Applying power to the ball when it collides with a Power Box** feature was implemented:
 
-![img](image/Features/applyPower.png)
+<p align="center" justify="center">
+  <img src="image/Features/applyPower.png"/>
+</p>
+<p align="center">
+  <b><i>Image 2. Applying power to the ball feature</i></b>
+</p>
+<br>
+<br/>
 
 The following figure shows how the **Random PowerBox Power** feature was implemented:
 
-![img](image/Features/applyPower.png)
+<p align="center" justify="center">
+  <img src="image/Features/RandomPower.png"/>
+</p>
+<p align="center">
+  <b><i>Image 3. Random PowerBox Power feature</i></b>
+</p>
+<br>
+<br/>
+
 ### PLANNED FEATURES
 
 - **Menu** - When the game is initialized, a Menu is displayed.
@@ -33,14 +55,29 @@ The following figure shows how the **Random PowerBox Power** feature was impleme
 - **Bouncing Ball** - The ball should bounce and change its direction when it hits a paddle, a Power Box or the upper and lower walls.
 - **Randomly Spawned Power Boxes** - Along the game, Power Boxes will spawn randomly within the court, with a random Power type.
 - **Scoreboard** - During the game, with each point, there will be a scoreboard showing the current score.
+- **Paddle Movement** - Each player will control a paddle, moving it up or down. Player One will use the keys 'W' or 'S', while Player Two will use 'Arrow Up' or 'Arrow Down'.
 
 The following figure shows a Mockup of how the Menu feature will be displayed:
 
-![img](image/Mockups/MenuMockup.png)
+<p align="center" justify="center">
+  <img src="image/Mockups/MenuMockup.png"/>
+</p>
+<p align="center">
+  <b><i>Image 4. Menu feature</i></b>
+</p>
+<br>
+<br/>
 
 The following figure shows a Mockup of how the Game Screen feature will be displayed:
 
-![img](image/Mockups/GameScreenMockup.png)
+<p align="center" justify="center">
+  <img src="image/Mockups/GameScreenMockup.png"/>
+</p>
+<p align="center">
+  <b><i>Image 5. GameScreen feature</i></b>
+</p>
+<br>
+<br/>
 
 ### DESIGN
 
@@ -59,7 +96,14 @@ The implemented states are the "MenuState", which corresponds to the initial env
 
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
-![img](image/UML/State.drawio.png)
+<p align="center" justify="center">
+  <img src="image/UML/State.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 6. State UML diagram</i></b>
+</p>
+<br>
+<br/>
 
 These classes can be found in the following files:
 
@@ -75,7 +119,7 @@ The use of the State Pattern in the current design allows the following benefits
 - Flexibility and Extensibility: The State pattern promotes a polymorphic behavior, allowing the addition of new states without modifying existing code.
 - Maintainability and Cohesion: States are encapsulated in separate classes, enhancing code maintainability. Modifications or extensions to one state do not affect others.
 - Construction Control: The State pattern enables controlled object construction. Developers can construct objects step-by-step or defer construction steps, providing fine-grained control over the instantiation process.
-
+------
 
 #### MVC Pattern Implementation Design
 
@@ -91,9 +135,43 @@ The MVC pattern separates the application into three interconnected components: 
 
 **Implementation**
 
-The following figure shows how the pattern’s roles were mapped to the application classes.
+The following figures show how the pattern’s roles were mapped to the application classes.
 
-![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg)
+<p align="center" justify="center">
+  <img src="image/UML/MVC.png"/>
+</p>
+<p align="center">
+  <b><i>Image 7. MVC Diagram</i></b>
+</p>
+<br>
+<br/>
+
+<p align="center" justify="center">
+  <img src="image/UML/Model.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 8. Model classes UML Diagram</i></b>
+</p>
+<br>
+<br/>
+
+<p align="center" justify="center">
+  <img src="image/UML/Controller.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 9. Controller classes UML Diagram</i></b>
+</p>
+<br>
+<br/>
+
+<p align="center" justify="center">
+  <img src="image/UML/View.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 10. View classes UML Diagram</i></b>
+</p>
+<br>
+<br/>
 
 These classes can be found in the following files:
 
@@ -141,6 +219,9 @@ However, its implementation also came with a liability:
 
 - Potential Overhead: The introduction of MVC might introduce unnecessary complexity and potential performance issues, arisen from the interaction and communication between components.
 
+------
+
+
 #### Strategy Design Pattern Implementation Design
 
 **Problem in Context**
@@ -155,7 +236,14 @@ The **Strategy** design pattern was selected to address the challenges associate
 
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
-![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg)
+<p align="center" justify="center">
+  <img src="image/UML/Strategy.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 11. State classes UML Diagram</i></b>
+</p>
+<br>
+<br/>
 
 These classes can be found in the following files:
 
@@ -172,6 +260,8 @@ The use of the Strategy Pattern in the current design allows the following benef
 - Scalability: As new power-ups are introduced, they can be implemented as additional strategy classes, contributing to a more scalable and modular design.
 - Code Reusability: Strategies can be reused in other parts of the codebase, promoting a more modular and maintainable system.
 
+------
+
 #### Observer Design Pattern Implementation Design
 
 **Problem in Context**
@@ -187,7 +277,14 @@ The Observer pattern defines a one-to-many dependency between objects so that wh
 
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
-![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg)
+<p align="center" justify="center">
+  <img src="image/UML/Strategy.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 12. Strategy classes UML Diagram</i></b>
+</p>
+<br>
+<br/>
 
 These classes can be found in the following files:
 
@@ -206,6 +303,8 @@ The use of the Observer Pattern in the current design allows the following benef
 
 - Reusability: The KeyObserver interface allows for the reuse of observer logic across different game components.
 
+------
+
 #### Factory Method Pattern in Pong Game
 
 **Problem in Context**
@@ -221,8 +320,14 @@ The **Factory Method** design pattern is a creational design pattern that define
 
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
-![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg)
-
+<p align="center" justify="center">
+<img src="image/UML/Creator.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 13. Creator classes UML Diagram</i></b>
+</p>
+<br>
+<br/>
 These classes can be found in the following files:
 
 - [ElementCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/ElementCreator.java)
@@ -239,12 +344,16 @@ The use of the Observer Pattern in the current design allows the following benef
 - Separation of Concerns: The creation logic for each type of game element is encapsulated within its respective factory, promoting a clean separation of concerns.
 
 - Ease of Testing: The use of interfaces facilitates the substitution of actual factories with mock implementations during testing, enabling focused unit tests for each game element.
-
-#### KNOWN CODE SMELLS
-
-> This section should describe 3 to 5 different code smells that you have identified in your current implementation.
+------
 
 ### TESTING
 
 - Screenshot of coverage report.
-- Link to mutation testing report.
+<p align="center" justify="center">
+  <img src="image/Testing/TestCoverage.png"/>
+</p>
+<p align="center">
+  <b><i>Image 14. Test Coverage</i></b>
+</p>
+<br>
+<br/>

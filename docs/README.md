@@ -15,16 +15,13 @@ This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás S
 - **Random PowerBox Power** - When a PowerBox is created, a random PowerStrategy will be selected.
 
 The following figure shows how the **Collision detection between two objects** feature was implemented:
-
 <p align="center" justify="center">
   <img src="image/Features/Collision.png"/>
 </p>
 <p align="center">
   <b><i>Image 1. Collision feature</i></b>
 </p>
-<br>
 <br/>
-
 The following figure shows how the **Applying power to the ball when it collides with a Power Box** feature was implemented:
 
 <p align="center" justify="center">
@@ -45,7 +42,7 @@ The following figure shows how the **Random PowerBox Power** feature was impleme
   <b><i>Image 3. Random PowerBox Power feature</i></b>
 </p>
 <br>
-<br/>
+
 
 ### PLANNED FEATURES
 
@@ -76,7 +73,6 @@ The following figure shows a Mockup of how the Game Screen feature will be displ
 <p align="center">
   <b><i>Image 5. GameScreen feature</i></b>
 </p>
-<br>
 <br/>
 
 ### DESIGN
@@ -85,7 +81,7 @@ The following figure shows a Mockup of how the Game Screen feature will be displ
 
 **Problem in Context**
 
-In the Pong Game project, there is a need for managing different screens and options based on the player's input, such as gameplay and menu navigation. We found the State Pattern to be the most suitable for the intended functionality, due to its ability to represent various states independently and enable the easy addition of new states without modifying existing code
+In the Pong Game project, there is the need for managing different screens and options based on the player's input, such as gameplay and menu navigation. We found the State Pattern to be the most suitable for the intended functionality, due to its ability to represent various states independently and enable the easy addition of new states without modifying existing code
 
 **The Pattern**
 
@@ -102,7 +98,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 6. State UML diagram</i></b>
 </p>
-<br>
+
 <br/>
 
 These classes can be found in the following files:
@@ -238,12 +234,11 @@ The **Strategy** design pattern was selected to address the challenges associate
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
 <p align="center" justify="center">
-  <img src="image/UML/Power-UPStrategy.drawio.png"/>
+  <img src="image/UML/PowerStrategy.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 11. State classes UML Diagram</i></b>
+  <b><i>Image 11. PowerStrategy classes UML Diagram</i></b>
 </p>
-<br>
 <br/>
 
 These classes can be found in the following files:
@@ -284,10 +279,10 @@ The Observer pattern defines a one-to-many dependency between objects so that wh
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
 <p align="center" justify="center">
-  <img src="image/UML/Strategy.drawio.png"/>
+  <img src="image/UML/Observer.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 12. Strategy classes UML Diagram</i></b>
+  <b><i>Image 12. Observer Pattern classes UML Diagram</i></b>
 </p>
 <br>
 <br/>
@@ -335,7 +330,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
   <img src="image/UML/PaddleStrategy.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 11. State classes UML Diagram</i></b>
+  <b><i>Image 13. PaddleStrategy classes UML Diagram</i></b>
 </p>
 <br>
 <br/>
@@ -380,20 +375,23 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <img src="image/UML/Creator.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 13. Creator classes UML Diagram</i></b>
+  <b><i>Image 14. Creator classes UML Diagram</i></b>
 </p>
 <br>
 <br/>
 These classes can be found in the following files:
 
+- [CourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/CourtFactory.java)
+- [DefaultCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/DefaultCourtFactory.java)
+- [RandomCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/RandomCourtFactory.java)
 - [ElementCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/ElementCreator.java)
-- [PaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/PaddleCreator.java)
-- [PowerBoxCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/PowerBoxCreator.java)
-- [PowerStrategyCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/PowerStrategyCreator.java)
+- [PaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PaddleCreator.java)
+- [PowerBoxCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerBoxCreator.java)
+- [PowerStrategyCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerStrategyCreator.java)
 
 **Consequences**
 
-The use of the Observer Pattern in the current design allows the following benefits:
+The use of the Factory Method Pattern in the current design allows the following benefits:
 
 - Flexibility and Extensibility: The Factory Method pattern allows for easy extension of the game elements without modifying existing code. New factories can be added to create new types of elements.
 
@@ -408,7 +406,7 @@ The use of the Observer Pattern in the current design allows the following benef
   <img src="image/Testing/TestCoverage.png"/>
 </p>
 <p align="center">
-  <b><i>Image 14. Test Coverage</i></b>
+  <b><i>Image 15. Test Coverage</i></b>
 </p>
 <br>
 <br/>

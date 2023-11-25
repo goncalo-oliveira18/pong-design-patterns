@@ -1,8 +1,8 @@
 package Pong.model.creator.factory;
 
 import Pong.model.CourtModel;
-import Pong.model.creator.element.BallCreator;
-import Pong.model.creator.element.PaddleCreator;
+import Pong.model.creator.elements.BallCreator;
+import Pong.model.creator.elements.PaddleCreator;
 
 public class DefaultCourtFactory extends CourtFactory{
     private BallCreator ballCreator;

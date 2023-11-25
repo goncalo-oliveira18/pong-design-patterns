@@ -1,12 +1,11 @@
 package Pong.view;
 
 import Pong.GUI.GUI;
-import Pong.model.CourtModel;
-import Pong.model.ScoreboardModel;
+import Pong.model.ScoreBoardModel;
 
-public class ScoreBoardView extends View<ScoreboardModel> {
+public class ScoreBoardView extends View<ScoreBoardModel> {
 
-    public ScoreBoardView(ScoreboardModel model, GUI gui) {
+    public ScoreBoardView(ScoreBoardModel model, GUI gui) {
         super(model, gui);
     }
 

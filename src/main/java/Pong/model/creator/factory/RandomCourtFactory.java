@@ -1,7 +1,7 @@
 package Pong.model.creator.factory;
 
 import Pong.model.CourtModel;
-import Pong.model.creator.element.PowerBoxCreator;
+import Pong.model.creator.elements.PowerBoxCreator;
 
 public class RandomCourtFactory extends CourtFactory{
     private PowerBoxCreator powerBoxCreator;

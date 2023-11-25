@@ -6,6 +6,7 @@ import Pong.model.elements.ElementModel;
 import java.util.List;
 
 public abstract class CourtFactory {
+    CourtFactory(){}
     CourtModel courtModel;
     public CourtFactory(CourtModel courtModel){
         this.courtModel = courtModel;

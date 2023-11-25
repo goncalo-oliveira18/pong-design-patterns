@@ -28,7 +28,6 @@ public class CourtModel extends Model{
         ballList = new ArrayList<>();
         paddleList = new ArrayList<>();
         powerBoxList = new ArrayList<>();
-        courtFactory.createElements();
     }
 
     public static int getPaddleHeight(){return PADDLE_HEIGHT;}
@@ -38,6 +37,7 @@ public class CourtModel extends Model{
     public static int getCourtWidth(){return COURT_WIDTH;}
     public static int getPowerBoxWidth(){return POWERBOX_WIDTH;}
     public static int getBallDiameter(){return BALL_DIAMETER;}
+    public void createElements(){courtFactory.createElements();}
     public void setCourtFactory(CourtFactory courtFactory){
         this.courtFactory = courtFactory;
     }

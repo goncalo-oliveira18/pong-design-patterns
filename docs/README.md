@@ -30,7 +30,6 @@ The following figure shows how the **Applying power to the ball when it collides
 <p align="center">
   <b><i>Image 2. Applying power to the ball feature</i></b>
 </p>
-<br>
 <br/>
 
 The following figure shows how the **Random PowerBox Power** feature was implemented:
@@ -98,7 +97,6 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 6. State UML diagram</i></b>
 </p>
-
 <br/>
 
 These classes can be found in the following files:
@@ -139,7 +137,6 @@ The following figures show how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 7. MVC Diagram</i></b>
 </p>
-<br>
 <br/>
 
 <p align="center" justify="center">
@@ -148,7 +145,6 @@ The following figures show how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 8. Model classes UML Diagram</i></b>
 </p>
-<br>
 <br/>
 
 <p align="center" justify="center">
@@ -157,7 +153,6 @@ The following figures show how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 9. Controller classes UML Diagram</i></b>
 </p>
-<br>
 <br/>
 
 <p align="center" justify="center">
@@ -166,7 +161,6 @@ The following figures show how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 10. View classes UML Diagram</i></b>
 </p>
-<br>
 <br/>
 
 These classes can be found in the following files:
@@ -284,7 +278,6 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 12. Observer Pattern classes UML Diagram</i></b>
 </p>
-<br>
 <br/>
 
 These classes can be found in the following files:
@@ -332,7 +325,6 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 13. PaddleStrategy classes UML Diagram</i></b>
 </p>
-<br>
 <br/>
 
 These classes can be found in the following files:
@@ -384,7 +376,7 @@ These classes can be found in the following files:
 - [CourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/CourtFactory.java)
 - [DefaultCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/DefaultCourtFactory.java)
 - [RandomCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/RandomCourtFactory.java)
-- [ElementCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/ElementCreator.java)
+- [ElementCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/ElementCreator.java)
 - [PaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PaddleCreator.java)
 - [PowerBoxCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerBoxCreator.java)
 - [PowerStrategyCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerStrategyCreator.java)

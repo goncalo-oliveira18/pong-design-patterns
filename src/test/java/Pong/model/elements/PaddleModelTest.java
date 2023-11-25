@@ -1,16 +1,11 @@
 package Pong.model.elements;
 
-import Pong.controller.CourtController;
-import Pong.model.CourtModel;
 import Pong.model.Position;
-import Pong.model.elements.PaddleModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 public class PaddleModelTest {
@@ -27,15 +22,15 @@ public class PaddleModelTest {
     }
     @Test
     public void testMoveUp_Down(){
-        paddle.setPosition(paddle.moveUp());
-        paddle.setPosition(paddle.moveDown());
+        paddle.setPosition(paddle.moveUpOne());
+        paddle.setPosition(paddle.moveDownOne());
         assertEquals(20,paddle.getPosition().getY());
-        paddle.setPosition(paddle.moveUp());
-        paddle.setPosition(paddle.moveUp());
+        paddle.setPosition(paddle.moveUpOne());
+        paddle.setPosition(paddle.moveUpOne());
         assertEquals(14,paddle.getPosition().getY());
-        paddle.setPosition(paddle.moveDown());
-        paddle.setPosition(paddle.moveDown());
-        paddle.setPosition(paddle.moveDown());
+        paddle.setPosition(paddle.moveDownOne());
+        paddle.setPosition(paddle.moveDownOne());
+        paddle.setPosition(paddle.moveDownOne());
         assertEquals(23,paddle.getPosition().getY());
     }
 

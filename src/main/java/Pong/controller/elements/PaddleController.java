@@ -45,13 +45,20 @@ public class PaddleController extends ElementController implements KeyObserver {
     }
 
     @Override
-    public void moveUp() {
-        movePaddle(paddleModel.moveUp());
+    public void moveUpOne() {
+        movePaddle(paddleModel.moveUpOne());
     }
-
     @Override
-    public void moveDown() {
-        movePaddle(paddleModel.moveDown());
+    public void moveUpTwo() {
+        movePaddle(paddleModel.moveUpTwo());
+    }
+    @Override
+    public void moveDownOne() {
+        movePaddle(paddleModel.moveDownOne());
+    }
+    @Override
+    public void moveDownTwo() {
+        movePaddle(paddleModel.moveDownTwo());
     }
 
 }

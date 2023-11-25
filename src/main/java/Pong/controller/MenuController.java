@@ -5,13 +5,14 @@ import Pong.Game;
 import Pong.model.MenuModel;
 import Pong.view.MenuView;
 
-public class MenuController extends Controller<MenuModel> implements KeyObserver{
+public class MenuController extends Controller<MenuModel> implements KeyObserver {
     //private Gui gui;
     public MenuController(MenuModel model, GUI gui) {//vai receber Gui para o MenuView
         super(model, gui);
     }
+
     @Override
-    protected void setView(GUI gui){
+    protected void setView(GUI gui) {
         view = new MenuView(model, gui); //vai passar Gui
     }
 
@@ -22,17 +23,27 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
 
     @Override
     public void keyPressed() {
-        //if action = UP moveUp
-        //if action = DOWN moveDown
+        //if action = UP moveUpOne
+        //if action = DOWN moveDownOne
     }
 
     @Override
-    public void moveUp() {
+    public void moveUpOne() {
         model.setPreviousOption();
     }
 
     @Override
-    public void moveDown() {
+    public void moveDownOne() {
         model.setNextOption();
+    }
+
+    @Override
+    public void moveUpTwo() {
+        //Do nothing
+    }
+
+    @Override
+    public void moveDownTwo() {
+        //Do nothing
     }
 }

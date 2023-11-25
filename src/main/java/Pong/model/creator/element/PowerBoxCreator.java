@@ -1,8 +1,11 @@
 package Pong.model.creator.element;
 
 import Pong.MyRandom;
+import Pong.model.CourtModel;
 import Pong.model.elements.PowerBoxModel;
 import Pong.model.elements.PowerStrategy;
+
+import java.util.List;
 
 public class PowerBoxCreator extends ElementCreator<PowerBoxModel> {
     private PowerStrategy powerStrategy;
@@ -13,9 +16,11 @@ public class PowerBoxCreator extends ElementCreator<PowerBoxModel> {
         powerStrategyCreator = new PowerStrategyCreator();
     }
     @Override
-    public PowerBoxModel create() {
+    public void create(List<PowerBoxModel> elementModelList) {
         int option = random.nextInt() % 2;
+        int x = random.nextInt() % CourtModel.getCourtWidth();
+        int y = random.nextInt() % CourtModel.getCourtHeight();
         powerStrategy = powerStrategyCreator.createPowerStrategy(option);
-        return new PowerBoxModel(x, y, width, height, powerStrategy);
+        elementModelList.add(new PowerBoxModel(x, y, CourtModel.getPaddleWidth(), CourtModel.getPowerBoxHeight(), powerStrategy));
     }
 }

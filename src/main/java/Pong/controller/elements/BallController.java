@@ -20,6 +20,6 @@ public class BallController extends ElementController{
     }
 
     public void moveBall(){
-        model.getBall().move();
+        model.getBalls().move();
     }
 }

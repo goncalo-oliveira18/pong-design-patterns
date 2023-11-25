@@ -1,7 +1,6 @@
 package Pong.controller.elements;
 
 import Pong.GUI.GUI;
-import Pong.controller.elements.BallController;
 import Pong.model.CourtModel;
 import Pong.model.elements.BallModel;
 import org.junit.jupiter.api.BeforeEach;
@@ -35,9 +34,9 @@ public class BallControllerTest {
     }
     @Test
     public void moveBallTest(){
-        when(model.getBall()).thenReturn(mock(BallModel.class));
+        when(model.getBalls()).thenReturn(mock(BallModel.class));
         ballController.moveBall();
-        verify(model, times(1)).getBall();
+        verify(model, times(1)).getBalls();
         verifyNoMoreInteractions(model);
     }
 

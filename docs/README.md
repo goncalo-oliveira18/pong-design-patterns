@@ -15,13 +15,16 @@ This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás S
 - **Random PowerBox Power** - When a PowerBox is created, a random PowerStrategy will be selected.
 
 The following figure shows how the **Collision detection between two objects** feature was implemented:
+
 <p align="center" justify="center">
   <img src="image/Features/Collision.png"/>
 </p>
 <p align="center">
   <b><i>Image 1. Collision feature</i></b>
 </p>
+<br>
 <br/>
+
 The following figure shows how the **Applying power to the ball when it collides with a Power Box** feature was implemented:
 
 <p align="center" justify="center">
@@ -30,6 +33,7 @@ The following figure shows how the **Applying power to the ball when it collides
 <p align="center">
   <b><i>Image 2. Applying power to the ball feature</i></b>
 </p>
+<br>
 <br/>
 
 The following figure shows how the **Random PowerBox Power** feature was implemented:
@@ -41,7 +45,7 @@ The following figure shows how the **Random PowerBox Power** feature was impleme
   <b><i>Image 3. Random PowerBox Power feature</i></b>
 </p>
 <br>
-
+<br/>
 
 ### PLANNED FEATURES
 
@@ -72,6 +76,7 @@ The following figure shows a Mockup of how the Game Screen feature will be displ
 <p align="center">
   <b><i>Image 5. GameScreen feature</i></b>
 </p>
+<br>
 <br/>
 
 ### DESIGN
@@ -80,7 +85,7 @@ The following figure shows a Mockup of how the Game Screen feature will be displ
 
 **Problem in Context**
 
-In the Pong Game project, there is the need for managing different screens and options based on the player's input, such as gameplay and menu navigation. We found the State Pattern to be the most suitable for the intended functionality, due to its ability to represent various states independently and enable the easy addition of new states without modifying existing code
+In the Pong Game project, there is a need for managing different screens and options based on the player's input, such as gameplay and menu navigation. We found the State Pattern to be the most suitable for the intended functionality, due to its ability to represent various states independently and enable the easy addition of new states without modifying existing code
 
 **The Pattern**
 
@@ -97,6 +102,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 6. State UML diagram</i></b>
 </p>
+<br>
 <br/>
 
 These classes can be found in the following files:
@@ -137,6 +143,7 @@ The following figures show how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 7. MVC Diagram</i></b>
 </p>
+<br>
 <br/>
 
 <p align="center" justify="center">
@@ -145,6 +152,7 @@ The following figures show how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 8. Model classes UML Diagram</i></b>
 </p>
+<br>
 <br/>
 
 <p align="center" justify="center">
@@ -153,6 +161,7 @@ The following figures show how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 9. Controller classes UML Diagram</i></b>
 </p>
+<br>
 <br/>
 
 <p align="center" justify="center">
@@ -161,6 +170,7 @@ The following figures show how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 10. View classes UML Diagram</i></b>
 </p>
+<br>
 <br/>
 
 These classes can be found in the following files:
@@ -212,12 +222,11 @@ However, its implementation also came with a liability:
 ------
 
 
-#### Power-Up Strategy Design Pattern Implementation Design
+#### Strategy Design Pattern Implementation Design
 
 **Problem in Context**
 
 In the Pong Game project, the implementation of various power-up effects for the power boxes introduced a challenge. Initially, the code for power-up effects was tightly coupled with the power box class, making it difficult to add new power-ups or modify existing ones without modifying the power box code.
-
 
 **The Pattern**
 
@@ -228,19 +237,20 @@ The **Strategy** design pattern was selected to address the challenges associate
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
 <p align="center" justify="center">
-  <img src="image/UML/PowerStrategy.drawio.png"/>
+  <img src="image/UML/Strategy.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 11. PowerStrategy classes UML Diagram</i></b>
+  <b><i>Image 11. State classes UML Diagram</i></b>
 </p>
+<br>
 <br/>
 
 These classes can be found in the following files:
 
-- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerBoxModel.java)
-- [PowerStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerStrategy.java)
-- [ReflectionPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/ReflectionPower.java)
-- [SpeedPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/SpeedPower.java)
+- [PowerBoxModel](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
+- [PowerStrategy](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
+- [ReflectionPower](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
+- [SpeedPower](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
 
 **Consequences**
 
@@ -252,12 +262,11 @@ The use of the Strategy Pattern in the current design allows the following benef
 
 ------
 
-#### Keyboard Input Handling with Observer Pattern
+#### Observer Design Pattern Implementation Design
 
 **Problem in Context**
 
-In the Pong game, handling keyboard input is crucial for controlling both the menu and the paddles.
-Therefore, there was the need to design a responsive and modular system that allows different components (Menu and Paddles) to independently respond to keyboard input events without tight coupling.
+In the Pong Game project, there was a need to efficiently handle and notify different game components about keyboard input events. The initial implementation lacked a systematic way to notify various entities (observers) when keyboard input occurred. This led to code duplication and a lack of a clear structure for handling input events across multiple game elements.
 
 **The Pattern**
 
@@ -266,27 +275,23 @@ The Observer pattern defines a one-to-many dependency between objects so that wh
 
 **Implementation**
 
-- **Subject-Observer Relationship**: The LanternaGUI class, implementing the GUI interface, acts as the subject that notifies its observers (KeyObserver instances) about keyboard input events.
-- **Observer Interface**: The KeyObserver interface defines the keyPressed method, which is implemented by concrete observers (MenuController and PaddleController). This method allows each observer to independently respond to keyboard input based on its specific responsibilities.
-- **Dynamic Notification**: When there is a keyboard input event, the LanternaGUI notifies its observers by calling their keyPressed methods. Each observer then interprets the input and performs the necessary actions, such as controlling the menu or moving paddles.
-
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
 <p align="center" justify="center">
-  <img src="image/UML/Observer.drawio.png"/>
+  <img src="image/UML/Strategy.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 12. Observer Pattern classes UML Diagram</i></b>
+  <b><i>Image 12. Strategy classes UML Diagram</i></b>
 </p>
+<br>
 <br/>
 
 These classes can be found in the following files:
 
-- [GUI](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/GUI/GUI.java)
-- [LanternaGUI](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/GUI/LanternaGUI.java)
-- [KeyObserver](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/KeyObserver.java)
-- [MenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/MenuController.java)
-- [PaddleController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/PaddleController.java)
+- [LanternaGUI](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
+- [KeyObserver](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
+- [MenuController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
+- [PaddleController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
 
 **Consequences**
 
@@ -299,67 +304,19 @@ The use of the Observer Pattern in the current design allows the following benef
 - Reusability: The KeyObserver interface allows for the reuse of observer logic across different game components.
 
 ------
-#### PaddleModel Strategy Design Pattern Implementation Design
+
+#### Factory Method Pattern in Pong Game
 
 **Problem in Context**
 
-As the Pong game evolved, the need arose to enhance the design to support multiple paddles with distinct control strategies.
-The goal was to allow for the addition of more paddles in the future without significant modifications to the existing codebase.
-Not only that, but there was also the necessity of creating a uniform interface for all paddles to facilitate GUI updates through the Observer pattern.
-
-**The Pattern**
-
-The **Strategy Pattern** was employed to address the dynamic behavior of paddles.
-Each strategy encapsulates the control logic, allowing paddles to behave differently based on their assigned strategy.
-
-**Implementation**
-
-- **PaddleModel Enhancement**: The PaddleModel class was extended to include a PaddleStrategy interface, with concrete implementations such as PaddleStrategyOne (PaddleModel only moves according to keyboard keys 'w' and 's') and PaddleStrategyTwo (PaddleModel only moves according to keyboard arrow keys up and down).
-- **GUI Observer Pattern**: The uniform interface provided by the PaddleStrategy allows GUI components to observe paddles uniformly. This design decision enhances maintainability and extensibility by promoting a consistent interface for observing and updating paddle behavior.
-
-The following figure shows how the pattern’s roles were mapped to the application classes.
-
-<p align="center" justify="center">
-  <img src="image/UML/PaddleStrategy.drawio.png"/>
-</p>
-<p align="center">
-  <b><i>Image 13. PaddleStrategy classes UML Diagram</i></b>
-</p>
-<br/>
-
-These classes can be found in the following files:
-
-- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleModel.java)
-- [PaddleStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleStrategy.java)
-- [PaddleOneStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleOneStrategy.java)
-- [PaddleTwoStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleTwoStrategy.java)
-
-**Consequences**
-
-The use of the Strategy Pattern in the current design allows the following benefits:
-
-- Scalability: The Strategy Pattern facilitates the addition of more paddles with diverse control strategies, making the game more dynamic and adaptable to future enhancements.
-- Maintainability: The design promotes a modular structure, making it easier to maintain and extend the codebase. New paddle control strategies can be introduced without altering existing code.
-- Consistent GUI Integration: The Observer pattern leverages the uniform PaddleStrategy interface to seamlessly integrate paddles into the GUI, enhancing consistency and reducing the complexity of GUI updates.
-
-------
-
-#### Dynamic Element Creation with Factory Method Pattern
-
-**Problem in Context**
-
-In the Pong game, there is a need to create various game elements such as paddles, balls, and power boxes at different timings. Each of these elements requires specific instantiation logic, and the game may evolve to introduce new types of elements with different creation processes.
+In the Pong game, there is a need to create various game elements such as paddles, balls, and power boxes. Each of these elements requires specific instantiation logic, and the game may evolve to introduce new types of elements with different creation processes.
 Therefore, there was the need for flexibility, extensibility, and easy substitution of different types of elements.
 
 **The Pattern**
 
-The **Factory Method** design pattern The Factory Method Pattern is a creational design that provides a way of creating instances of a class while also allowing subclasses to alter the type of objects that will be created. It involves defining an abstract class for creating an object but leaves the choice of its type to the subclasses.
+The **Factory Method** design pattern is a creational design pattern that defines an interface for creating an object but leaves the choice of its type to the subclasses, creating an instance of a particular class.
 
 **Implementation**
-
-- **Abstract Factory**: The CourtFactory abstract class defines a set of factory methods, each responsible for creating a specific type of game element (createPaddle, createBall, createPowerBox, etc.).
-- **Concrete Factories**: The DefaultCourtFactory and RandomCourtFactory classes extend CourtFactory and provide concrete implementations for the creation of elements. The RandomCourtFactory introduces a new PowerBoxCreator for random power box generation.
-- **Element Creators**: Element creators (PaddleCreator, BallCreator, PowerBoxCreator) encapsulate the logic for creating instances of respective models. These creators are responsible for adding the created models to a list, enabling the dynamic addition of elements.
 
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
@@ -367,30 +324,26 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <img src="image/UML/Creator.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 14. Creator classes UML Diagram</i></b>
+  <b><i>Image 13. Creator classes UML Diagram</i></b>
 </p>
 <br>
 <br/>
 These classes can be found in the following files:
 
-- [CourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/CourtFactory.java)
-- [DefaultCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/DefaultCourtFactory.java)
-- [RandomCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/RandomCourtFactory.java)
-- [ElementCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/ElementCreator.java)
-- [PaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PaddleCreator.java)
-- [PowerBoxCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerBoxCreator.java)
-- [PowerStrategyCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerStrategyCreator.java)
+- [ElementCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/ElementCreator.java)
+- [PaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/PaddleCreator.java)
+- [PowerBoxCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/PowerBoxCreator.java)
+- [PowerStrategyCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/PowerStrategyCreator.java)
 
 **Consequences**
 
-The use of the Factory Method Pattern in the current design allows the following benefits:
+The use of the Observer Pattern in the current design allows the following benefits:
 
 - Flexibility and Extensibility: The Factory Method pattern allows for easy extension of the game elements without modifying existing code. New factories can be added to create new types of elements.
 
 - Separation of Concerns: The creation logic for each type of game element is encapsulated within its respective factory, promoting a clean separation of concerns.
 
-**Note**: At the moment, we are considering the implementation of Creator classes for View and Controller classes, in order to allow a separation of concerns, scalability and extensibility. It wasn't yet implemented due to concerns regarding its complexity and a tight deadline.
-
+- Ease of Testing: The use of interfaces facilitates the substitution of actual factories with mock implementations during testing, enabling focused unit tests for each game element.
 ------
 
 ### TESTING
@@ -400,7 +353,7 @@ The use of the Factory Method Pattern in the current design allows the following
   <img src="image/Testing/TestCoverage.png"/>
 </p>
 <p align="center">
-  <b><i>Image 15. Test Coverage</i></b>
+  <b><i>Image 14. Test Coverage</i></b>
 </p>
 <br>
 <br/>

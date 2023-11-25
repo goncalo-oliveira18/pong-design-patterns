@@ -2,11 +2,11 @@ package Pong.controller;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.ScoreBoardModel;
+import Pong.model.ScoreboardModel;
 import Pong.view.ScoreBoardView;
 
-public class ScoreBoardController extends Controller<ScoreBoardModel> {
-    public ScoreBoardController(ScoreBoardModel model, GUI gui) {
+public class ScoreBoardController extends Controller<ScoreboardModel> {
+    public ScoreBoardController(ScoreboardModel model, GUI gui) {
         super(model, gui);
     }
     @Override

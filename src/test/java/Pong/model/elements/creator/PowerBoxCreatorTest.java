@@ -1,6 +1,6 @@
 package Pong.model.elements.creator;
 import Pong.MyRandom;
-import Pong.model.creator.elements.PowerBoxCreator;
+import Pong.model.creator.element.PowerBoxCreator;
 import Pong.model.elements.PowerBoxModel;
 import Pong.model.elements.ReflectionPower;
 import Pong.model.elements.SpeedPower;

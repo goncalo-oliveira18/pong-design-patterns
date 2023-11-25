@@ -7,12 +7,9 @@ import Pong.model.elements.SpeedPower;
 import java.util.Random;
 
 public class PowerStrategyCreator {
-    private int option;
-    public PowerStrategyCreator(int option){
-        this.option = option;
-    }
+    public PowerStrategyCreator(){}
 
-    public PowerStrategy createPowerStrategy(){
+    public PowerStrategy createPowerStrategy(int option){
         if(option == 0) return createReflectionPower();
         else return createSpeedPower();
     }

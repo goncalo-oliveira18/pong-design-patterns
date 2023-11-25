@@ -12,12 +12,17 @@ This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás S
 - **Applying power to the ball when it collides with a Power Box** - When the ball hits a Power Box, its characteristic will change, according to the type of the Power Box.
 - **Random Ball direction** - The initial direction of the ball is randomly chosen.
 - **Ball movement** - The ball is able to move according to its direction and speed.
+- **Random PowerBox Power** - When a PowerBox is created, a random PowerStrategy will be selected.
 
 The following figure shows how the **Collision detection between two objects** feature was implemented:
 
 ![img](image/Features/Collision.png)
 
 The following figure shows how the **Applying power to the ball when it collides with a Power Box** feature was implemented:
+
+![img](image/Features/applyPower.png)
+
+The following figure shows how the **Random PowerBox Power** feature was implemented:
 
 ![img](image/Features/applyPower.png)
 ### PLANNED FEATURES

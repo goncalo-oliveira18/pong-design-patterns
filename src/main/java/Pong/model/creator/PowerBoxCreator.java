@@ -13,12 +13,12 @@ public class PowerBoxCreator extends ElementCreator<PowerBoxModel> {
     private MyRandom random;
     public PowerBoxCreator(MyRandom random){
         this.random = random;
+        powerStrategyCreator = new PowerStrategyCreator();
     }
     @Override
     public PowerBoxModel create(int x, int y, int width, int height) {
         int option = random.nextInt() % 2;
-        powerStrategyCreator = new PowerStrategyCreator(option);
-        powerStrategy = powerStrategyCreator.createPowerStrategy();
+        powerStrategy = powerStrategyCreator.createPowerStrategy(option);
         return new PowerBoxModel(x, y, width, height, powerStrategy);
     }
 }

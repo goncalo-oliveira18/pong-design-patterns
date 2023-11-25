@@ -1,4 +1,4 @@
-package Pong.model.creator;
+package Pong.model.creator.element;
 
 import Pong.model.elements.PowerStrategy;
 import Pong.model.elements.ReflectionPower;

@@ -1,9 +1,6 @@
 package Pong.model.elements.creator;
 
-import Pong.controller.elements.PaddleController;
-import Pong.model.Position;
-import Pong.model.creator.PowerBoxCreator;
-import Pong.model.creator.PowerStrategyCreator;
+import Pong.model.creator.element.PowerStrategyCreator;
 import Pong.model.elements.PowerStrategy;
 import Pong.model.elements.ReflectionPower;
 import Pong.model.elements.SpeedPower;

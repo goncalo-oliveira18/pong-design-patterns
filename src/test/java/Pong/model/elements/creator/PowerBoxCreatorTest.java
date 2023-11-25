@@ -1,8 +1,7 @@
 package Pong.model.elements.creator;
 import Pong.MyRandom;
-import Pong.model.creator.PowerBoxCreator;
+import Pong.model.creator.element.PowerBoxCreator;
 import Pong.model.elements.PowerBoxModel;
-import Pong.model.elements.PowerStrategy;
 import Pong.model.elements.ReflectionPower;
 import Pong.model.elements.SpeedPower;
 import org.junit.jupiter.api.Test;
@@ -21,7 +20,7 @@ public class PowerBoxCreatorTest {
             }
         }
         PowerBoxCreator powerBoxCreator = new PowerBoxCreator(new MyRandomStub());
-        PowerBoxModel powerBoxModel = powerBoxCreator.create(1, 2, 3, 4);
+        PowerBoxModel powerBoxModel = powerBoxCreator.create();
         assertNotNull(powerBoxModel);
         assertEquals(1, powerBoxModel.getPosition().getX());
         assertEquals(2, powerBoxModel.getPosition().getY());
@@ -39,7 +38,7 @@ public class PowerBoxCreatorTest {
             }
         }
         PowerBoxCreator powerBoxCreator = new PowerBoxCreator(new MyRandomStub());
-        PowerBoxModel powerBoxModel = powerBoxCreator.create(2, 3, 4, 5);
+        PowerBoxModel powerBoxModel = powerBoxCreator.create();
         assertNotNull(powerBoxModel);
         assertEquals(2, powerBoxModel.getPosition().getX());
         assertEquals(3, powerBoxModel.getPosition().getY());

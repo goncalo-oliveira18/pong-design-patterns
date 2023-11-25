@@ -15,7 +15,7 @@ public class BallController extends ElementController{
         moveBall();
     }
     @Override
-    public void setView(GUI gui){
+    protected void setView(GUI gui){
         view = new BallView(getModel(), gui); //vai passar Gui
     }
 

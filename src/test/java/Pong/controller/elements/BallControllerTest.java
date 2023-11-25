@@ -6,18 +6,25 @@ import Pong.model.elements.BallModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 public class BallControllerTest {
     private BallController ballController;
+    private BallModel ball;
     private CourtModel model;
     @BeforeEach
     public void setUp(){
         model = mock(CourtModel.class);
         GUI gui = mock(GUI.class);
-        ballController = new BallController(model, gui);
+        ball = mock(BallModel.class);
+        List<BallModel> ballModelList = Arrays.asList(ball);
+        ballController = new BallController(model, gui, ballModelList);
 
     }
     @Test
@@ -34,10 +41,9 @@ public class BallControllerTest {
     }
     @Test
     public void moveBallTest(){
-        when(model.getBalls()).thenReturn(mock(BallModel.class));
         ballController.moveBall();
-        verify(model, times(1)).getBalls();
-        verifyNoMoreInteractions(model);
+        verify(ball, times(1)).move();
+        verifyNoMoreInteractions(ball);
     }
 
 

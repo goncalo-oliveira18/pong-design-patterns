@@ -3,18 +3,22 @@ package Pong.controller.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.CourtModel;
+import Pong.model.elements.PowerBoxModel;
 import Pong.view.elements.PowerBoxView;
 
-public class PowerBoxController extends ElementController{
+import java.util.List;
 
-    public PowerBoxController(CourtModel model, GUI gui) {
+public class PowerBoxController extends ElementController{
+    private List<PowerBoxModel> powerBoxModelList;
+
+    public PowerBoxController(CourtModel model, GUI gui, List<PowerBoxModel> powerBoxModelList) {
         super(model, gui);
+        this.powerBoxModelList = powerBoxModelList;
     }
 
 
     @Override
-    protected void setView(GUI gui) {
-        view = new PowerBoxView(getModel(), gui);
+    protected void setView(GUI gui){
     }
 
     @Override

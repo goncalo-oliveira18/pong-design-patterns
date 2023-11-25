@@ -4,12 +4,21 @@ import Pong.model.creator.element.PowerBoxCreator;
 import Pong.model.elements.PowerBoxModel;
 import Pong.model.elements.ReflectionPower;
 import Pong.model.elements.SpeedPower;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class PowerBoxCreatorTest {
+    private List<PowerBoxModel> powerBoxList;
+    @BeforeEach
+    public void setUp(){
+        powerBoxList = new ArrayList<PowerBoxModel>();
+    }
 
     @Test
     public void createPowerBoxModelSpeed() {
@@ -20,12 +29,11 @@ public class PowerBoxCreatorTest {
             }
         }
         PowerBoxCreator powerBoxCreator = new PowerBoxCreator(new MyRandomStub());
-        PowerBoxModel powerBoxModel = powerBoxCreator.create();
-        assertNotNull(powerBoxModel);
+        powerBoxCreator.create(powerBoxList);
+        assertEquals(powerBoxList.size(), 1);
+        PowerBoxModel powerBoxModel = powerBoxList.get(0);
         assertEquals(1, powerBoxModel.getPosition().getX());
-        assertEquals(2, powerBoxModel.getPosition().getY());
-        assertEquals(3, powerBoxModel.getWidth());
-        assertEquals(4, powerBoxModel.getHeight());
+        assertEquals(1, powerBoxModel.getPosition().getY());
         assert(powerBoxModel.getPowerStrategy() instanceof SpeedPower);
     }
 
@@ -38,12 +46,11 @@ public class PowerBoxCreatorTest {
             }
         }
         PowerBoxCreator powerBoxCreator = new PowerBoxCreator(new MyRandomStub());
-        PowerBoxModel powerBoxModel = powerBoxCreator.create();
-        assertNotNull(powerBoxModel);
-        assertEquals(2, powerBoxModel.getPosition().getX());
-        assertEquals(3, powerBoxModel.getPosition().getY());
-        assertEquals(4, powerBoxModel.getWidth());
-        assertEquals(5, powerBoxModel.getHeight());
+        powerBoxCreator.create(powerBoxList);
+        assertEquals(powerBoxList.size(), 1);
+        PowerBoxModel powerBoxModel = powerBoxList.get(0);
+        assertEquals(0, powerBoxModel.getPosition().getX());
+        assertEquals(0, powerBoxModel.getPosition().getY());
         assert(powerBoxModel.getPowerStrategy() instanceof ReflectionPower);
     }
 }

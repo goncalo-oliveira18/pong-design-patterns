@@ -9,20 +9,26 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 public class PaddleControllerTest {
     private PaddleController paddleController1;
+    private List<PaddleModel> paddleModelList;
     private PaddleModel paddleModel;
 
     @BeforeEach
     public void setUp(){
-        CourtModel model = Mockito.mock(CourtModel.class);
         paddleModel = Mockito.mock(PaddleModel.class);
+        paddleModelList = Arrays.asList(paddleModel);
+        CourtModel model = Mockito.mock(CourtModel.class);
         GUI gui = mock(GUI.class);
-        paddleController1=new PaddleController(model, gui, paddleModel);
+        paddleController1=new PaddleController(model, gui, paddleModelList);
     }
     @Test
     public void canPaddleMoveTest() {
@@ -42,20 +48,19 @@ public class PaddleControllerTest {
     @Test
     public void movePaddleTest() {
         PaddleController paddleControllerSpy = spy(paddleController1);
-
         Position validPosition = new Position(1, 1);
         doReturn(true).when(paddleControllerSpy).canPaddleMove(validPosition);
-        paddleControllerSpy.movePaddle(validPosition);
+        paddleControllerSpy.movePaddle(validPosition, paddleModelList.get(0));
 
-        verify(paddleControllerSpy, times(1)).movePaddle(validPosition);
+        verify(paddleControllerSpy, times(1)).movePaddle(validPosition, paddleModelList.get(0));
         verify(paddleControllerSpy, times(1)).canPaddleMove(validPosition);
         verify(paddleModel, times(1)).setPosition(validPosition);
 
         Position invalidPosition = new Position(2, 2);
 
         doReturn(false).when(paddleControllerSpy).canPaddleMove(invalidPosition);
-        paddleControllerSpy.movePaddle(invalidPosition);
-        verify(paddleControllerSpy, times(1)).movePaddle(invalidPosition);
+        paddleControllerSpy.movePaddle(invalidPosition, paddleModelList.get(0));
+        verify(paddleControllerSpy, times(1)).movePaddle(invalidPosition, paddleModelList.get(0));
         verify(paddleControllerSpy, times(1)).canPaddleMove(invalidPosition);
         verify(paddleModel, times(0)).setPosition(invalidPosition);
     }

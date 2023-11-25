@@ -3,11 +3,17 @@ package Pong.controller.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.CourtModel;
+import Pong.model.elements.BallModel;
+import Pong.model.elements.PowerBoxModel;
 import Pong.view.elements.BallView;
 
+import java.util.List;
+
 public class BallController extends ElementController{
-    public BallController(CourtModel model, GUI gui){
+    List<BallModel> ballModelList;
+    public BallController(CourtModel model, GUI gui, List<BallModel> ballModelList){
         super(model, gui);
+        this.ballModelList = ballModelList;
     }
 
     @Override
@@ -16,10 +22,11 @@ public class BallController extends ElementController{
     }
     @Override
     protected void setView(GUI gui){
-        view = new BallView(getModel(), gui); //vai passar Gui
     }
 
     public void moveBall(){
-        model.getBalls().move();
+        for(BallModel ball : ballModelList) {
+            ball.move();
+        }
     }
 }

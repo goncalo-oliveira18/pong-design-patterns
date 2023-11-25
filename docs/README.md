@@ -222,11 +222,12 @@ However, its implementation also came with a liability:
 ------
 
 
-#### Strategy Design Pattern Implementation Design
+#### Power-Up Strategy Design Pattern Implementation Design
 
 **Problem in Context**
 
 In the Pong Game project, the implementation of various power-up effects for the power boxes introduced a challenge. Initially, the code for power-up effects was tightly coupled with the power box class, making it difficult to add new power-ups or modify existing ones without modifying the power box code.
+
 
 **The Pattern**
 
@@ -237,7 +238,7 @@ The **Strategy** design pattern was selected to address the challenges associate
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
 <p align="center" justify="center">
-  <img src="image/UML/Strategy.drawio.png"/>
+  <img src="image/UML/Power-UPStrategy.drawio.png"/>
 </p>
 <p align="center">
   <b><i>Image 11. State classes UML Diagram</i></b>
@@ -247,10 +248,56 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 
 These classes can be found in the following files:
 
-- [PowerBoxModel](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [PowerStrategy](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [ReflectionPower](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
-- [SpeedPower](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
+- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerBoxModel.java)
+- [PowerStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerStrategy.java)
+- [ReflectionPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/ReflectionPower.java)
+- [SpeedPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/SpeedPower.java)
+
+**Consequences**
+
+The use of the Strategy Pattern in the current design allows the following benefits:
+
+- Flexibility: The Strategy pattern provides flexibility by encapsulating each power-up effect in a separate strategy class. This facilitates the addition of new power-ups without modifying existing code.
+- Scalability: As new power-ups are introduced, they can be implemented as additional strategy classes, contributing to a more scalable and modular design.
+- Code Reusability: Strategies can be reused in other parts of the codebase, promoting a more modular and maintainable system.
+
+------
+
+#### PaddleModel Strategy Design Pattern Implementation Design
+
+**Problem in Context**
+
+As the Pong game evolved, the need arose to enhance the design to support multiple paddles with distinct control strategies.
+The goal was to allow for the addition of more paddles in the future without significant modifications to the existing codebase.
+Not only that, but there was also the necessity of creating a uniform interface for all paddles to facilitate GUI updates through the Observer pattern.
+
+**The Pattern**
+
+The **Strategy Pattern** was employed to address the dynamic behavior of paddles.
+Each strategy encapsulates the control logic, allowing paddles to behave differently based on their assigned strategy.
+
+**Implementation**
+
+- **PaddleModel Enhancement**: The PaddleModel class was extended to include a PaddleStrategy interface, with concrete implementations such as PaddleStrategyOne (PaddleModel only moves according to keyboard keys 'w' and 's') and PaddleStrategyTwo (PaddleModel only moves according to keyboard arrow keys up and down).
+- **GUI Observer Pattern**: The uniform interface provided by the PaddleStrategy allows GUI components to observe paddles uniformly. This design decision enhances maintainability and extensibility by promoting a consistent interface for observing and updating paddle behavior.
+
+The following figure shows how the pattern’s roles were mapped to the application classes.
+
+<p align="center" justify="center">
+  <img src="image/UML/PaddleStrategy.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 11. State classes UML Diagram</i></b>
+</p>
+<br>
+<br/>
+
+These classes can be found in the following files:
+
+- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleModel.java)
+- [PaddleStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleStrategy.java)
+- [PaddleOneStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleOneStrategy.java)
+- [PaddleTwoStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleTwoStrategy.java)
 
 **Consequences**
 

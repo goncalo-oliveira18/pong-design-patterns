@@ -389,6 +389,8 @@ The use of the Factory Method Pattern in the current design allows the following
 
 - Separation of Concerns: The creation logic for each type of game element is encapsulated within its respective factory, promoting a clean separation of concerns.
 
+**Note**: At the moment, we are considering the implementation of Creator classes for View and Controller classes, in order to allow a separation of concerns, scalability and extensibility. It wasn't yet implemented due to concerns regarding its complexity and a tight deadline.
+
 ------
 
 ### TESTING

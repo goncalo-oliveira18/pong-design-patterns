@@ -414,7 +414,6 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 15. Creator classes UML Diagram</i></b>
 </p>
-<br>
 <br/>
 These classes can be found in the following files:
 

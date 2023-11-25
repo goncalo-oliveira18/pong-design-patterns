@@ -233,7 +233,6 @@ The following figures show how the pattern’s roles were mapped to the applicat
 <p align="center">
   <b><i>Image 11. Composite Pattern Diagram</i></b>
 </p>
-<br>
 <br/>
 
 

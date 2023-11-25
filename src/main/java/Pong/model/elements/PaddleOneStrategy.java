@@ -3,14 +3,17 @@ package Pong.model.elements;
 import Pong.model.Position;
 
 public class PaddleOneStrategy implements PaddleStrategy {
+    public PaddleOneStrategy(){}
     @Override
     public void moveUpOne(Position position) {
-        position = new Position(position.getX(),position.getY()-speed);
+        position.setX(position.getX());
+        position.setY(position.getY()-speed);
     }
 
     @Override
     public void moveDownOne(Position position) {
-        position = new Position(position.getX(),position.getY()+speed);
+        position.setX(position.getX());
+        position.setY(position.getY()+speed);
     }
 
     @Override

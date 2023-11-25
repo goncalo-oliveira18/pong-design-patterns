@@ -91,28 +91,29 @@ public class BallModelTest {
                     //5, 10, 4
     @Test
     public void testCollisionWithPaddle(){
-        PaddleModel paddleLeftCollision = new PaddleModel(1, 10, 4, 4);
-        PaddleModel paddleRightCollision = new PaddleModel(9, 10, 4, 4);
-        PaddleModel paddleLeftNoCollision = new PaddleModel(0, 10, 4, 4);
-        PaddleModel paddleRightNoCollision = new PaddleModel(10, 10, 4, 4);
+        PaddleStrategy paddleStrategy = mock(PaddleStrategy.class);
+        PaddleModel paddleLeftCollision = new PaddleModel(1, 10, 4, 4, paddleStrategy);
+        PaddleModel paddleRightCollision = new PaddleModel(9, 10, 4, 4, paddleStrategy);
+        PaddleModel paddleLeftNoCollision = new PaddleModel(0, 10, 4, 4, paddleStrategy);
+        PaddleModel paddleRightNoCollision = new PaddleModel(10, 10, 4, 4, paddleStrategy);
         assertTrue(ball.collision(paddleLeftCollision));
         assertTrue(ball.collision(paddleRightCollision));
         assertFalse(ball.collision(paddleLeftNoCollision));
         assertFalse(ball.collision(paddleRightNoCollision));
 
-        PaddleModel paddleUpCollision = new PaddleModel(5, 7, 4, 3);
-        PaddleModel paddleDownCollision = new PaddleModel(5, 14, 4, 3);
-        PaddleModel paddleUpNoCollision = new PaddleModel(5, 6, 4, 3);
-        PaddleModel paddleDownNoCollision = new PaddleModel(5, 15, 4, 3);
+        PaddleModel paddleUpCollision = new PaddleModel(5, 7, 4, 3, paddleStrategy);
+        PaddleModel paddleDownCollision = new PaddleModel(5, 14, 4, 3, paddleStrategy);
+        PaddleModel paddleUpNoCollision = new PaddleModel(5, 6, 4, 3, paddleStrategy);
+        PaddleModel paddleDownNoCollision = new PaddleModel(5, 15, 4, 3, paddleStrategy);
         assertTrue(ball.collision(paddleUpCollision));
         assertTrue(ball.collision(paddleDownCollision));
         assertFalse(ball.collision(paddleUpNoCollision));
         assertFalse(ball.collision(paddleDownNoCollision));
 
-        PaddleModel paddleOtherCollision1 = new PaddleModel(7, 7, 4, 3);
-        PaddleModel paddleOtherCollision2 = new PaddleModel(8, 13, 4, 3);
-        PaddleModel paddleOtherNoCollision1 = new PaddleModel(0, 0, 2, 1);
-        PaddleModel paddleOtherNoCollision2 = new PaddleModel(23, 27, 1, 2);
+        PaddleModel paddleOtherCollision1 = new PaddleModel(7, 7, 4, 3, paddleStrategy);
+        PaddleModel paddleOtherCollision2 = new PaddleModel(8, 13, 4, 3, paddleStrategy);
+        PaddleModel paddleOtherNoCollision1 = new PaddleModel(0, 0, 2, 1, paddleStrategy);
+        PaddleModel paddleOtherNoCollision2 = new PaddleModel(23, 27, 1, 2, paddleStrategy);
         assertTrue(ball.collision(paddleUpCollision));
         assertTrue(ball.collision(paddleDownCollision));
         assertFalse(ball.collision(paddleUpNoCollision));

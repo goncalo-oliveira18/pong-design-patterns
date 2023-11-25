@@ -211,6 +211,52 @@ However, its implementation also came with a liability:
 
 ------
 
+#### Composite Design Pattern
+
+**Problem in Context**
+
+When we started developing the model for the Pong Game, the need arose to implement a robust collision detection mechanism to handle interactions between various game elements such as the ball, paddles, and power boxes.
+The challenge was to design a flexible and scalable collision detection system, which would allow the ball to bounce.
+
+**The Pattern**
+
+The **Composite Pattern** is employed to create a unified structure for game elements by introducing an abstract class, ElementModel, and its concrete inheritors (BallModel, PaddleModel, PowerBoxModel).
+This pattern allows treating individual objects and compositions of objects uniformly. It simplifies the collision detection process by providing a common interface for interacting with different types of game elements.
+
+**Implementation**
+
+The following figures show how the pattern’s roles were mapped to the application classes.
+
+<p align="center" justify="center">
+  <img src="image/UML/Composite.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 11. Composite Pattern Diagram</i></b>
+</p>
+<br>
+<br/>
+
+
+These classes can be found in the following files:
+
+Model classes:
+- [ElementModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/ElementModel.java)
+- [BallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/BallModel.java)
+- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleModel.java)
+- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerBoxModel.java)
+
+
+**Consequences**
+
+The use of the Composite Pattern in the current design allows the following benefits:
+
+- Unified Collision Detection: The Composite Pattern provides a unified structure for collision detection, treating individual elements and compositions uniformly. This simplifies the overall collision handling process.
+
+- Scalability: As new game elements are introduced, extending the system is straightforward. Concrete components encapsulate their collision detection logic, promoting a scalable and modular design.
+
+- Flexibility: The pattern allows for handling complex collisions involving multiple elements, contributing to the adaptability and extensibility of the collision detection system.
+
+------
 
 #### Power-Up Strategy Design Pattern Implementation Design
 
@@ -231,7 +277,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
   <img src="image/UML/PowerStrategy.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 11. PowerStrategy classes UML Diagram</i></b>
+  <b><i>Image 12. PowerStrategy classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -276,7 +322,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
   <img src="image/UML/Observer.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 12. Observer Pattern classes UML Diagram</i></b>
+  <b><i>Image 13. Observer Pattern classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -323,7 +369,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
   <img src="image/UML/PaddleStrategy.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 13. PaddleStrategy classes UML Diagram</i></b>
+  <b><i>Image 14. PaddleStrategy classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -367,7 +413,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <img src="image/UML/Creator.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 14. Creator classes UML Diagram</i></b>
+  <b><i>Image 15. Creator classes UML Diagram</i></b>
 </p>
 <br>
 <br/>
@@ -389,7 +435,7 @@ The use of the Factory Method Pattern in the current design allows the following
 
 - Separation of Concerns: The creation logic for each type of game element is encapsulated within its respective factory, promoting a clean separation of concerns.
 
-**Note**: At the moment, we are considering the implementation of Creator classes for View and Controller classes, in order to allow a separation of concerns, scalability and extensibility. It wasn't yet implemented due to concerns regarding its complexity and a tight deadline.
+**Note**: At the moment, we are considering the implementation of Creator classes for View and Controller classes, in order to allow a separation of concerns, scalability and extensibility. It wasn't yet implemented due to concerns regarding its complexity, which is a big liability, and a tight deadline.
 
 ------
 

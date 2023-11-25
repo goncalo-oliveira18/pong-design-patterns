@@ -21,6 +21,6 @@ public class PowerBoxCreator extends ElementCreator<PowerBoxModel> {
         int x = random.nextInt() % CourtModel.getCourtWidth();
         int y = random.nextInt() % CourtModel.getCourtHeight();
         powerStrategy = powerStrategyCreator.createPowerStrategy(option);
-        elementModelList.add(new PowerBoxModel(x, y, CourtModel.getPaddleWidth(), CourtModel.getPowerBoxHeight(), powerStrategy));
+        elementModelList.add(new PowerBoxModel(x, y, CourtModel.getPowerBoxWidth(), CourtModel.getPowerBoxHeight(), powerStrategy));
     }
 }

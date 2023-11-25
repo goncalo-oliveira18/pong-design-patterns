@@ -9,27 +9,22 @@ import Pong.view.CourtView;
 public class CourtController extends Controller<CourtModel>{
     //private Gui gui;
     private BallController ballController;
-    private PaddleController paddleController1;
-    private PaddleController paddleController2;
+    private PaddleController paddleController;
     private PowerBoxController powerBoxController;
     public CourtController(CourtModel model, GUI gui) {//vai receber Gui para o MenuView
         super(model, gui);
-        paddleController1 = createPaddleController1(model, gui);
-        paddleController2=createPaddleController2(model, gui);
+        paddleController = createPaddleController(model, gui);
         ballController = createBallController(model, gui);
         powerBoxController = createPowerBoxController(model, gui);
     }
-    private PaddleController createPaddleController1(CourtModel modelArg, GUI gui){
-        return new PaddleController(modelArg, gui, modelArg.getPaddle1());
-    }
-    private PaddleController createPaddleController2(CourtModel modelArg, GUI gui){
-        return new PaddleController(modelArg, gui, modelArg.getPaddle2());
+    private PaddleController createPaddleController(CourtModel modelArg, GUI gui){
+        return new PaddleController(modelArg, gui, modelArg.getPaddles());
     }
     private BallController createBallController(CourtModel modelArg, GUI gui){
-        return new BallController(modelArg, gui);
+        return new BallController(modelArg, gui, modelArg.getBalls());
     }
     private PowerBoxController createPowerBoxController(CourtModel modelArg, GUI gui){
-        return new PowerBoxController(modelArg, gui);
+        return new PowerBoxController(modelArg, gui, modelArg.getPowerBoxes());
     }
     @Override
     protected void setView(GUI gui){
@@ -39,8 +34,7 @@ public class CourtController extends Controller<CourtModel>{
     @Override
     public void execute(Game game) {
         draw();
-        paddleController1.execute(game);
-        paddleController2.execute(game);
+        paddleController.execute(game);
         ballController.execute(game);
         powerBoxController.execute(game);
     }

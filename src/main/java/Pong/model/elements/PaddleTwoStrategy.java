@@ -5,24 +5,28 @@ import Pong.model.Position;
 public class PaddleTwoStrategy implements PaddleStrategy {
     public PaddleTwoStrategy(){}
     @Override
-    public void moveUpOne(Position position) {
+    public Position moveUpOne(Position position) {
         //Do nothing
+        return position;
     }
 
     @Override
-    public void moveDownOne(Position position) {
+    public Position moveDownOne(Position position) {
         //Do nothing
+        return position;
     }
 
     @Override
-    public void moveUpTwo(Position position) {
+    public Position moveUpTwo(Position position) {
         position.setX(position.getX());
         position.setY(position.getY()-speed);
+        return position;
     }
 
     @Override
-    public void moveDownTwo(Position position) {
+    public Position moveDownTwo(Position position) {
         position.setX(position.getX());
         position.setY(position.getY()+speed);
+        return position;
     }
 }

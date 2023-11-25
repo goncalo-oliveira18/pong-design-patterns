@@ -1,6 +1,8 @@
 package Pong.model;
 
 import Pong.model.creator.element.ElementCreator;
+import Pong.model.creator.factory.CourtFactory;
+import Pong.model.creator.factory.DefaultCourtFactory;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
 import Pong.model.elements.PowerBoxModel;
@@ -9,12 +11,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CourtModel extends Model{
-    private List<PaddleModel> paddleModelList;
-    private List<BallModel> ballModelList;
+    private List<PaddleModel> paddleList;
+    private List<BallModel> ballList;
     private List<PowerBoxModel> powerBoxList;
-    private ElementCreator<BallModel> ballCreator;
-    private ElementCreator<PaddleModel> paddleCreator;
-    private ElementCreator<PowerBoxModel> powerBoxCreator;
+    private CourtFactory courtFactory;
     static int PADDLE_HEIGHT=8;
     static int PADDLE_WIDTH=4;
     static int BALL_DIAMETER=2;
@@ -25,7 +25,11 @@ public class CourtModel extends Model{
 
 
     public CourtModel(){
+        courtFactory = new DefaultCourtFactory(this);
+        ballList = new ArrayList<>();
+        paddleList = new ArrayList<>();
         powerBoxList = new ArrayList<>();
+        courtFactory.createElements();
     }
 
     public static int getPaddleHeight(){return PADDLE_HEIGHT;}
@@ -35,10 +39,12 @@ public class CourtModel extends Model{
     public static int getCourtWidth(){return COURT_WIDTH;}
     public static int getPowerBoxWidth(){return POWERBOX_WIDTH;}
     public static int getBallDiameter(){return BALL_DIAMETER;}
-
-    public List<PaddleModel> getPaddles(){
-        return paddleModelList;
+    public void setCourtFactory(CourtFactory courtFactory){
+        this.courtFactory = courtFactory;
     }
-    public List<BallModel> getBalls(){return ballModelList;}
+    public List<PaddleModel> getPaddles(){
+        return paddleList;
+    }
+    public List<BallModel> getBalls(){return ballList;}
     public List<PowerBoxModel> getPowerBoxes(){return powerBoxList;}
 }

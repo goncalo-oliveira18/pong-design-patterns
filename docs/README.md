@@ -263,6 +263,54 @@ The use of the Strategy Pattern in the current design allows the following benef
 
 ------
 
+#### Keyboard Input Handling with Observer Pattern
+
+**Problem in Context**
+
+In the Pong game, handling keyboard input is crucial for controlling both the menu and the paddles.
+Therefore, there was the need to design a responsive and modular system that allows different components (Menu and Paddles) to independently respond to keyboard input events without tight coupling.
+
+**The Pattern**
+
+The **Observer** design pattern was chosen to address the challenge of efficiently notifying multiple game components about keyboard input events.
+The Observer pattern defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
+
+**Implementation**
+
+- **Subject-Observer Relationship**: The LanternaGUI class, implementing the GUI interface, acts as the subject that notifies its observers (KeyObserver instances) about keyboard input events.
+- **Observer Interface**: The KeyObserver interface defines the keyPressed method, which is implemented by concrete observers (MenuController and PaddleController). This method allows each observer to independently respond to keyboard input based on its specific responsibilities.
+- **Dynamic Notification**: When there is a keyboard input event, the LanternaGUI notifies its observers by calling their keyPressed methods. Each observer then interprets the input and performs the necessary actions, such as controlling the menu or moving paddles.
+
+The following figure shows how the pattern’s roles were mapped to the application classes.
+
+<p align="center" justify="center">
+  <img src="image/UML/Strategy.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 12. Strategy classes UML Diagram</i></b>
+</p>
+<br>
+<br/>
+
+These classes can be found in the following files:
+
+- [GUI](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/GUI/GUI.java)
+- [LanternaGUI](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/GUI/LanternaGUI.java)
+- [KeyObserver](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/KeyObserver.java)
+- [MenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/MenuController.java)
+- [PaddleController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/PaddleController.java)
+
+**Consequences**
+
+The use of the Observer Pattern in the current design allows the following benefits:
+
+- Decoupling: The Observer pattern decouples the subject (keyboard input) from its observers (KeyObservers). This allows for a more modular and maintainable design, where changes in one part of the system do not necessitate changes in others.
+
+- Scalability: New game components can easily be added as observers without modifying existing code, contributing to a scalable and extensible architecture.
+
+- Reusability: The KeyObserver interface allows for the reuse of observer logic across different game components.
+
+------
 #### PaddleModel Strategy Design Pattern Implementation Design
 
 **Problem in Context**
@@ -303,67 +351,28 @@ These classes can be found in the following files:
 
 The use of the Strategy Pattern in the current design allows the following benefits:
 
-- Flexibility: The Strategy pattern provides flexibility by encapsulating each power-up effect in a separate strategy class. This facilitates the addition of new power-ups without modifying existing code.
-- Scalability: As new power-ups are introduced, they can be implemented as additional strategy classes, contributing to a more scalable and modular design.
-- Code Reusability: Strategies can be reused in other parts of the codebase, promoting a more modular and maintainable system.
+- Scalability: The Strategy Pattern facilitates the addition of more paddles with diverse control strategies, making the game more dynamic and adaptable to future enhancements.
+- Maintainability: The design promotes a modular structure, making it easier to maintain and extend the codebase. New paddle control strategies can be introduced without altering existing code.
+- Consistent GUI Integration: The Observer pattern leverages the uniform PaddleStrategy interface to seamlessly integrate paddles into the GUI, enhancing consistency and reducing the complexity of GUI updates.
 
 ------
 
-#### Observer Design Pattern Implementation Design
+#### Dynamic Element Creation with Factory Method Pattern
 
 **Problem in Context**
 
-In the Pong Game project, there was a need to efficiently handle and notify different game components about keyboard input events. The initial implementation lacked a systematic way to notify various entities (observers) when keyboard input occurred. This led to code duplication and a lack of a clear structure for handling input events across multiple game elements.
-
-**The Pattern**
-
-The **Observer** design pattern was chosen to address the challenge of efficiently notifying multiple game components about keyboard input events.
-The Observer pattern defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
-
-**Implementation**
-
-The following figure shows how the pattern’s roles were mapped to the application classes.
-
-<p align="center" justify="center">
-  <img src="image/UML/Strategy.drawio.png"/>
-</p>
-<p align="center">
-  <b><i>Image 12. Strategy classes UML Diagram</i></b>
-</p>
-<br>
-<br/>
-
-These classes can be found in the following files:
-
-- [LanternaGUI](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [KeyObserver](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
-- [MenuController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [PaddleController](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
-
-**Consequences**
-
-The use of the Observer Pattern in the current design allows the following benefits:
-
-- Decoupling: The Observer pattern decouples the subject (keyboard input) from its observers (KeyObservers). This allows for a more modular and maintainable design, where changes in one part of the system do not necessitate changes in others.
-
-- Scalability: New game components can easily be added as observers without modifying existing code, contributing to a scalable and extensible architecture.
-
-- Reusability: The KeyObserver interface allows for the reuse of observer logic across different game components.
-
-------
-
-#### Factory Method Pattern in Pong Game
-
-**Problem in Context**
-
-In the Pong game, there is a need to create various game elements such as paddles, balls, and power boxes. Each of these elements requires specific instantiation logic, and the game may evolve to introduce new types of elements with different creation processes.
+In the Pong game, there is a need to create various game elements such as paddles, balls, and power boxes at different timings. Each of these elements requires specific instantiation logic, and the game may evolve to introduce new types of elements with different creation processes.
 Therefore, there was the need for flexibility, extensibility, and easy substitution of different types of elements.
 
 **The Pattern**
 
-The **Factory Method** design pattern is a creational design pattern that defines an interface for creating an object but leaves the choice of its type to the subclasses, creating an instance of a particular class.
+The **Factory Method** design pattern The Factory Method Pattern is a creational design that provides a way of creating instances of a class while also allowing subclasses to alter the type of objects that will be created. It involves defining an abstract class for creating an object but leaves the choice of its type to the subclasses.
 
 **Implementation**
+
+- **Abstract Factory**: The CourtFactory abstract class defines a set of factory methods, each responsible for creating a specific type of game element (createPaddle, createBall, createPowerBox, etc.).
+- **Concrete Factories**: The DefaultCourtFactory and RandomCourtFactory classes extend CourtFactory and provide concrete implementations for the creation of elements. The RandomCourtFactory introduces a new PowerBoxCreator for random power box generation.
+- **Element Creators**: Element creators (PaddleCreator, BallCreator, PowerBoxCreator) encapsulate the logic for creating instances of respective models. These creators are responsible for adding the created models to a list, enabling the dynamic addition of elements.
 
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
@@ -390,7 +399,6 @@ The use of the Observer Pattern in the current design allows the following benef
 
 - Separation of Concerns: The creation logic for each type of game element is encapsulated within its respective factory, promoting a clean separation of concerns.
 
-- Ease of Testing: The use of interfaces facilitates the substitution of actual factories with mock implementations during testing, enabling focused unit tests for each game element.
 ------
 
 ### TESTING

@@ -1,6 +1,7 @@
 package Pong;
 
 import Pong.GUI.GUI;
+import Pong.model.MenuModel;
 import Pong.state.MenuState;
 import Pong.state.State;
 
@@ -9,8 +10,7 @@ public class Game {
 
     private GUI gui;
     public Game(){
-
-        this.state = new MenuState(gui);
+        this.state = new MenuState(gui, new MenuModel());
     }
     public void setState(State state){}
     public void run(){

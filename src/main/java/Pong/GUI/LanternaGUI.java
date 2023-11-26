@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LanternaGUI implements GUI{
-    private final Screen screen;
+    final Screen screen;
     private List<KeyObserver> keyObservers;
     public LanternaGUI(Screen screen) {
         this.screen = screen;
@@ -33,7 +33,7 @@ public class LanternaGUI implements GUI{
         this.screen = createScreen(terminal);
         keyObservers = new ArrayList<>();
     }
-    private Screen createScreen(Terminal terminal) throws IOException {
+    protected Screen createScreen(Terminal terminal) throws IOException {
         final Screen screen;
         screen = new TerminalScreen(terminal);
 
@@ -42,7 +42,7 @@ public class LanternaGUI implements GUI{
         screen.doResizeIfNecessary();
         return screen;
     }
-    private Terminal createTerminal(int width, int height) throws IOException {
+    protected Terminal createTerminal(int width, int height) throws IOException {
         TerminalSize terminalSize = new TerminalSize(width, height + 1);
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
                 .setInitialTerminalSize(terminalSize);

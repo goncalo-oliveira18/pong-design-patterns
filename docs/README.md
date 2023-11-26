@@ -389,7 +389,7 @@ The use of the Strategy Pattern in the current design allows the following benef
 
 ------
 
-#### Dynamic Element Creation with Factory Method Pattern
+#### Dynamic Element Creation with Factory Method Pattern and Abstract Factory
 
 **Problem in Context**
 
@@ -415,11 +415,13 @@ The following figure shows how the pattern’s roles were mapped to the applicat
   <b><i>Image 15. Creator classes UML Diagram</i></b>
 </p>
 <br/>
-These classes can be found in the following files:
+The classes related to Abstract Factory can be found in the following files:
 
 - [CourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/CourtFactory.java)
 - [DefaultCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/DefaultCourtFactory.java)
 - [RandomCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/RandomCourtFactory.java)
+
+The classes related to Factory Method can be found in the following files:
 - [ElementCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/ElementCreator.java)
 - [PaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PaddleCreator.java)
 - [PowerBoxCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerBoxCreator.java)
@@ -433,7 +435,9 @@ The use of the Factory Method Pattern in the current design allows the following
 
 - Separation of Concerns: The creation logic for each type of game element is encapsulated within its respective factory, promoting a clean separation of concerns.
 
-**Note**: At the moment, we are considering the implementation of Creator classes for View and Controller classes, in order to allow a separation of concerns, scalability and extensibility. It wasn't yet implemented due to concerns regarding its complexity, which is a big liability, and a tight deadline.
+>**Note**: At the moment, we are considering a change regarding the Abstract Factory classes: a CourtFactory, could possibly also create a CourtModel. The only problem is that, currently, RandomCourtFactory isn't a usual Factory Class, as it only adds PowerBoxes randomly throughout the game. In fact, it doesn't create the initial state of it.
+Not only that, but we are also studying the possibility of implementing Creator classes for View and Controller classes, in order to allow a separation of concerns, scalability and extensibility. It hasn't yet been implemented due to concerns regarding its complexity, which is a big liability, and a tight deadline.
+
 
 ------
 

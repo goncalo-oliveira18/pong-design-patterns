@@ -43,10 +43,9 @@ public class LanternaGUI implements GUI{
         return screen;
     }
     protected Terminal createTerminal(int width, int height) throws IOException {
-        TerminalSize terminalSize = new TerminalSize(width, height + 1);
+        TerminalSize terminalSize = new TerminalSize(width, height);
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
                 .setInitialTerminalSize(terminalSize);
-        terminalFactory.setForceAWTOverSwing(true);
         Terminal terminal = terminalFactory.createTerminal();
         return terminal;
     }
@@ -54,7 +53,7 @@ public class LanternaGUI implements GUI{
     public boolean getNextAction() throws IOException {
         KeyStroke keyStroke = screen.pollInput();
         if (keyStroke == null) return true;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q'){
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q' || keyStroke.getKeyType() == KeyType.EOF){
             return false;
         }
        notifyObservers(keyStroke);

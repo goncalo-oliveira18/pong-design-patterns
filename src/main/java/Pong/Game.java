@@ -20,7 +20,7 @@ public class Game {
     }
     public void setState(State state){}
     public void run() throws IOException {
-        int FPS = 30;
+        int FPS = 40;
         int frameTime = 1000 / FPS;
 
         boolean running = true;

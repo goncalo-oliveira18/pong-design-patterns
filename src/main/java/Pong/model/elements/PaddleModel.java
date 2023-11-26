@@ -5,7 +5,6 @@ import com.googlecode.lanterna.TextColor;
 
 public class PaddleModel extends ElementModel {
     private PaddleStrategy paddleStrategy;
-    private int speed=3;
 
 
     public PaddleModel(int x, int y, int paddleWidth, int paddleHeight, PaddleStrategy paddleStrategy){

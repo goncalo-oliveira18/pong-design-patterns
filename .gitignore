@@ -1,11 +1,6 @@
-## Gradle ##
-.gradle/
-gradlew.bat
-gradlew
-**/build/
-
-##IntelliJ
-out/
-*.iml
-.idea/
-
+.gitignore
+ build.gradle
+ gradle/
+ gradlew
+ gradlew.bat
+ settings.gradle

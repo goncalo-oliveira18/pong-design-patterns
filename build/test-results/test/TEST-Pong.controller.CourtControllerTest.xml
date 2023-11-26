@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Pong.controller.CourtControllerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2023-11-26T15:45:54" hostname="goncalo-HP-ENVY-Laptop-17-ch1xxx" time="0.185">
+  <properties/>
+  <testcase name="setViewTest()" classname="Pong.controller.CourtControllerTest" time="0.182"/>
+  <testcase name="processKeyTest()" classname="Pong.controller.CourtControllerTest" time="0.001"/>
+  <testcase name="executeTest()" classname="Pong.controller.CourtControllerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

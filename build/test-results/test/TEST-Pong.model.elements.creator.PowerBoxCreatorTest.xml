@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Pong.model.elements.creator.PowerBoxCreatorTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2023-11-26T15:45:55" hostname="goncalo-HP-ENVY-Laptop-17-ch1xxx" time="0.001">
+  <properties/>
+  <testcase name="createPowerBoxModelReflection()" classname="Pong.model.elements.creator.PowerBoxCreatorTest" time="0.001"/>
+  <testcase name="createPowerBoxModelSpeed()" classname="Pong.model.elements.creator.PowerBoxCreatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

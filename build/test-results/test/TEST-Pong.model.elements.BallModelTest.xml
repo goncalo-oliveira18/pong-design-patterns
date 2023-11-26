@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Pong.model.elements.BallModelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2023-11-26T15:45:55" hostname="goncalo-HP-ENVY-Laptop-17-ch1xxx" time="0.01">
+  <properties/>
+  <testcase name="testMove()" classname="Pong.model.elements.BallModelTest" time="0.0"/>
+  <testcase name="testSetGetSpeed()" classname="Pong.model.elements.BallModelTest" time="0.0"/>
+  <testcase name="testBallConstructor()" classname="Pong.model.elements.BallModelTest" time="0.0"/>
+  <testcase name="testCollisionWithPaddle()" classname="Pong.model.elements.BallModelTest" time="0.006"/>
+  <testcase name="testGetDirection()" classname="Pong.model.elements.BallModelTest" time="0.001"/>
+  <testcase name="testSetDirection()" classname="Pong.model.elements.BallModelTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

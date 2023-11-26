@@ -7,18 +7,18 @@ import Pong.view.MenuView;
 
 public class MenuController extends Controller<MenuModel> implements KeyObserver {
     //private Gui gui;
-    public MenuController(MenuModel model, GUI gui) {//vai receber Gui para o MenuView
-        super(model, gui);
+    public MenuController(MenuModel model) {//vai receber Gui para o MenuView
+        super(model);
     }
 
     @Override
-    protected void setView(GUI gui) {
-        view = new MenuView(model, gui); //vai passar Gui
+    protected void setView() {
+        view = new MenuView(model);
     }
 
     @Override
-    public void execute(Game game) {
-        draw();
+    public void execute(Game game, GUI gui) {
+        view.draw(gui);
     }
 
     @Override

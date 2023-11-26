@@ -10,12 +10,12 @@ public class Game {
 
     private GUI gui;
     public Game(){
-        this.state = new MenuState(gui, new MenuModel());
+        this.state = new MenuState(new MenuModel());
     }
     public void setState(State state){}
     public void run(){
         while(this.state != null){
-            state.update(this);
+            state.update(this, gui);
             break;
         }
     }

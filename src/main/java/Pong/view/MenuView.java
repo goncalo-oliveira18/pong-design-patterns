@@ -2,12 +2,11 @@ package Pong.view;
 
 import Pong.GUI.GUI;
 import Pong.model.MenuModel;
-import Pong.model.Model;
 
 public class MenuView extends View<MenuModel>{
-    public MenuView(MenuModel menuModel, GUI gui){
-        super(menuModel, gui);
+    public MenuView(MenuModel menuModel){
+        super(menuModel);
     }
     @Override
-    public void draw(){}
+    public void draw(GUI gui){}
 }

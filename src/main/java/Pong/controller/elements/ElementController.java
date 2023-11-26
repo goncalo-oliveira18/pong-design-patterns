@@ -4,15 +4,14 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.Controller;
 import Pong.model.CourtModel;
-import Pong.view.elements.BallView;
 
 public abstract class ElementController extends Controller<CourtModel> {
-    public ElementController(CourtModel model, GUI gui){
-        super(model, gui);
+    public ElementController(CourtModel model){
+        super(model);
     }
     @Override
-    public abstract void execute(Game game);
+    public abstract void execute(Game game, GUI gui);
     @Override
-    protected abstract void setView(GUI gui);
+    protected abstract void setView();
 
 }

@@ -5,12 +5,12 @@ import Pong.controller.CourtController;
 import Pong.model.CourtModel;
 
 public class GameState extends State<CourtModel>{
-    public GameState(GUI gui, CourtModel model) {
-        super(gui, model);
+    public GameState(CourtModel model) {
+        super(model);
     }
     @Override
-    public void createController(CourtModel model, GUI gui) {
-        controller = new CourtController(model, gui);
+    public void createController(CourtModel model) {
+        controller = new CourtController(model);
     }
 
 }

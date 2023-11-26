@@ -1,8 +1,7 @@
 package Pong.model.elements.creator;
 
-import Pong.model.creator.element.BallCreator;
+import Pong.model.creator.elements.BallCreator;
 import Pong.model.elements.BallModel;
-import Pong.model.elements.PowerBoxModel;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

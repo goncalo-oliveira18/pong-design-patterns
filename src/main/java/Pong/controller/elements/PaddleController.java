@@ -12,17 +12,17 @@ import java.util.List;
 public class PaddleController extends ElementController implements KeyObserver {
     private List<PaddleModel> paddleModelList;
 
-    public PaddleController(CourtModel model, GUI gui, List<PaddleModel> paddleModelList) {
-        super(model,gui);
+    public PaddleController(CourtModel model, List<PaddleModel> paddleModelList) {
+        super(model);
         this.paddleModelList = paddleModelList;
     }
     @Override
-    protected void setView(GUI gui){
+    protected void setView(){
 
     }
 
     @Override
-    public void execute(Game game) {
+    public void execute(Game game, GUI gui) {
     }
 
     public void movePaddle(Position position, PaddleModel paddle) {

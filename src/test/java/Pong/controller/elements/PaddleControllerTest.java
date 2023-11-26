@@ -27,8 +27,7 @@ public class PaddleControllerTest {
         paddleModel = Mockito.mock(PaddleModel.class);
         paddleModelList = Arrays.asList(paddleModel);
         CourtModel model = Mockito.mock(CourtModel.class);
-        GUI gui = mock(GUI.class);
-        paddleController1=new PaddleController(model, gui, paddleModelList);
+        paddleController1=new PaddleController(model, paddleModelList);
     }
     @Test
     public void canPaddleMoveTest() {

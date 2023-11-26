@@ -11,32 +11,32 @@ public class CourtController extends Controller<CourtModel>{
     private BallController ballController;
     private PaddleController paddleController;
     private PowerBoxController powerBoxController;
-    public CourtController(CourtModel model, GUI gui) {//vai receber Gui para o MenuView
-        super(model, gui);
-        paddleController = createPaddleController(model, gui);
-        ballController = createBallController(model, gui);
-        powerBoxController = createPowerBoxController(model, gui);
+    public CourtController(CourtModel model) {
+        super(model);
+        paddleController = createPaddleController(model);
+        ballController = createBallController(model);
+        powerBoxController = createPowerBoxController(model);
     }
-    private PaddleController createPaddleController(CourtModel modelArg, GUI gui){
-        return new PaddleController(modelArg, gui, modelArg.getPaddles());
+    private PaddleController createPaddleController(CourtModel modelArg){
+        return new PaddleController(modelArg, modelArg.getPaddles());
     }
-    private BallController createBallController(CourtModel modelArg, GUI gui){
-        return new BallController(modelArg, gui, modelArg.getBalls());
+    private BallController createBallController(CourtModel modelArg){
+        return new BallController(modelArg, modelArg.getBalls());
     }
-    private PowerBoxController createPowerBoxController(CourtModel modelArg, GUI gui){
-        return new PowerBoxController(modelArg, gui, modelArg.getPowerBoxes());
+    private PowerBoxController createPowerBoxController(CourtModel modelArg){
+        return new PowerBoxController(modelArg, modelArg.getPowerBoxes());
     }
     @Override
-    protected void setView(GUI gui){
-        view = new CourtView(model, gui); //vai passar Gui
+    protected void setView(){
+        view = new CourtView(model);
     }
 
     @Override
-    public void execute(Game game) {
-        draw();
-        paddleController.execute(game);
-        ballController.execute(game);
-        powerBoxController.execute(game);
+    public void execute(Game game, GUI gui) {
+        paddleController.execute(game, gui);
+        ballController.execute(game, gui);
+        powerBoxController.execute(game, gui);
+        view.draw(gui);
     }
 
 }

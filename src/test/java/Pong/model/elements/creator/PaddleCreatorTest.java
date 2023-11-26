@@ -1,7 +1,7 @@
 package Pong.model.elements.creator;
 
-import Pong.model.creator.element.BallCreator;
-import Pong.model.creator.element.PaddleCreator;
+
+import Pong.model.creator.elements.PaddleCreator;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
 import org.junit.jupiter.api.Test;

@@ -6,10 +6,10 @@ import Pong.controller.Controller;
 
 public abstract class State <T> {
     protected Controller<T> controller;
-    public State(GUI gui, T model)
+    public State(T model)
     {
-        createController(model, gui);
+        createController(model);
     }
-     public abstract void createController(T model, GUI gui);
-    public void update(Game game){}
+     public abstract void createController(T model);
+    public void update(Game game, GUI gui){}
 }

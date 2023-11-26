@@ -21,10 +21,9 @@ public class BallControllerTest {
     @BeforeEach
     public void setUp(){
         model = mock(CourtModel.class);
-        GUI gui = mock(GUI.class);
         ball = mock(BallModel.class);
         List<BallModel> ballModelList = Arrays.asList(ball);
-        ballController = new BallController(model, gui, ballModelList);
+        ballController = new BallController(model, ballModelList);
 
     }
     @Test

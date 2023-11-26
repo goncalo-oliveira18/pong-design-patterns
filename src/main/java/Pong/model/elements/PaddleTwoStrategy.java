@@ -1,9 +1,16 @@
 package Pong.model.elements;
 
 import Pong.model.Position;
+import com.googlecode.lanterna.TextColor;
 
 public class PaddleTwoStrategy implements PaddleStrategy {
-    public PaddleTwoStrategy(){}
+    public PaddleTwoStrategy(){
+    }
+
+    @Override
+    public TextColor getColor() {
+        return TextColor.ANSI.RED;
+    }
     @Override
     public Position moveUpOne(Position position) {
         //Do nothing
@@ -18,15 +25,13 @@ public class PaddleTwoStrategy implements PaddleStrategy {
 
     @Override
     public Position moveUpTwo(Position position) {
-        position.setX(position.getX());
-        position.setY(position.getY()-speed);
+        position.setY(position.getY() - speed);
         return position;
     }
 
     @Override
     public Position moveDownTwo(Position position) {
-        position.setX(position.getX());
-        position.setY(position.getY()+speed);
+        position.setY(position.getY() + speed);
         return position;
     }
 }

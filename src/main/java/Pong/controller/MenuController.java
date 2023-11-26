@@ -4,6 +4,7 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.MenuModel;
 import Pong.view.MenuView;
+import com.googlecode.lanterna.input.KeyType;
 
 public class MenuController extends Controller<MenuModel> implements KeyObserver {
     //private Gui gui;
@@ -21,11 +22,6 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
         view.draw(gui);
     }
 
-    @Override
-    public void keyPressed(GUI.ACTION action) {
-        //if action = UP moveUpOne
-        //if action = DOWN moveDownOne
-    }
 
     @Override
     public void moveUpOne() {

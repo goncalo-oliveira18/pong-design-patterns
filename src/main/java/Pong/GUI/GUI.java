@@ -1,12 +1,15 @@
 package Pong.GUI;
 
+import Pong.controller.KeyObserver;
 import Pong.model.Position;
+import com.googlecode.lanterna.TextColor;
+
 import java.io.IOException;
 public interface GUI {
 
     boolean getNextAction() throws IOException;
     void drawBall(Position position);
-    void drawPadlle(Position position);
+    void drawPaddle(Position position, TextColor color);
     void drawPowerbox(Position position);
     void drawText(Position position, String text, String color);
     void drawCourt();
@@ -15,6 +18,6 @@ public interface GUI {
     void clear();
     void refresh() throws IOException;
     void close() throws IOException;
+    void addObserver(KeyObserver observer);
 
-    enum ACTION {UP1, DOWN1, UP2, DOWN2, SELECT}
 }

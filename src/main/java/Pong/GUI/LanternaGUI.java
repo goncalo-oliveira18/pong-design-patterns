@@ -1,6 +1,8 @@
 package Pong.GUI;
 
 import Pong.controller.KeyObserver;
+import Pong.model.CourtModel;
+import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -10,9 +12,9 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
-import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 
 import Pong.model.Position;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,50 +27,67 @@ public class LanternaGUI implements GUI{
         keyObservers = new ArrayList<>();
     }
 
+    public LanternaGUI(int width, int height) throws IOException{
+        Terminal terminal = createTerminal(width, height);
+        this.screen = createScreen(terminal);
+        keyObservers = new ArrayList<>();
+    }
+    private Screen createScreen(Terminal terminal) throws IOException {
+        final Screen screen;
+        screen = new TerminalScreen(terminal);
+
+        screen.setCursorPosition(null);
+        screen.startScreen();
+        screen.doResizeIfNecessary();
+        return screen;
+    }
+    private Terminal createTerminal(int width, int height) throws IOException {
+        TerminalSize terminalSize = new TerminalSize(width, height + 1);
+        DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
+                .setInitialTerminalSize(terminalSize);
+        terminalFactory.setForceAWTOverSwing(true);
+        Terminal terminal = terminalFactory.createTerminal();
+        return terminal;
+    }
+
     public boolean getNextAction() throws IOException {
-        ACTION action = null;
-        KeyStroke keyStroke = screen.pollInput();
-        if (keyStroke.getKeyType() == KeyType.Character){
-            char character = keyStroke.getCharacter();
-            if (character == 'q') {
-                return false;
-            }
+        KeyStroke keyStroke = screen.readInput();
+        if (keyStroke == null) return true;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q'){
+            return false;
         }
-        else if (keyStroke.getKeyType() == KeyType.ArrowUp)  action= ACTION.UP2;
-        else if (keyStroke.getKeyType() == KeyType.ArrowDown) action= ACTION.DOWN2;
-        else if (keyStroke.getKeyType() == KeyType.Character){
-            char character = keyStroke.getCharacter();
-            if (character == 'w') {
-                action= ACTION.UP1;
-            }
-        }
-        else if (keyStroke.getKeyType() == KeyType.Character){
-            char character = keyStroke.getCharacter();
-            if (character == 's') {
-                 action= ACTION.DOWN1;
-            }
-        }
-        else if (keyStroke.getKeyType() == KeyType.Enter) action=ACTION.SELECT;
-        else return false;
-        notifyObservers(action);
+       notifyObservers(keyStroke);
         return true;
     }
 
-    public void notifyObservers(ACTION action){
+    public void notifyObservers(KeyStroke keyStroke){
         for (KeyObserver keyObserver:keyObservers){
-            keyObserver.keyPressed(action);
+            keyObserver.keyPressed(keyStroke);
         }
 
     }
 
+    //Temporary function! (Not efficient)
+    public void addObserver(KeyObserver observer){
+        for(KeyObserver observersInList: keyObservers){
+            if(observersInList == observer){
+                return;
+            }
+        }
+        keyObservers.add(observer);
+    }
     @Override
     public void drawBall(Position position) {
 
     }
 
     @Override
-    public void drawPadlle(Position position) {
-
+    public void drawPaddle(Position position, TextColor color) {
+        TextGraphics graphics = screen.newTextGraphics();
+        graphics.setBackgroundColor(color);
+        TerminalPosition topLeftCorner = new TerminalPosition(position.getX(), position.getY());
+        TerminalSize paddleSize = new TerminalSize(CourtModel.getPaddleWidth(), CourtModel.getPaddleHeight());
+        graphics.fillRectangle(topLeftCorner, paddleSize, ' ');
     }
 
     @Override
@@ -84,7 +103,10 @@ public class LanternaGUI implements GUI{
 
     @Override
     public void drawCourt() {
-
+        /*
+        TextGraphics graphics = screen.newTextGraphics();
+        graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
+        graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(50, 50), ' ');*/
     }
 
     @Override

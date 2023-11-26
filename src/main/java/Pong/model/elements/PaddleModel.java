@@ -1,6 +1,7 @@
 package Pong.model.elements;
 
 import Pong.model.Position;
+import com.googlecode.lanterna.TextColor;
 
 public class PaddleModel extends ElementModel {
     private PaddleStrategy paddleStrategy;
@@ -33,7 +34,9 @@ public class PaddleModel extends ElementModel {
         return aux_position;
     }
 
-
+    public TextColor getColor(){
+        return paddleStrategy.getColor();
+    }
 
 
 }

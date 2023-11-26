@@ -1,20 +1,26 @@
 package Pong.model.elements;
 
 import Pong.model.Position;
+import com.googlecode.lanterna.TextColor;
 
 public class PaddleOneStrategy implements PaddleStrategy {
-    public PaddleOneStrategy(){}
+    public PaddleOneStrategy(){
+    }
+
+    @Override
+    public TextColor getColor() {
+        return TextColor.ANSI.BLUE;
+    }
+
     @Override
     public Position moveUpOne(Position position) {
-        position.setX(position.getX());
-        position.setY(position.getY()-speed);
+        position.setY(position.getY() - speed);
         return position;
     }
 
     @Override
     public Position moveDownOne(Position position) {
-        position.setX(position.getX());
-        position.setY(position.getY()+speed);
+        position.setY(position.getY() + speed);
         return position;
     }
 

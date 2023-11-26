@@ -11,5 +11,7 @@ public abstract class State <T> {
         createController(model);
     }
      public abstract void createController(T model);
-    public void update(Game game, GUI gui){}
+    public void update(Game game, GUI gui){
+        controller.execute(game, gui);
+    }
 }

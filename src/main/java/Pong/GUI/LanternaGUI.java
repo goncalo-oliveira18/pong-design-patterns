@@ -2,6 +2,7 @@ package Pong.GUI;
 
 import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
+import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
@@ -51,7 +52,7 @@ public class LanternaGUI implements GUI{
     }
 
     public boolean getNextAction() throws IOException {
-        KeyStroke keyStroke = screen.readInput();
+        KeyStroke keyStroke = screen.pollInput();
         if (keyStroke == null) return true;
         if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q'){
             return false;
@@ -78,7 +79,10 @@ public class LanternaGUI implements GUI{
     }
     @Override
     public void drawBall(Position position) {
-
+        TextGraphics graphics = screen.newTextGraphics();
+        graphics.setForegroundColor(TextColor.Factory.fromString("#00FF00"));
+        graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), 'O');
+        graphics.enableModifiers(SGR.BOLD);
     }
 
     @Override
@@ -103,10 +107,7 @@ public class LanternaGUI implements GUI{
 
     @Override
     public void drawCourt() {
-        /*
-        TextGraphics graphics = screen.newTextGraphics();
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
-        graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(50, 50), ' ');*/
+
     }
 
     @Override

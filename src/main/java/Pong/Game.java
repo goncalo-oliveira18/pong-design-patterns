@@ -20,10 +20,22 @@ public class Game {
     }
     public void setState(State state){}
     public void run() throws IOException {
+        int FPS = 30;
+        int frameTime = 1000 / FPS;
+
         boolean running = true;
         while(running){
+            gui.clear();
+            long startTime = System.currentTimeMillis();
             running = gui.getNextAction();
             state.update(this, gui);
+
+            long elapsedTime = System.currentTimeMillis() - startTime;
+            long sleepTime = frameTime - elapsedTime;
+            try {
+                if (sleepTime > 0) Thread.sleep(sleepTime);
+            } catch (InterruptedException e) {
+            }
             gui.refresh();
         }
         gui.close();

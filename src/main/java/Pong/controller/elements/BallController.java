@@ -27,7 +27,7 @@ public class BallController extends ElementController{
 
     public void moveBall(){
         for(BallModel ball : ballModelList) {
-            ball.setPosition(ball.move());
+          ball.setPosition(ball.move());
         }
     }
 }

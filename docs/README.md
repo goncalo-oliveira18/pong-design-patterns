@@ -13,6 +13,8 @@ This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás S
 - **Random Ball direction** - The initial direction of the ball is randomly chosen.
 - **Ball movement** - The ball is able to move according to its direction and speed.
 - **Random PowerBox Power** - When a PowerBox is created, a random PowerStrategy will be selected.
+- **Paddle Movement** - Each player will control a paddle, moving it up or down. Player One will use the keys 'W' or 'S', while Player Two will use 'Arrow Up' or 'Arrow Down'.
+- **Paddle and Ball drawings** - The Paddles and the Ball are visible in the Game Screen.
 
 The following figure shows how the **Collision detection between two objects** feature was implemented:
 <p align="center" justify="center">
@@ -33,13 +35,13 @@ The following figure shows how the **Applying power to the ball when it collides
 </p>
 <br/>
 
-The following figure shows how the **Random PowerBox Power** feature was implemented:
+The following figure shows the **Paddle and Ball drawings** feature:
 
 <p align="center" justify="center">
-  <img src="image/Features/RandomPower.png"/>
+  <img src="image/Features/GameScreen.png"/>
 </p>
 <p align="center">
-  <b><i>Image 3. Random PowerBox Power feature</i></b>
+  <b><i>Image 3. Paddle and Ball drawings feature</i></b>
 </p>
 <br>
 
@@ -51,7 +53,7 @@ The following figure shows how the **Random PowerBox Power** feature was impleme
 - **Instructions** - The Instructions Menu option will show the controls for the game.
 - **Bouncing Ball** - The ball should bounce and change its direction when it hits a paddle, a Power Box or the upper and lower walls.
 - **Randomly Spawned Power Boxes** - Along the game, Power Boxes will spawn randomly within the court, with a random Power type.
-- **Paddle Movement** - Each player will control a paddle, moving it up or down. Player One will use the keys 'W' or 'S', while Player Two will use 'Arrow Up' or 'Arrow Down'.
+
 
 The following figure shows a Mockup of how the Menu feature will be displayed:
 

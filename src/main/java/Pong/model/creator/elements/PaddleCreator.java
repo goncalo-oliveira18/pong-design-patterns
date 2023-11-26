@@ -1,4 +1,4 @@
-package Pong.model.creator.element;
+package Pong.model.creator.elements;
 
 import Pong.model.CourtModel;
 import Pong.model.elements.*;

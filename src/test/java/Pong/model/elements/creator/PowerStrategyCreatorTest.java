@@ -1,6 +1,6 @@
 package Pong.model.elements.creator;
 
-import Pong.model.creator.element.PowerStrategyCreator;
+import Pong.model.creator.elements.PowerStrategyCreator;
 import Pong.model.elements.PowerStrategy;
 import Pong.model.elements.ReflectionPower;
 import Pong.model.elements.SpeedPower;

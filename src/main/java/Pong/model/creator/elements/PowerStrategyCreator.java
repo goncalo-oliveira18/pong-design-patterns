@@ -1,10 +1,8 @@
-package Pong.model.creator.element;
+package Pong.model.creator.elements;
 
 import Pong.model.elements.PowerStrategy;
 import Pong.model.elements.ReflectionPower;
 import Pong.model.elements.SpeedPower;
-
-import java.util.Random;
 
 public class PowerStrategyCreator {
     public PowerStrategyCreator(){}

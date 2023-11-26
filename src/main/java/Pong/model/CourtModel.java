@@ -1,6 +1,5 @@
 package Pong.model;
 
-import Pong.model.creator.element.ElementCreator;
 import Pong.model.creator.factory.CourtFactory;
 import Pong.model.creator.factory.DefaultCourtFactory;
 import Pong.model.elements.BallModel;

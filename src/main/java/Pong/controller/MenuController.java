@@ -22,7 +22,7 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
     }
 
     @Override
-    public void keyPressed() {
+    public void keyPressed(GUI.ACTION action) {
         //if action = UP moveUpOne
         //if action = DOWN moveDownOne
     }

@@ -25,20 +25,41 @@ public class LanternaGUI implements GUI{
         keyObservers = new ArrayList<>();
     }
 
-    public ACTION getNextAction() throws IOException {
+    public boolean getNextAction() throws IOException {
+        ACTION action = null;
         KeyStroke keyStroke = screen.pollInput();
-        if (keyStroke == null) return ACTION.NONE;
-        if (keyStroke.getKeyType() == KeyType.EOF) return ACTION.QUIT;
-        if (keyStroke.getKeyType() == KeyType.ArrowUp) return ACTION.UP;
-        if (keyStroke.getKeyType() == KeyType.ArrowDown) return ACTION.DOWN;
-        if (keyStroke.getKeyType() == KeyType.Character) return ACTION.UP; //needs to check which character is
-        if (keyStroke.getKeyType() == KeyType.Character) return ACTION.DOWN; //needs to check which character is
-        if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
-
-        return ACTION.NONE;
+        if (keyStroke.getKeyType() == KeyType.Character){
+            char character = keyStroke.getCharacter();
+            if (character == 'q') {
+                return false;
+            }
+        }
+        else if (keyStroke.getKeyType() == KeyType.ArrowUp)  action= ACTION.UP2;
+        else if (keyStroke.getKeyType() == KeyType.ArrowDown) action= ACTION.DOWN2;
+        else if (keyStroke.getKeyType() == KeyType.Character){
+            char character = keyStroke.getCharacter();
+            if (character == 'w') {
+                action= ACTION.UP1;
+            }
+        }
+        else if (keyStroke.getKeyType() == KeyType.Character){
+            char character = keyStroke.getCharacter();
+            if (character == 's') {
+                 action= ACTION.DOWN1;
+            }
+        }
+        else if (keyStroke.getKeyType() == KeyType.Enter) action=ACTION.SELECT;
+        else return false;
+        notifyObservers(action);
+        return true;
     }
 
-    public void notifyObservers(){}
+    public void notifyObservers(ACTION action){
+        for (KeyObserver keyObserver:keyObservers){
+            keyObserver.keyPressed(action);
+        }
+
+    }
 
     @Override
     public void drawBall(Position position) {

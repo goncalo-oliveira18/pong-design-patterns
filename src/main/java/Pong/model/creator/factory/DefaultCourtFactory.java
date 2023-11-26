@@ -10,6 +10,8 @@ public class DefaultCourtFactory extends CourtFactory{
 
     public DefaultCourtFactory(CourtModel courtModel){
         super(courtModel);
+        ballCreator = new BallCreator();
+        paddleCreator = new PaddleCreator();
     }
     @Override
     public void createElements() {

@@ -1,9 +1,10 @@
 plugins {
     id("java")
+    id 'application'
     id 'info.solidsoft.pitest' version '1.6.0'
 }
 
-group = "Png"
+group = "Pong"
 version = "1.0-SNAPSHOT"
 
 repositories {
@@ -20,9 +21,13 @@ sourceSets {
     }
 }
 
+application {
+    mainClass.set('Pong.Application')
+}
 dependencies {
     testImplementation(platform("org.junit:junit-bom:5.9.1"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
+   testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation ("org.mockito:mockito-core:3.7.7")
     implementation group: 'com.googlecode.lanterna', name: 'lanterna', version: '3.1.1'
 

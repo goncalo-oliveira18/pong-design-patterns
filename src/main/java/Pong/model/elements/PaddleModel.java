@@ -13,22 +13,22 @@ public class PaddleModel extends ElementModel {
     }
 
     public Position moveUpOne(){
-        Position aux_position = position;
+        Position aux_position = new Position(position.getX(), position.getY());
         paddleStrategy.moveUpOne(aux_position);
         return aux_position;
     }
     public Position moveUpTwo(){
-        Position aux_position = position;
+        Position aux_position = new Position(position.getX(), position.getY());
         paddleStrategy.moveUpTwo(aux_position);
         return aux_position;
     }
     public Position moveDownOne(){
-        Position aux_position = position;
+        Position aux_position = new Position(position.getX(), position.getY());
         paddleStrategy.moveDownOne(aux_position);
         return aux_position;
     }
     public Position moveDownTwo(){
-        Position aux_position = position;
+        Position aux_position = new Position(position.getX(), position.getY());
         paddleStrategy.moveDownTwo(aux_position);
         return aux_position;
     }

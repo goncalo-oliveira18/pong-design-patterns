@@ -22,6 +22,7 @@ The following figure shows how the **Collision detection between two objects** f
   <b><i>Image 1. Collision feature</i></b>
 </p>
 <br/>
+
 The following figure shows how the **Applying power to the ball when it collides with a Power Box** feature was implemented:
 
 <p align="center" justify="center">
@@ -46,11 +47,10 @@ The following figure shows how the **Random PowerBox Power** feature was impleme
 ### PLANNED FEATURES
 
 - **Menu** - When the game is initialized, a Menu is displayed.
-- **Game Screen** After selecting the option to start the game in the Menu, there will be a Game Screen.
+- **Game Screen with a ScoreBoard** After selecting the option to start the game in the Menu, there will be a Game Screen. During the game, each point will update the scoreboard, which will show the current score.
 - **Instructions** - The Instructions Menu option will show the controls for the game.
 - **Bouncing Ball** - The ball should bounce and change its direction when it hits a paddle, a Power Box or the upper and lower walls.
 - **Randomly Spawned Power Boxes** - Along the game, Power Boxes will spawn randomly within the court, with a random Power type.
-- **Scoreboard** - During the game, with each point, there will be a scoreboard showing the current score.
 - **Paddle Movement** - Each player will control a paddle, moving it up or down. Player One will use the keys 'W' or 'S', while Player Two will use 'Arrow Up' or 'Arrow Down'.
 
 The following figure shows a Mockup of how the Menu feature will be displayed:
@@ -443,12 +443,20 @@ Not only that, but we are also studying the possibility of implementing Creator 
 
 ### TESTING
 
-- Screenshot of coverage report.
+- Screenshot of implemented Tests.<br>
+<p align="center" justify="center">
+  <img src="image/Testing/Tests.png"/>
+</p>
+<p align="center">
+  <b><i>Image 15. Tests implemented</i></b>
+</p>
+<br/>
+
+- Screenshot of Tests coverage.
 <p align="center" justify="center">
   <img src="image/Testing/TestCoverage.png"/>
 </p>
 <p align="center">
-  <b><i>Image 15. Test Coverage</i></b>
+  <b><i>Image 16. Tests coverage</i></b>
 </p>
-<br>
 <br/>

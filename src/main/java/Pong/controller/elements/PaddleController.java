@@ -6,7 +6,6 @@ import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
 import Pong.model.Position;
 import Pong.model.elements.PaddleModel;
-import Pong.view.elements.PaddleView;
 
 import java.util.List;
 
@@ -43,7 +42,7 @@ public class PaddleController extends ElementController implements KeyObserver {
     }
 
     @Override
-    public void keyPressed() {
+    public void keyPressed(GUI.ACTION action) {
     }
 
     @Override

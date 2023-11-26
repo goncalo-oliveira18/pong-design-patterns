@@ -2,6 +2,7 @@ package Pong.controller.elements;
 
 import Pong.GUI.GUI;
 import Pong.model.CourtModel;
+import Pong.model.Position;
 import Pong.model.elements.BallModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,8 +41,11 @@ public class BallControllerTest {
     }
     @Test
     public void moveBallTest(){
+        Position position = new Position(1, 1);
+        when(ball.move()).thenReturn(position);
         ballController.moveBall();
         verify(ball, times(1)).move();
+        verify(ball, times(1)).setPosition(position);
         verifyNoMoreInteractions(ball);
     }
 

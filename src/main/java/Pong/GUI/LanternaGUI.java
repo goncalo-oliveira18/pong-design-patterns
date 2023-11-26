@@ -65,7 +65,6 @@ public class LanternaGUI implements GUI{
         for (KeyObserver keyObserver:keyObservers){
             keyObserver.keyPressed(keyStroke);
         }
-
     }
 
     //Temporary function! (Not efficient)

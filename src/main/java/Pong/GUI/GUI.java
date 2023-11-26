@@ -20,4 +20,5 @@ public interface GUI {
     void close() throws IOException;
     void addObserver(KeyObserver observer);
 
+
 }

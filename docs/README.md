@@ -38,7 +38,7 @@ The following figure shows how the **Applying power to the ball when it collides
 The following figure shows the **Paddle and Ball drawings** feature:
 
 <p align="center" justify="center">
-  <img src="image/Features/GameScreen.png"/>
+  <img src="image/Features/GameScreen.gif"/>
 </p>
 <p align="center">
   <b><i>Image 3. Paddle and Ball drawings feature</i></b>

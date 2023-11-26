@@ -1,17 +1,18 @@
 package Pong.GUI;
 
 import Pong.controller.KeyObserver;
-import Pong.controller.elements.PaddleController;
+import Pong.model.CourtModel;
+import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
-import java.security.Key;
-import java.util.Arrays;
-import java.util.List;
+import Pong.model.Position;
 
-import com.googlecode.lanterna.terminal.Terminal;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -73,6 +74,22 @@ public class LanternaGUITest {
         assertTrue(result);
         verifyNoMoreInteractions(keyObserver1, keyObserver2, keyObserver3);
 
+    }
+
+    @Test
+    public void testDrawPaddle() {
+        TextGraphics textGraphics = mock(TextGraphics.class);
+        when(screen.newTextGraphics()).thenReturn(textGraphics);
+        Position position = new Position(5, 10); // Replace with actual coordinates
+        TextColor color = TextColor.ANSI.BLUE;
+
+        gui.drawPaddle(position, color);
+
+        verify(screen, times(1)).newTextGraphics();
+        verify(textGraphics, times(1)).setBackgroundColor(color);
+        TerminalPosition expectedTopLeftCorner = new TerminalPosition(position.getX(), position.getY());
+        TerminalSize expectedPaddleSize = new TerminalSize(CourtModel.getPaddleWidth(), CourtModel.getPaddleHeight());
+        verify(textGraphics).fillRectangle(expectedTopLeftCorner, expectedPaddleSize, ' ');
     }
 
 }

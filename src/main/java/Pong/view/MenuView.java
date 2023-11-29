@@ -8,5 +8,6 @@ public class MenuView extends View<MenuModel>{
         super(menuModel);
     }
     @Override
-    public void draw(GUI gui){}
+    public void drawElements(GUI gui) {
+    }
 }

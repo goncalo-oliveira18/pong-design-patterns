@@ -11,7 +11,5 @@ public abstract class ElementController extends Controller<CourtModel> {
     }
     @Override
     public abstract void execute(Game game, GUI gui);
-    @Override
-    protected abstract void setView();
 
 }

@@ -78,9 +78,32 @@ public class LanternaGUI implements GUI{
     @Override
     public void drawBall(Position position) {
         TextGraphics graphics = screen.newTextGraphics();
-        graphics.setForegroundColor(TextColor.Factory.fromString("#00FF00"));
+
+        graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
+        /*
         graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), 'O');
         graphics.enableModifiers(SGR.BOLD);
+*/
+        graphics.putString(new TerminalPosition(position.getX(), position.getY()),"◢██◣");
+        graphics.putString(new TerminalPosition(position.getX(), position.getY() + 1),"████");
+        graphics.putString(new TerminalPosition(position.getX(), position.getY() + 2),"████");
+        graphics.putString(new TerminalPosition(position.getX(), position.getY() + 3),"◥██◤");
+
+
+/*
+        // Draw a circle within the rectangle
+        for (int y = position.getY(); y < position.getY() + CourtModel.getBallDiameter(); y++) {
+            for (int x = position.getX(); x < position.getX() + CourtModel.getBallDiameter(); x++) {
+                // Calculate the distance from the center of the ball
+                double distance = Math.sqrt(Math.pow(x - position.getX() - CourtModel.getBallDiameter() / 2.0, 2) +
+                        Math.pow(y - position.getY() - CourtModel.getBallDiameter() / 2.0, 2));
+
+                // Check if the distance is less than or equal to the radius
+                if (distance <= CourtModel.getBallDiameter() / 2.0) {
+                    graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), '◣');
+                }
+            }
+        }*/
     }
 
     @Override

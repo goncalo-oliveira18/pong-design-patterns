@@ -17,10 +17,6 @@ public class PowerBoxController extends ElementController{
 
 
     @Override
-    protected void setView(){
-    }
-
-    @Override
     public void execute(Game game, GUI gui) {
 
     }

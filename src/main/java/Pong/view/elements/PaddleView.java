@@ -2,20 +2,16 @@ package Pong.view.elements;
 
 import Pong.GUI.GUI;
 import Pong.model.CourtModel;
+import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
 
 import java.io.IOException;
 
-public class PaddleView extends ElementView{
-    public PaddleView(CourtModel paddleModel){
-        super(paddleModel);
-    }
-    public void draw(GUI gui){
-        for(PaddleModel paddle : model.getPaddles()) {
-            gui.drawPaddle(paddle.getPosition(), paddle.getColor());
-        }
+public class PaddleView implements ElementView<PaddleModel>{
+    public PaddleView() {
 
     }
-
-
+    public void draw(PaddleModel model, GUI gui){
+        gui.drawPaddle(model.getPosition(), model.getColor());
+    }
 }

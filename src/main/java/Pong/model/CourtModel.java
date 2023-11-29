@@ -16,7 +16,7 @@ public class CourtModel extends Model{
     private CourtFactory courtFactory;
     static int PADDLE_HEIGHT=8;
     static int PADDLE_WIDTH=4;
-    static int BALL_DIAMETER=2;
+    static int BALL_DIAMETER=4;
     static int POWERBOX_HEIGHT=2;
     static int POWERBOX_WIDTH=2;
     static int COURT_HEIGHT=50;

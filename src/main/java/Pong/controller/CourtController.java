@@ -4,7 +4,6 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.elements.*;
 import Pong.model.CourtModel;
-import Pong.view.CourtView;
 
 public class CourtController extends Controller<CourtModel>{
     //private Gui gui;
@@ -26,17 +25,12 @@ public class CourtController extends Controller<CourtModel>{
     private PowerBoxController createPowerBoxController(CourtModel modelArg){
         return new PowerBoxController(modelArg, modelArg.getPowerBoxes());
     }
-    @Override
-    protected void setView(){
-        view = new CourtView(model);
-    }
 
     @Override
     public void execute(Game game, GUI gui) {
         paddleController.execute(game, gui);
         ballController.execute(game, gui);
         powerBoxController.execute(game, gui);
-        view.draw(gui);
     }
 
 }

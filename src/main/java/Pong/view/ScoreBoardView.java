@@ -10,7 +10,7 @@ public class ScoreBoardView extends View<ScoreBoardModel> {
     }
 
     @Override
-    public void draw(GUI gui) {
+    public void drawElements(GUI gui) {
 
     }
 }

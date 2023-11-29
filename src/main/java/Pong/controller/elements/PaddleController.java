@@ -6,8 +6,6 @@ import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
 import Pong.model.Position;
 import Pong.model.elements.PaddleModel;
-import Pong.view.elements.PaddleView;
-import com.googlecode.lanterna.input.KeyType;
 
 import java.util.List;
 
@@ -18,17 +16,12 @@ public class PaddleController extends ElementController implements KeyObserver {
         super(model);
         this.paddleModelList = paddleModelList;
     }
-    @Override
-    protected void setView(){
-        view = new PaddleView(model);
-    }
 
     @Override
     public void execute(Game game, GUI gui) {
         //Temporary (inefficient):
         gui.addObserver(this);
 
-        view.draw(gui);
     }
 
     public void movePaddle(Position position, PaddleModel paddle) {

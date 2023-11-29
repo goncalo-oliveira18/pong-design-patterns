@@ -38,7 +38,7 @@ The following figure shows how the **Applying power to the ball when it collides
 The following figure shows the **Paddle and Ball drawings** feature:
 
 <p align="center" justify="center">
-  <img src="image/Features/GameScreen.png"/>
+  <img src="image/Features/GameScreen.gif"/>
 </p>
 <p align="center">
   <b><i>Image 3. Paddle and Ball drawings feature</i></b>
@@ -49,7 +49,7 @@ The following figure shows the **Paddle and Ball drawings** feature:
 ### PLANNED FEATURES
 
 - **Menu** - When the game is initialized, a Menu is displayed.
-- **Game Screen with a ScoreBoard** After selecting the option to start the game in the Menu, there will be a Game Screen. During the game, each point will update the scoreboard, which will show the current score.
+- **Game Screen with a ScoreBoard** - After selecting the option to start the game in the Menu, there will be a Game Screen. During the game, each point will update the scoreboard, which will show the current score.
 - **Instructions** - The Instructions Menu option will show the controls for the game.
 - **Bouncing Ball** - The ball should bounce and change its direction when it hits a paddle, a Power Box or the upper and lower walls.
 - **Randomly Spawned Power Boxes** - Along the game, Power Boxes will spawn randomly within the court, with a random Power type.

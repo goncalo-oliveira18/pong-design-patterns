@@ -46,4 +46,5 @@ public class CourtModel extends Model{
     }
     public List<BallModel> getBalls(){return ballList;}
     public List<PowerBoxModel> getPowerBoxes(){return powerBoxList;}
+
 }

@@ -5,7 +5,7 @@ import Pong.model.Position;
 import java.util.Random;
 
 public class BallModel extends ElementModel {
-    private int speed = 3;
+    private int speed = 1;
     private int x_direction;
     private int y_direction;
     public BallModel(int x, int y, int width, int height){

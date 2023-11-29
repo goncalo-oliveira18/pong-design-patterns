@@ -11,4 +11,10 @@ public class ScoreBoardModel extends Model{
     public void increaseScore2(){
         score2++;
     }
+    public int getScore1(){
+        return score1;
+    }
+    public int getScore2(){
+        return score2;
+    }
 }

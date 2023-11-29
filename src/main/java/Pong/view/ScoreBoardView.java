@@ -11,6 +11,6 @@ public class ScoreBoardView extends View<ScoreBoardModel> {
 
     @Override
     public void drawElements(GUI gui) {
-
+        gui.drawScoreBoard(model.getScore1(), model.getScore2());
     }
 }

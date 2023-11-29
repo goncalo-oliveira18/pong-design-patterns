@@ -80,10 +80,10 @@ public class LanternaGUI implements GUI{
         TextGraphics graphics = screen.newTextGraphics();
 
         graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
-        /*
-        graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), 'O');
+
+        graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), '*');
         graphics.enableModifiers(SGR.BOLD);
-*/
+/*
         graphics.putString(new TerminalPosition(position.getX(), position.getY()),"◢██◣");
         graphics.putString(new TerminalPosition(position.getX(), position.getY() + 1),"████");
         graphics.putString(new TerminalPosition(position.getX(), position.getY() + 2),"████");
@@ -137,7 +137,11 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawScoreBoard(Position position) {
+    public void drawScoreBoard(int score1, int score2) {
+        TextGraphics graphics = screen.newTextGraphics();
+        graphics.setForegroundColor(TextColor.ANSI.WHITE);
+        graphics.putString((CourtModel.getCourtWidth()/2),5,String.valueOf(score1/10)+String.valueOf(score1%10));
+        graphics.putString((CourtModel.getCourtWidth()/2),15,String.valueOf(score2/10)+String.valueOf(score2%10));
 
     }
 

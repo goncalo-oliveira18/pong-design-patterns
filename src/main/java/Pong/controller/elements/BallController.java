@@ -4,6 +4,8 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.CourtModel;
 import Pong.model.elements.BallModel;
+import Pong.model.elements.PaddleModel;
+import Pong.view.elements.BallView;
 
 import java.util.List;
 
@@ -21,7 +23,30 @@ public class BallController extends ElementController{
 
     public void moveBall(){
         for(BallModel ball : ballModelList) {
-         // ball.setPosition(ball.move());
+            checkBallColisions();
+            ball.setPosition(ball.move());
+        }
+    }
+    public void checkBallColisions(){
+        for (BallModel ball:ballModelList){
+            if (ball.getPosition().getY()<=0){
+                ball.setYDirection(-ball.getYDirection());
+            }
+            if (ball.getPosition().getY()>= CourtModel.getCourtHeight()-ball.getHeight()){
+                ball.setYDirection(-ball.getYDirection());
+            }
+            for (PaddleModel paddle : model.getPaddles()){
+                if(ball.collision(paddle)){
+                    ball.setXDirection(-ball.getXDirection());
+                }
+            }
+            if (ball.getPosition().getX()<=0){
+                model.getScoreBoardModel().increaseScore2();
+            }
+            if (ball.getPosition().getX()>=CourtModel.getCourtWidth()-ball.getHeight()){
+                model.getScoreBoardModel().increaseScore1();
+            }
+
         }
     }
 }

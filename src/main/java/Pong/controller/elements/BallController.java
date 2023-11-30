@@ -3,6 +3,7 @@ package Pong.controller.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.CourtModel;
+import Pong.model.creator.factory.DefaultCourtFactory;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
 import Pong.view.elements.BallView;
@@ -42,9 +43,11 @@ public class BallController extends ElementController{
             }
             if (ball.getPosition().getX()<=0){
                 model.getScoreBoardModel().increaseScore2();
+                model.setCourtFactory(new DefaultCourtFactory(model));
             }
-            if (ball.getPosition().getX()>=CourtModel.getCourtWidth()-ball.getHeight()){
+            if (ball.getPosition().getX()>=CourtModel.getCourtWidth()-ball.getWidth()){
                 model.getScoreBoardModel().increaseScore1();
+                model.setCourtFactory(new DefaultCourtFactory(model));
             }
 
         }

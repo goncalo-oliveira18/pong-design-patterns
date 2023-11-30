@@ -2,6 +2,7 @@ package Pong.model;
 
 import Pong.model.creator.factory.CourtFactory;
 import Pong.model.creator.factory.DefaultCourtFactory;
+import Pong.model.creator.factory.RandomCourtFactory;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
 import Pong.model.elements.PowerBoxModel;
@@ -29,8 +30,7 @@ public class CourtModel extends Model{
         ballList = new ArrayList<>();
         paddleList = new ArrayList<>();
         powerBoxList = new ArrayList<>();
-        courtFactory.createElements();
-        scoreBoardModel = new ScoreBoardModel();
+        createElements();
     }
 
     public static int getPaddleHeight(){return PADDLE_HEIGHT;}
@@ -42,6 +42,13 @@ public class CourtModel extends Model{
     public static int getBallDiameter(){return BALL_DIAMETER;}
     public void setCourtFactory(CourtFactory courtFactory){
         this.courtFactory = courtFactory;
+    }
+    public void createElements(){
+        courtFactory.createElements();
+        setCourtFactory(new RandomCourtFactory(this));
+    }
+    public void setScoreBoardModel(ScoreBoardModel scoreBoardModel){
+        this.scoreBoardModel = scoreBoardModel;
     }
     public List<PaddleModel> getPaddles(){
         return paddleList;

@@ -31,6 +31,7 @@ public class CourtController extends Controller<CourtModel>{
         paddleController.execute(game, gui);
         ballController.execute(game, gui);
         powerBoxController.execute(game, gui);
+        model.createElements();
     }
 
 }

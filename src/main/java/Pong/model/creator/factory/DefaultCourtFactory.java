@@ -15,6 +15,8 @@ public class DefaultCourtFactory extends CourtFactory{
     }
     @Override
     public void createElements() {
+        courtModel.getBalls().clear();
+        courtModel.getPaddles().clear();
         ballCreator.create(courtModel.getBalls());
         paddleCreator.create(courtModel.getPaddles());
     }

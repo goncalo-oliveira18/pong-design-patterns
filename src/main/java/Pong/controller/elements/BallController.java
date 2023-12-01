@@ -7,6 +7,7 @@ import Pong.model.CourtModel;
 import Pong.model.creator.factory.DefaultCourtFactory;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
+import Pong.model.elements.PowerBoxModel;
 import Pong.view.elements.BallView;
 
 import java.util.ArrayList;
@@ -51,6 +52,14 @@ public class BallController extends ElementController{
                     }
                 }
             }
+            for (PowerBoxModel powerBox : model.getPowerBoxes()){
+                if(ball.collision(powerBox)){
+                    powerBox.applyPower(ball);
+                    for(BallObserver ballObserver: ballObservers){
+                        ballObserver.onBallHitPowerBox(powerBox);
+                    }
+                }
+            }
             if (ball.getPosition().getX()<=0){
                 for(BallObserver ballObserver: ballObservers){
                     ballObserver.onBallHitLeftSide();
@@ -60,7 +69,7 @@ public class BallController extends ElementController{
             if (ball.getPosition().getX()>=CourtModel.getCourtWidth()-ball.getWidth()){
                 for(BallObserver ballObserver: ballObservers){
                     ballObserver.onBallHitRightSide();
-                };
+                }
             }
 
         }

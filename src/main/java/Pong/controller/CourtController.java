@@ -6,6 +6,7 @@ import Pong.controller.elements.*;
 import Pong.model.CourtModel;
 import Pong.model.ScoreBoardModel;
 import Pong.model.creator.factory.DefaultCourtFactory;
+import Pong.model.elements.PowerBoxModel;
 
 public class CourtController extends Controller<CourtModel> implements BallObserver{
     //private Gui gui;
@@ -18,9 +19,10 @@ public class CourtController extends Controller<CourtModel> implements BallObser
         scoreBoardController = createScoreBoardController(model);
         paddleController = createPaddleController(model);
         ballController = createBallController(model);
-         ballController.addBallObserver(scoreBoardController);
-        ballController.addBallObserver(this);
         powerBoxController = createPowerBoxController(model);
+         ballController.addBallObserver(scoreBoardController);
+        ballController.addBallObserver(powerBoxController);
+        ballController.addBallObserver(this);
     }
     private PaddleController createPaddleController(CourtModel modelArg){
         return new PaddleController(modelArg, modelArg.getPaddles());
@@ -57,5 +59,10 @@ public class CourtController extends Controller<CourtModel> implements BallObser
     @Override
     public void onBallHitPaddle() {
         model.createElements();
+    }
+
+    @Override
+    public void onBallHitPowerBox(PowerBoxModel powerBox) {
+
     }
 }

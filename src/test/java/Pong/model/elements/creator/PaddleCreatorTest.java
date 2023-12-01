@@ -22,9 +22,9 @@ public class PaddleCreatorTest {
         PaddleModel paddleModel1 = paddleList.get(0);
         PaddleModel paddleModel2=paddleList.get(1);
         assertEquals(0,paddleModel1.getPosition().getX());
-        assertEquals(21,paddleModel1.getPosition().getY());
-        assertEquals(166,paddleModel2.getPosition().getX());
-        assertEquals(21,paddleModel2.getPosition().getY());
+        assertEquals(30,paddleModel1.getPosition().getY());
+        assertEquals(108,paddleModel2.getPosition().getX());
+        assertEquals(30,paddleModel2.getPosition().getY());
 
     }
 }

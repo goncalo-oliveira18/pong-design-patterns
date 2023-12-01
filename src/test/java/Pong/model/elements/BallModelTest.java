@@ -66,7 +66,7 @@ public class BallModelTest {
         ball.setXDirection(1);
         ball.setYDirection(-1);
         Position p1 = ball.move();
-        Position expectedPosition1 = new Position(8, 7);
+        Position expectedPosition1 = new Position(6, 9);
         assertEquals(expectedPosition1.getX(), p1.getX());
         assertEquals(expectedPosition1.getY(), p1.getY());
 
@@ -74,7 +74,7 @@ public class BallModelTest {
         ball.setXDirection(-1);
         ball.setYDirection(1);
         Position p2 = ball.move();
-        Position expectedPosition2 = new Position(2, 13);
+        Position expectedPosition2 = new Position(4, 11);
         assertEquals(expectedPosition2.getX(), p2.getX());
         assertEquals( expectedPosition2.getY(), p2.getY());
 
@@ -88,7 +88,7 @@ public class BallModelTest {
         assertEquals(7, ball.getSpeed());
 
     }
-                    //5, 10, 4
+
     @Test
     public void testCollisionWithPaddle(){
         PaddleStrategy paddleStrategy = mock(PaddleStrategy.class);

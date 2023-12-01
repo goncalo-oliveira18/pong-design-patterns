@@ -9,14 +9,16 @@ import Pong.state.MenuState;
 import Pong.state.State;
 import Pong.model.CourtModel;
 
+import java.awt.*;
 import java.io.IOException;
+import java.net.URISyntaxException;
 
 public class Game {
     private State state;
     private GUI gui;
-    public Game() throws IOException {
+    public Game() throws IOException, FontFormatException {
        // this.state = new MenuState(new MenuModel());
-        this.gui = new LanternaGUI(170, 50);
+        this.gui = new LanternaGUI(110, 70);
         this.state = new GameState(new InitialFactory().createCourt());
     }
     public void setState(State state){}

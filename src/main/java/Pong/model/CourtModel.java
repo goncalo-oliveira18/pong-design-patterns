@@ -21,7 +21,7 @@ public class CourtModel extends Model{
     static int BALL_DIAMETER=1;
     static int POWERBOX_HEIGHT=2;
     static int POWERBOX_WIDTH=2;
-    static int COURT_HEIGHT=70;
+    static int COURT_HEIGHT=68;
     static int COURT_WIDTH=110;
 
 

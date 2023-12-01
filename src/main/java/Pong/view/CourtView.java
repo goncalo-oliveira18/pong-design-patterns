@@ -19,6 +19,7 @@ public class CourtView extends View<CourtModel> {
         drawElements(gui, model.getPowerBoxes(), new PowerBoxView());
         ScoreBoardView a = new ScoreBoardView(model.getScoreBoardModel());
         a.drawElements(gui);
+        gui.drawCourt();
     }
 
     private <T extends ElementModel> void drawElements(GUI gui, List<T> elements, ElementView<T> viewer) {

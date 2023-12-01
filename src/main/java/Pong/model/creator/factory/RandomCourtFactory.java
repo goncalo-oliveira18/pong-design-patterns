@@ -6,13 +6,16 @@ import Pong.model.creator.elements.PowerBoxCreator;
 
 public class RandomCourtFactory extends CourtFactory{
     private PowerBoxCreator powerBoxCreator;
+    private MyRandom random;
 
     public RandomCourtFactory(CourtModel courtModel){
         super(courtModel);
-        powerBoxCreator= new PowerBoxCreator(new MyRandom());
+        random = new MyRandom();
+        powerBoxCreator= new PowerBoxCreator(random);
     }
     @Override
     public void createElements() {
+
         powerBoxCreator.create(courtModel.getPowerBoxes());
     }
 }

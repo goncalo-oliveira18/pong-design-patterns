@@ -4,16 +4,22 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.elements.*;
 import Pong.model.CourtModel;
+import Pong.model.ScoreBoardModel;
+import Pong.model.creator.factory.DefaultCourtFactory;
 
-public class CourtController extends Controller<CourtModel>{
+public class CourtController extends Controller<CourtModel> implements BallObserver{
     //private Gui gui;
     private BallController ballController;
     private PaddleController paddleController;
     private PowerBoxController powerBoxController;
+    private ScoreBoardController scoreBoardController;
     public CourtController(CourtModel model) {
         super(model);
+        scoreBoardController = createScoreBoardController(model);
         paddleController = createPaddleController(model);
         ballController = createBallController(model);
+         ballController.addBallObserver(scoreBoardController);
+        ballController.addBallObserver(this);
         powerBoxController = createPowerBoxController(model);
     }
     private PaddleController createPaddleController(CourtModel modelArg){
@@ -25,13 +31,31 @@ public class CourtController extends Controller<CourtModel>{
     private PowerBoxController createPowerBoxController(CourtModel modelArg){
         return new PowerBoxController(modelArg, modelArg.getPowerBoxes());
     }
+    private ScoreBoardController createScoreBoardController(CourtModel modelArg){
+        return new ScoreBoardController(modelArg, modelArg.getScoreBoardModel());
+    }
 
     @Override
     public void execute(Game game, GUI gui) {
         paddleController.execute(game, gui);
         ballController.execute(game, gui);
         powerBoxController.execute(game, gui);
+    }
+
+    @Override
+    public void onBallHitLeftSide() {
+        model.setCourtFactory(new DefaultCourtFactory(model));
         model.createElements();
     }
 
+    @Override
+    public void onBallHitRightSide() {
+        model.setCourtFactory(new DefaultCourtFactory(model));
+        model.createElements();
+    }
+
+    @Override
+    public void onBallHitPaddle() {
+        model.createElements();
+    }
 }

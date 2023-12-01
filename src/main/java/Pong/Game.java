@@ -22,6 +22,7 @@ public class Game {
         this.state = new GameState(new InitialFactory().createCourt());
     }
     public void setState(State state){}
+   // public GUI getGUI(){return gui;}
     public void run() throws IOException {
         int FPS = 40;
         int frameTime = 1000 / FPS;

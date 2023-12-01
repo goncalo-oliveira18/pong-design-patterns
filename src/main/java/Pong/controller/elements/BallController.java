@@ -2,19 +2,26 @@ package Pong.controller.elements;
 
 import Pong.GUI.GUI;
 import Pong.Game;
+import Pong.controller.BallObserver;
 import Pong.model.CourtModel;
 import Pong.model.creator.factory.DefaultCourtFactory;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
 import Pong.view.elements.BallView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class BallController extends ElementController{
     List<BallModel> ballModelList;
+    List<BallObserver> ballObservers;
     public BallController(CourtModel model, List<BallModel> ballModelList){
         super(model);
         this.ballModelList = ballModelList;
+        ballObservers = new ArrayList<>();
+    }
+    public void addBallObserver(BallObserver ballObserver){
+        ballObservers.add(ballObserver);
     }
 
     @Override
@@ -39,15 +46,21 @@ public class BallController extends ElementController{
             for (PaddleModel paddle : model.getPaddles()){
                 if(ball.collision(paddle)){
                     ball.setXDirection(-ball.getXDirection());
+                    for(BallObserver ballObserver: ballObservers){
+                        ballObserver.onBallHitPaddle();
+                    }
                 }
             }
             if (ball.getPosition().getX()<=0){
-                model.getScoreBoardModel().increaseScore2();
-                model.setCourtFactory(new DefaultCourtFactory(model));
+                for(BallObserver ballObserver: ballObservers){
+                    ballObserver.onBallHitLeftSide();
+                }
+
             }
             if (ball.getPosition().getX()>=CourtModel.getCourtWidth()-ball.getWidth()){
-                model.getScoreBoardModel().increaseScore1();
-                model.setCourtFactory(new DefaultCourtFactory(model));
+                for(BallObserver ballObserver: ballObservers){
+                    ballObserver.onBallHitRightSide();
+                };
             }
 
         }

@@ -22,14 +22,7 @@ public class CourtControllerTest {
     public void executeTest(){
         assertTrue(true);
     }
-    @Test
-    public void setViewTest(){
-        assertTrue(true);
-    }
-    @Test
-    public void processKeyTest(){
-        assertTrue(true);
-    }
+
 
 
 }

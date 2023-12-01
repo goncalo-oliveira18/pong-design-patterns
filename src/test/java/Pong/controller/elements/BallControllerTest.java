@@ -32,14 +32,6 @@ public class BallControllerTest {
         assertTrue(true);
     }
     @Test
-    public void setViewTest(){
-        assertTrue(true);
-    }
-    @Test
-    public void processKeyTest(){
-        assertTrue(true);
-    }
-    @Test
     public void moveBallTest(){
         Position position = new Position(1, 1);
         when(ball.move()).thenReturn(position);

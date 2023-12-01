@@ -1,5 +1,6 @@
 package Pong.controller;
 
+import Pong.Game;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
@@ -21,11 +22,15 @@ public interface KeyObserver {
             case ArrowDown:
                 moveDownTwo();
                 break;
+            case Enter:
+                enterCase();
+                break;
         }
     }
     void moveUpOne(); //For Key W
     void moveDownOne(); // For Key S
     void moveUpTwo(); // For Key Arrow Up
     void moveDownTwo(); //For Key Arrow Down
+    void enterCase();
 
 }

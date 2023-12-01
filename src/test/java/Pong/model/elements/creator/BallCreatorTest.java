@@ -17,8 +17,8 @@ public class BallCreatorTest {
         ballCreator.create(ballList);
         assertEquals(1,ballList.size());
         BallModel ball = ballList.get(0);
-        assertEquals(84,ball.getPosition().getX());
-        assertEquals(24,ball.getPosition().getY());
+        assertEquals(55,ball.getPosition().getX());
+        assertEquals(34,ball.getPosition().getY());
 
     }
 }

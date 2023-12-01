@@ -139,6 +139,9 @@ public class LanternaGUI implements GUI{
 
     @Override
     public void drawText(Position position, String text, String color) {
+        TextGraphics g = screen.newTextGraphics();
+        g.setForegroundColor(TextColor.Factory.fromString(color));
+        g.putString(position.getX(), position.getY(), text);
 
     }
 
@@ -151,17 +154,14 @@ public class LanternaGUI implements GUI{
         }
     }
 
-    @Override
-    public void drawMenu() {
 
-    }
 
     @Override
     public void drawScoreBoard(int score1, int score2) {
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
-        graphics.putString((CourtModel.getCourtWidth()/2),5,String.valueOf(score1/10)+String.valueOf(score1%10));
-        graphics.putString((CourtModel.getCourtWidth()/2),15,String.valueOf(score2/10)+String.valueOf(score2%10));
+        graphics.putString((CourtModel.getCourtWidth()/2)-7,2,String.valueOf(score1/10)+String.valueOf(score1%10));
+        graphics.putString((CourtModel.getCourtWidth()/2)+5,2,String.valueOf(score2/10)+String.valueOf(score2%10));
 
     }
 

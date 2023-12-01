@@ -1,22 +1,39 @@
 package Pong.model;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class MenuModel extends Model{
+    private List<String> options;
     private int numOption;
     private int currentOption;
     public MenuModel(){
-        numOption = 3;
-        currentOption = 1;
+        currentOption = 0;
+        this.options= Arrays.asList("Start", "Exit");
+        numOption = options.size();
+    }
+    public int getNumOptions(){
+        return numOption;
+    }
+    public String getOption(int i) {
+        return options.get(i);
+    }
+    public boolean selectedStart() {
+        return currentOption==0;
+    }
+    public boolean selectedExit() {
+        return currentOption==1;
     }
     public int getCurrentOption(){
         return currentOption;
     }
     public void setNextOption(){
         currentOption++;
-        if(currentOption > numOption) currentOption = 1;
+        if(currentOption > numOption-1) currentOption = 0;
     }
     public void setPreviousOption(){
         currentOption--;
-        if(currentOption < 1) currentOption = 3;
+        if(currentOption < 0) currentOption=numOption-1;
     }
 
 }

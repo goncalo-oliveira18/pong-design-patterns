@@ -109,16 +109,31 @@ public class LanternaGUI implements GUI{
         TerminalPosition topLeftCorner = new TerminalPosition(position.getX(), position.getY());
         TerminalSize paddleSize = new TerminalSize(CourtModel.getPaddleWidth(), CourtModel.getPaddleHeight());
         graphics.fillRectangle(topLeftCorner, paddleSize, ' ');
+
     }
 
     @Override
     public void drawPowerbox(Position position) {
         TextGraphics graphics = screen.newTextGraphics();
-
         graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
-
-        graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), 'P');
+        /*
+        for(int x = position.getX(); x < position.getX() + CourtModel.getPowerBoxWidth(); x++){
+            graphics.setCharacter(new TerminalPosition(x, position.getY()), '-');
+        }
+        for(int x = position.getX(); x < position.getX() + CourtModel.getPowerBoxWidth(); x++){
+            graphics.setCharacter(new TerminalPosition(x, position.getY() + CourtModel.getPowerBoxHeight() - 1), '-');
+        }
+        for(int y = position.getY(); y < position.getY() + CourtModel.getPowerBoxHeight(); y++){
+            graphics.setCharacter(new TerminalPosition(position.getX(), y), '|');
+        }
+        for(int y = position.getY(); y < position.getY() + CourtModel.getPowerBoxHeight(); y++){
+            graphics.setCharacter(new TerminalPosition(position.getX() + CourtModel.getPowerBoxWidth() - 1, y), '|');
+        }
+       // graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), 'P');
         graphics.enableModifiers(SGR.BOLD);
+        */
+        graphics.setCharacter(new TerminalPosition(30, 30), '{');
+
     }
 
 

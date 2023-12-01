@@ -13,7 +13,7 @@ public interface GUI {
     void drawPowerbox(Position position);
     void drawText(Position position, String text, String color);
     void drawCourt();
-    void drawMenu();
+
     void drawScoreBoard(int score1, int score2);
     void clear();
     void refresh() throws IOException;

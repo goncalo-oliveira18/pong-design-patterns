@@ -3,8 +3,11 @@ package Pong.controller;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.MenuModel;
+import Pong.model.creator.factory.InitialFactory;
+import Pong.state.GameState;
 
 public class MenuController extends Controller<MenuModel> implements KeyObserver {
+    private int flag=0;
     //private Gui gui;
     public MenuController(MenuModel model) {//vai receber Gui para o MenuView
         super(model);
@@ -12,6 +15,13 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
 
     @Override
     public void execute(Game game, GUI gui) {
+        gui.addObserver(this);
+        if (flag==1){
+            game.setState(new GameState(new InitialFactory().createCourt()));
+        }
+        if (flag==2){
+            game.setState(null);
+        }
     }
 
 
@@ -32,5 +42,16 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
     @Override
     public void moveDownTwo() {
         model.setNextOption();
+    }
+
+    @Override
+    public void enterCase() {
+        if (model.selectedStart()){
+            flag=1;
+
+        }
+        if (model.selectedExit()){
+            flag=2;
+        }
     }
 }

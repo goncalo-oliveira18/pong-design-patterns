@@ -70,4 +70,9 @@ public class PaddleController extends ElementController implements KeyObserver {
         }
     }
 
+    @Override
+    public void enterCase() {
+
+    }
+
 }

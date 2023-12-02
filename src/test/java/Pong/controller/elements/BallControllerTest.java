@@ -31,6 +31,7 @@ public class BallControllerTest {
     public void executeTest(){
         assertTrue(true);
     }
+
     @Test
     public void moveBallTest(){
         Position position = new Position(1, 1);

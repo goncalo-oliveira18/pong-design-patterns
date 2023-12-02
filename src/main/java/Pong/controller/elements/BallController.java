@@ -16,6 +16,7 @@ import java.util.List;
 public class BallController extends ElementController{
     List<BallModel> ballModelList;
     List<BallObserver> ballObservers;
+    PaddleModel lastPaddle;
     public BallController(CourtModel model, List<BallModel> ballModelList){
         super(model);
         this.ballModelList = ballModelList;
@@ -46,6 +47,7 @@ public class BallController extends ElementController{
             }
             for (PaddleModel paddle : model.getPaddles()){
                 if(ball.collision(paddle)){
+                    lastPaddle = paddle;
                     ball.setXDirection(-ball.getXDirection());
                     for(BallObserver ballObserver: ballObservers){
                         ballObserver.onBallHitPaddle();

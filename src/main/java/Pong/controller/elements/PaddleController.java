@@ -2,14 +2,16 @@ package Pong.controller.elements;
 
 import Pong.GUI.GUI;
 import Pong.Game;
+import Pong.controller.BallObserver;
 import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
 import Pong.model.Position;
 import Pong.model.elements.PaddleModel;
+import Pong.model.elements.PowerBoxBallModel;
 
 import java.util.List;
 
-public class PaddleController extends ElementController implements KeyObserver {
+public class PaddleController extends ElementController implements KeyObserver, BallObserver {
     private List<PaddleModel> paddleModelList;
 
     public PaddleController(CourtModel model, List<PaddleModel> paddleModelList) {
@@ -75,4 +77,20 @@ public class PaddleController extends ElementController implements KeyObserver {
 
     }
 
+    @Override
+    public void onBallHitLeftSide() {
+    }
+
+    @Override
+    public void onBallHitRightSide() {
+    }
+
+    @Override
+    public void onBallHitPaddle() {
+
+    }
+
+    @Override
+    public void onBallHitPowerBox(PowerBoxBallModel powerBox, PaddleModel paddle) {
+    }
 }

@@ -1,10 +1,11 @@
 package Pong.controller;
 
-import Pong.model.elements.PowerBoxModel;
+import Pong.model.elements.PaddleModel;
+import Pong.model.elements.PowerBoxBallModel;
 
 public interface BallObserver {
     void onBallHitLeftSide();
     void onBallHitRightSide();
     void onBallHitPaddle();
-    void onBallHitPowerBox(PowerBoxModel powerBox);
+    void onBallHitPowerBox(PowerBoxBallModel powerBox, PaddleModel paddle);
 }

@@ -2,27 +2,27 @@ package Pong.model.creator.elements;
 
 import Pong.MyRandom;
 import Pong.model.CourtModel;
-import Pong.model.elements.PowerBoxModel;
+import Pong.model.elements.PowerBoxBallModel;
 import Pong.model.elements.PowerStrategy;
 
 import java.util.List;
 
-public class PowerBoxCreator extends ElementCreator<PowerBoxModel> {
+public class PowerBoxCreator extends ElementCreator<PowerBoxBallModel> {
     private PowerStrategy powerStrategy;
     private PowerStrategyCreator powerStrategyCreator;
     private MyRandom random;
     private int numberOfPowerBoxes = 5;
     private int maxNumberOfPowerBoxes = 6;
 
-    public PowerBoxCreator(MyRandom random, CourtModel courtModel){
+    public PowerBoxCreator(MyRandom random){
         this.random = random;
-        powerStrategyCreator = new PowerStrategyCreator(courtModel);
+        powerStrategyCreator = new PowerStrategyCreator();
     }
 
-    public void isAvailable(PowerBoxModel powerBox1, List<PowerBoxModel> elementModelList){
+    public void isAvailable(PowerBoxBallModel powerBox1, List<PowerBoxBallModel> elementModelList){
         boolean occupied = false;
         if(elementModelList.size() >= maxNumberOfPowerBoxes)return;
-        for(PowerBoxModel powerBox2 : elementModelList){
+        for(PowerBoxBallModel powerBox2 : elementModelList){
             if(powerBox1.collision(powerBox2)){
                 occupied = true;
                 break;
@@ -33,7 +33,7 @@ public class PowerBoxCreator extends ElementCreator<PowerBoxModel> {
         }
     }
     @Override
-    public void create(List<PowerBoxModel> elementModelList) {
+    public void create(List<PowerBoxBallModel> elementModelList) {
         for(int i = 1; i <= numberOfPowerBoxes; i++) {
             int option = random.nextInt() % 3;
 
@@ -44,7 +44,7 @@ public class PowerBoxCreator extends ElementCreator<PowerBoxModel> {
 
 
             powerStrategy = powerStrategyCreator.createPowerStrategy(option);
-            PowerBoxModel newPowerBox = new PowerBoxModel(randomX, randomY, CourtModel.getPowerBoxWidth(), CourtModel.getPowerBoxHeight(), powerStrategy);
+            PowerBoxBallModel newPowerBox = new PowerBoxBallModel(randomX, randomY, CourtModel.getPowerBoxWidth(), CourtModel.getPowerBoxHeight(), powerStrategy);
             isAvailable(newPowerBox, elementModelList);
         }
     }

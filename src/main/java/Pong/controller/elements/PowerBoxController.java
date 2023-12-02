@@ -4,18 +4,17 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.BallObserver;
 import Pong.model.CourtModel;
-import Pong.model.creator.elements.PowerBoxCreator;
-import Pong.model.creator.factory.RandomCourtFactory;
-import Pong.model.elements.PowerBoxModel;
+import Pong.model.elements.PaddleModel;
+import Pong.model.elements.PowerBoxBallModel;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class PowerBoxController extends ElementController implements BallObserver {
-    private List<PowerBoxModel> powerBoxModelList;
-    private List<PowerBoxModel> powerBoxesToRemove;
+    private List<PowerBoxBallModel> powerBoxModelList;
+    private List<PowerBoxBallModel> powerBoxesToRemove;
 
-    public PowerBoxController(CourtModel model, List<PowerBoxModel> powerBoxModelList) {
+    public PowerBoxController(CourtModel model, List<PowerBoxBallModel> powerBoxModelList) {
         super(model);
         this.powerBoxModelList = powerBoxModelList;
         powerBoxesToRemove = new ArrayList<>();
@@ -24,7 +23,7 @@ public class PowerBoxController extends ElementController implements BallObserve
 
     @Override
     public void execute(Game game, GUI gui) {
-        for(PowerBoxModel powerBoxToRemove : powerBoxesToRemove){
+        for(PowerBoxBallModel powerBoxToRemove : powerBoxesToRemove){
             powerBoxModelList.remove(powerBoxToRemove);
         }
     }
@@ -45,7 +44,7 @@ public class PowerBoxController extends ElementController implements BallObserve
     }
 
     @Override
-    public void onBallHitPowerBox(PowerBoxModel powerBox) {
+    public void onBallHitPowerBox(PowerBoxBallModel powerBox, PaddleModel paddle) {
         powerBoxesToRemove.add(powerBox);
     }
 }

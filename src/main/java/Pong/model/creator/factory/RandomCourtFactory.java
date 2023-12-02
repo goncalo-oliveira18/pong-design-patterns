@@ -12,7 +12,7 @@ public class RandomCourtFactory extends CourtFactory{
     public RandomCourtFactory(CourtModel courtModel){
         this.courtModel = courtModel;
         random = new MyRandom();
-        powerBoxCreator= new PowerBoxCreator(random, courtModel);
+        powerBoxCreator= new PowerBoxCreator(random);
     }
     @Override
     public void createElements() {

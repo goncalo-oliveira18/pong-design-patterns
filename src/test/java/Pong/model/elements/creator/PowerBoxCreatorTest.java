@@ -1,7 +1,7 @@
 package Pong.model.elements.creator;
 import Pong.MyRandom;
 import Pong.model.creator.elements.PowerBoxCreator;
-import Pong.model.elements.PowerBoxModel;
+import Pong.model.elements.PowerBoxBallModel;
 import Pong.model.elements.ReflectionPower;
 import Pong.model.elements.SpeedPower;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,10 +14,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class PowerBoxCreatorTest {
-    private List<PowerBoxModel> powerBoxList;
+    private List<PowerBoxBallModel> powerBoxList;
     @BeforeEach
     public void setUp(){
-        powerBoxList = new ArrayList<PowerBoxModel>();
+        powerBoxList = new ArrayList<PowerBoxBallModel>();
     }
 
     @Test
@@ -31,7 +31,7 @@ public class PowerBoxCreatorTest {
         PowerBoxCreator powerBoxCreator = new PowerBoxCreator(new MyRandomStub());
         powerBoxCreator.create(powerBoxList);
         assertEquals(powerBoxList.size(), 1);
-        PowerBoxModel powerBoxModel = powerBoxList.get(0);
+        PowerBoxBallModel powerBoxModel = powerBoxList.get(0);
         assertEquals(1, powerBoxModel.getPosition().getX());
         assertEquals(1, powerBoxModel.getPosition().getY());
         assert(powerBoxModel.getPowerStrategy() instanceof SpeedPower);
@@ -48,7 +48,7 @@ public class PowerBoxCreatorTest {
         PowerBoxCreator powerBoxCreator = new PowerBoxCreator(new MyRandomStub());
         powerBoxCreator.create(powerBoxList);
         assertEquals(powerBoxList.size(), 1);
-        PowerBoxModel powerBoxModel = powerBoxList.get(0);
+        PowerBoxBallModel powerBoxModel = powerBoxList.get(0);
         assertEquals(0, powerBoxModel.getPosition().getX());
         assertEquals(0, powerBoxModel.getPosition().getY());
         assert(powerBoxModel.getPowerStrategy() instanceof ReflectionPower);

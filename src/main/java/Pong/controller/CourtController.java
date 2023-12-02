@@ -4,10 +4,7 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.elements.*;
 import Pong.model.CourtModel;
-import Pong.model.ScoreBoardModel;
-import Pong.model.creator.factory.DefaultCourtFactory;
 import Pong.model.creator.factory.RandomCourtFactory;
-import Pong.model.elements.PowerBoxModel;
 
 import java.util.List;
 

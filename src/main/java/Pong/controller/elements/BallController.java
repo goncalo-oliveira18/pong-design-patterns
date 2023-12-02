@@ -4,11 +4,9 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.BallObserver;
 import Pong.model.CourtModel;
-import Pong.model.creator.factory.DefaultCourtFactory;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
-import Pong.model.elements.PowerBoxModel;
-import Pong.view.elements.BallView;
+import Pong.model.elements.PowerBoxBallModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,11 +52,11 @@ public class BallController extends ElementController{
                     }
                 }
             }
-            for (PowerBoxModel powerBox : model.getPowerBoxes()){
+            for (PowerBoxBallModel powerBox : model.getPowerBoxes()){
                 if(ball.collision(powerBox)){
                     powerBox.applyPower(ball);
                     for(BallObserver ballObserver: ballObservers){
-                        ballObserver.onBallHitPowerBox(powerBox);
+                        ballObserver.onBallHitPowerBox(powerBox,lastPaddle);
                     }
                 }
             }

@@ -1,18 +1,16 @@
 package Pong.model.elements;
 
-public class PowerBoxModel extends ElementModel {
-    protected final PowerStrategy strategy;
+import com.googlecode.lanterna.TextColor;
 
-    public PowerBoxModel(int x, int y, int width, int height, PowerStrategy strategy){
+public abstract class PowerBoxModel<T extends ElementModel> extends ElementModel {
+    protected final PowerStrategy<T> strategy;
+    public PowerBoxModel(int x, int y, int width, int height, PowerStrategy strategy) {
         super(x, y, width, height);
         this.strategy = strategy;
     }
-    public PowerStrategy getPowerStrategy(){
+    public PowerStrategy<T> getPowerStrategy(){
         return strategy;
     }
-    public void applyPower(BallModel ball){
-        strategy.applyPower(ball);
-    }
-
+    public abstract void applyPower(T element);
+    public abstract TextColor getColor();
 }
-

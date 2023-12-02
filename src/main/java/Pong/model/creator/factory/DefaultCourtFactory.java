@@ -1,14 +1,8 @@
 package Pong.model.creator.factory;
 
-import Pong.GUI.GUI;
 import Pong.model.CourtModel;
-import Pong.model.ScoreBoardModel;
 import Pong.model.creator.elements.BallCreator;
 import Pong.model.creator.elements.PaddleCreator;
-import Pong.model.elements.PowerBoxModel;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class DefaultCourtFactory{
     private BallCreator ballCreator;

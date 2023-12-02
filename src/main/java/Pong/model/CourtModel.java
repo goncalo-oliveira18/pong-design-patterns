@@ -1,10 +1,9 @@
 package Pong.model;
 
 import Pong.model.creator.factory.CourtFactory;
-import Pong.model.creator.factory.DefaultCourtFactory;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
-import Pong.model.elements.PowerBoxModel;
+import Pong.model.elements.PowerBoxBallModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +11,7 @@ import java.util.List;
 public class CourtModel extends Model{
     private List<PaddleModel> paddleList;
     private List<BallModel> ballList;
-    private List<PowerBoxModel> powerBoxList;
+    private List<PowerBoxBallModel> powerBoxList;
     private CourtFactory courtFactory;
     static int PADDLE_HEIGHT=8;
     static int PADDLE_WIDTH=2;
@@ -50,7 +49,7 @@ public class CourtModel extends Model{
         return paddleList;
     }
     public List<BallModel> getBalls(){return ballList;}
-    public List<PowerBoxModel> getPowerBoxes(){return powerBoxList;}
+    public List<PowerBoxBallModel> getPowerBoxes(){return powerBoxList;}
 
 
 }

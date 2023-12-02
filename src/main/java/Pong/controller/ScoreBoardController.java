@@ -2,9 +2,9 @@ package Pong.controller;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.CourtModel;
 import Pong.model.ScoreBoardModel;
-import Pong.model.elements.PowerBoxModel;
+import Pong.model.elements.PaddleModel;
+import Pong.model.elements.PowerBoxBallModel;
 
 public class ScoreBoardController extends Controller<ScoreBoardModel> implements BallObserver{
     public ScoreBoardController(ScoreBoardModel scoreBoard) {
@@ -30,7 +30,7 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
     }
 
     @Override
-    public void onBallHitPowerBox(PowerBoxModel powerBox) {
+    public void onBallHitPowerBox(PowerBoxBallModel powerBox, PaddleModel paddle) {
 
     }
 }

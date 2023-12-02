@@ -6,9 +6,9 @@ import Pong.controller.elements.BallController;
 import Pong.controller.elements.ElementController;
 import Pong.controller.elements.PaddleController;
 import Pong.controller.elements.PowerBoxController;
-import Pong.model.CourtModel;
 import Pong.model.PlayModel;
-import Pong.model.elements.PowerBoxModel;
+import Pong.model.elements.PaddleModel;
+import Pong.model.elements.PowerBoxBallModel;
 
 import java.util.Arrays;
 import java.util.List;
@@ -34,6 +34,7 @@ public class PlayController extends Controller<PlayModel> implements BallObserve
         ballController.addBallObserver(powerBoxController);
         ballController.addBallObserver(this);
         ballController.addBallObserver(scoreBoardController);
+        ballController.addBallObserver(paddleController);
         courtController = createCourtController();
 
         gui.getObservers().clear();
@@ -78,6 +79,6 @@ public class PlayController extends Controller<PlayModel> implements BallObserve
     }
 
     @Override
-    public void onBallHitPowerBox(PowerBoxModel powerBox) {
+    public void onBallHitPowerBox(PowerBoxBallModel powerBox, PaddleModel paddle) {
     }
 }

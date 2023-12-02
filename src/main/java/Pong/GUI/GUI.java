@@ -12,7 +12,7 @@ public interface GUI {
     boolean getNextAction() throws IOException;
     void drawBall(Position position);
     void drawPaddle(Position position, TextColor color);
-    void drawPowerbox(Position position);
+    void drawPowerbox(Position position, TextColor color);
     void drawText(Position position, String text, String color);
     void drawCourt();
 

@@ -116,9 +116,9 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawPowerbox(Position position) {
+    public void drawPowerbox(Position position, TextColor color) {
         TextGraphics graphics = screen.newTextGraphics();
-        graphics.setForegroundColor(TextColor.Factory.fromString("#CCCC00"));
+        graphics.setForegroundColor(color);
         graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), '{');
         graphics.setCharacter(new TerminalPosition(position.getX() + 1, position.getY()), '-');
         graphics.setCharacter(new TerminalPosition(position.getX() + 2, position.getY()), '}');

@@ -13,9 +13,10 @@ public class PowerBoxCreator extends ElementCreator<PowerBoxModel> {
     private MyRandom random;
     private int numberOfPowerBoxes = 5;
     private int maxNumberOfPowerBoxes = 6;
-    public PowerBoxCreator(MyRandom random){
+
+    public PowerBoxCreator(MyRandom random, CourtModel courtModel){
         this.random = random;
-        powerStrategyCreator = new PowerStrategyCreator();
+        powerStrategyCreator = new PowerStrategyCreator(courtModel);
     }
 
     public void isAvailable(PowerBoxModel powerBox1, List<PowerBoxModel> elementModelList){

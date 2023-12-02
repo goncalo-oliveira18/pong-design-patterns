@@ -1,6 +1,6 @@
 package Pong.model.elements;
 
-public class ReflectionPower implements PowerStrategy {
+public class ReflectionPower implements PowerStrategy<BallModel> {
     public ReflectionPower(){}
     @Override
     public void applyPower(BallModel ball) {

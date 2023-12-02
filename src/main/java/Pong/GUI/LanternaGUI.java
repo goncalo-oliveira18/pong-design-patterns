@@ -115,24 +115,17 @@ public class LanternaGUI implements GUI{
     @Override
     public void drawPowerbox(Position position) {
         TextGraphics graphics = screen.newTextGraphics();
+        graphics.setForegroundColor(TextColor.Factory.fromString("#CCCC00"));
+        graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), '{');
+        graphics.setCharacter(new TerminalPosition(position.getX() + 1, position.getY()), '-');
+        graphics.setCharacter(new TerminalPosition(position.getX() + 2, position.getY()), '}');
+        graphics.setCharacter(new TerminalPosition(position.getX(), position.getY() + 1), '@');
+        graphics.setCharacter(new TerminalPosition(position.getX(), position.getY() + 2), '[');
+        graphics.setCharacter(new TerminalPosition(position.getX() + 1, position.getY() + 2), '_');
+        graphics.setCharacter(new TerminalPosition(position.getX() + 2, position.getY() + 1), '^');
+        graphics.setCharacter(new TerminalPosition(position.getX() + 2, position.getY() + 2), ']');
         graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
-        /*
-        for(int x = position.getX(); x < position.getX() + CourtModel.getPowerBoxWidth(); x++){
-            graphics.setCharacter(new TerminalPosition(x, position.getY()), '-');
-        }
-        for(int x = position.getX(); x < position.getX() + CourtModel.getPowerBoxWidth(); x++){
-            graphics.setCharacter(new TerminalPosition(x, position.getY() + CourtModel.getPowerBoxHeight() - 1), '-');
-        }
-        for(int y = position.getY(); y < position.getY() + CourtModel.getPowerBoxHeight(); y++){
-            graphics.setCharacter(new TerminalPosition(position.getX(), y), '|');
-        }
-        for(int y = position.getY(); y < position.getY() + CourtModel.getPowerBoxHeight(); y++){
-            graphics.setCharacter(new TerminalPosition(position.getX() + CourtModel.getPowerBoxWidth() - 1, y), '|');
-        }
-       // graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), 'P');
-        graphics.enableModifiers(SGR.BOLD);
-        */
-        graphics.setCharacter(new TerminalPosition(30, 30), '{');
+        graphics.setCharacter(new TerminalPosition(position.getX() + 1, position.getY() + 1), '?');
 
     }
 
@@ -164,6 +157,8 @@ public class LanternaGUI implements GUI{
         graphics.putString((CourtModel.getCourtWidth()/2)+5,2,String.valueOf(score2/10)+String.valueOf(score2%10));
 
     }
+
+
 
     @Override
     public void clear() {

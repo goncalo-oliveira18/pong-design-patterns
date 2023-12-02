@@ -18,12 +18,12 @@ public class ScoreBoardController extends Controller<CourtModel> implements Ball
     }
 
     @Override
-    public void onBallHitLeftSide() {
+    public void onBallHitRightSide() {
         scoreBoard.increaseScore1();
     }
 
     @Override
-    public void onBallHitRightSide() {
+    public void onBallHitLeftSide() {
         scoreBoard.increaseScore2();
     }
 

@@ -12,7 +12,7 @@ public class PowerBoxModelTest {
     PowerStrategy powerStrategy;
     @BeforeEach
     public void setup(){
-        class PowerStrategyStub implements PowerStrategy{
+        class PowerStrategyStub implements PowerStrategy<BallModel>{
             public PowerStrategyStub(){}
             @Override
             public void applyPower(BallModel ball) {

@@ -1,6 +1,7 @@
 package Pong.model.elements;
 
 import Pong.model.Position;
+import com.googlecode.lanterna.TextColor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -51,6 +52,11 @@ public class PaddleModelTest {
         paddleTwo.setPosition(paddleTwo.moveDownTwo());
         paddleTwo.setPosition(paddleTwo.moveDownTwo());
         assertEquals(23, paddleTwo.getPosition().getY());
+    }
+    @Test
+    public void getColorTest(){
+        assertEquals(TextColor.ANSI.BLUE,paddleOne.getColor());
+        assertEquals(TextColor.ANSI.RED,paddleTwo.getColor());
     }
 
 

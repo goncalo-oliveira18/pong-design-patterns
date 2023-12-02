@@ -34,7 +34,7 @@ public class CourtController extends Controller<CourtModel> implements BallObser
         return new PowerBoxController(modelArg, modelArg.getPowerBoxes());
     }
     private ScoreBoardController createScoreBoardController(CourtModel modelArg){
-        return new ScoreBoardController(modelArg, modelArg.getScoreBoardModel());
+        return new ScoreBoardController(modelArg.getScoreBoardModel());
     }
 
     @Override

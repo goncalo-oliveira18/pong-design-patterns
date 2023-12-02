@@ -10,6 +10,7 @@ public class PlayController extends Controller<PlayModel> {
     public PlayController(PlayModel model) {
         super(model);
         courtController = new CourtController(model.getCourtModel());
+        scoreBoardController = new ScoreBoardController(model.getScoreBoardModel());
     }
 
     @Override

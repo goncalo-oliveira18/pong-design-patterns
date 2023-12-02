@@ -25,5 +25,5 @@ public class PlayView extends View<PlayModel> {
         courtView.drawElements(gui);
 
     }
-    
+
 }

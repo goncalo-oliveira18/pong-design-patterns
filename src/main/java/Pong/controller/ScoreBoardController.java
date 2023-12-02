@@ -6,11 +6,10 @@ import Pong.model.CourtModel;
 import Pong.model.ScoreBoardModel;
 import Pong.model.elements.PowerBoxModel;
 
-public class ScoreBoardController extends Controller<CourtModel> implements BallObserver{
+public class ScoreBoardController extends Controller<ScoreBoardModel> implements BallObserver{
     private ScoreBoardModel scoreBoard;
-    public ScoreBoardController(CourtModel model, ScoreBoardModel scoreBoard) {
-        super(model);
-        this.scoreBoard = scoreBoard;
+    public ScoreBoardController(ScoreBoardModel scoreBoard) {
+        super(scoreBoard);
     }
 
     @Override

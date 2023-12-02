@@ -6,7 +6,7 @@ import Pong.model.ScoreBoardModel;
 public class InitialFactory {
     public CourtModel createCourt(){
         CourtModel courtModel = new CourtModel();
-        courtModel.setScoreBoardModel(new ScoreBoardModel());
+
         return courtModel;
     }
 }

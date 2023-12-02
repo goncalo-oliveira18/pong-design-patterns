@@ -3,7 +3,6 @@ package Pong.controller;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.MenuModel;
-import Pong.model.creator.factory.InitialFactory;
 import Pong.model.creator.factory.PlayFactory;
 import Pong.state.GameState;
 
@@ -18,7 +17,7 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
     public void execute(Game game, GUI gui) {
         gui.addObserver(this);
         if (flag==1){
-            game.setState(new GameState(new PlayFactory().createPlayModel()));
+            game.setState(new GameState(new PlayFactory().createModel()));
         }
         if (flag==2){
             game.setState(null);

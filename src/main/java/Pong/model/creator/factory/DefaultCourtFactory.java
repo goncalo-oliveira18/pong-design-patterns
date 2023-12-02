@@ -10,18 +10,18 @@ import Pong.model.elements.PowerBoxModel;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DefaultCourtFactory extends CourtFactory{
-    private CourtModel courtModel;
+public class DefaultCourtFactory{
     private BallCreator ballCreator;
     private PaddleCreator paddleCreator;
 
     public DefaultCourtFactory(){
-        courtModel = new CourtModel();
-        createElements();
+        ballCreator = new BallCreator();
+        paddleCreator = new PaddleCreator();
     }
-    @Override
-    public void createElements() {
+    public CourtModel createModel() {
+        CourtModel courtModel = new CourtModel();
         ballCreator.create(courtModel.getBalls());
         paddleCreator.create(courtModel.getPaddles());
+        return courtModel;
     }
 }

@@ -14,11 +14,10 @@ public class CourtView extends View<CourtModel> {
     public CourtView(CourtModel courtModel){super(courtModel);}
     @Override
     public void drawElements(GUI gui){
+       // System.out.println( model.getPaddles().size());
         drawElements(gui, model.getPaddles(), new PaddleView());
         drawElements(gui, model.getBalls(), new BallView());
         drawElements(gui, model.getPowerBoxes(), new PowerBoxView());
-        ScoreBoardView a = new ScoreBoardView(model.getScoreBoardModel());
-        a.drawElements(gui);
         gui.drawCourt();
     }
 

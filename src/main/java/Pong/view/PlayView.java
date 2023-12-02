@@ -16,11 +16,11 @@ public class PlayView extends View<PlayModel> {
     private CourtView courtView;
     public PlayView(PlayModel playModel){
         super(playModel);
-        scoreBoardView = new ScoreBoardView(playModel.getScoreBoardModel());
-        courtView = new CourtView(playModel.getCourtModel());
     }
     @Override
     public void drawElements(GUI gui){
+        scoreBoardView = new ScoreBoardView(model.getScoreBoardModel());
+        courtView = new CourtView(model.getCourtModel());
         scoreBoardView.drawElements(gui);
         courtView.drawElements(gui);
 

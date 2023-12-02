@@ -1,20 +1,21 @@
 package Pong.model;
 
 import Pong.model.creator.factory.CourtFactory;
+import Pong.model.creator.factory.DefaultCourtFactory;
 
 public class PlayModel {
-    private CourtFactory courtFactory;
+    private DefaultCourtFactory courtFactory;
     private CourtModel courtModel;
     private ScoreBoardModel scoreBoardModel;
-    public PlayModel(CourtFactory courtFactory){
+    public PlayModel(DefaultCourtFactory courtFactory){
         this.courtFactory = courtFactory;
-        courtFactory.createElements();
+        courtModel = courtFactory.createModel();
     }
     public CourtModel getCourtModel(){
-        return new CourtModel();
+        return courtModel;
     }
     public ScoreBoardModel getScoreBoardModel(){
-        return new ScoreBoardModel();
+        return scoreBoardModel;
     }
     public void setScoreBoardModel(ScoreBoardModel scoreBoardModel){
         this.scoreBoardModel = scoreBoardModel;

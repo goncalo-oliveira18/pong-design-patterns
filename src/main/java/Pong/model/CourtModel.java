@@ -2,7 +2,6 @@ package Pong.model;
 
 import Pong.model.creator.factory.CourtFactory;
 import Pong.model.creator.factory.DefaultCourtFactory;
-import Pong.model.creator.factory.RandomCourtFactory;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
 import Pong.model.elements.PowerBoxModel;
@@ -14,7 +13,6 @@ public class CourtModel extends Model{
     private List<PaddleModel> paddleList;
     private List<BallModel> ballList;
     private List<PowerBoxModel> powerBoxList;
-    private static ScoreBoardModel scoreBoardModel;
     private CourtFactory courtFactory;
     static int PADDLE_HEIGHT=8;
     static int PADDLE_WIDTH=2;
@@ -26,11 +24,9 @@ public class CourtModel extends Model{
 
 
     public CourtModel(){
-        courtFactory = new DefaultCourtFactory(this);
         ballList = new ArrayList<>();
         paddleList = new ArrayList<>();
         powerBoxList = new ArrayList<>();
-        createElements();
     }
 
     public static int getPaddleHeight(){return PADDLE_HEIGHT;}
@@ -44,17 +40,17 @@ public class CourtModel extends Model{
         this.courtFactory = courtFactory;
     }
     public void createElements(){
+       /*
         courtFactory.createElements();
+
         setCourtFactory(new RandomCourtFactory(this));
-    }
-    public void setScoreBoardModel(ScoreBoardModel scoreBoardModel){
-        this.scoreBoardModel = scoreBoardModel;
+        */
     }
     public List<PaddleModel> getPaddles(){
         return paddleList;
     }
     public List<BallModel> getBalls(){return ballList;}
     public List<PowerBoxModel> getPowerBoxes(){return powerBoxList;}
-    public ScoreBoardModel getScoreBoardModel(){return scoreBoardModel;}
+
 
 }

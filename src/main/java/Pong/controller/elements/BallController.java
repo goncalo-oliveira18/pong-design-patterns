@@ -52,7 +52,7 @@ public class BallController extends ElementController{
                     }
                 }
             }
-            for (PowerBoxBallModel powerBox : model.getPowerBoxes()){
+            for (PowerBoxBallModel powerBox : model.getPowerBoxesBall()){
                 if(ball.collision(powerBox)){
                     powerBox.applyPower(ball);
                     for(BallObserver ballObserver: ballObservers){

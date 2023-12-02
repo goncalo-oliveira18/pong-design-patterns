@@ -16,6 +16,6 @@ public class RandomCourtFactory extends CourtFactory{
     }
     @Override
     public void createElements() {
-        powerBoxCreator.create(courtModel.getPowerBoxes());
+        powerBoxCreator.create(courtModel.getPowerBoxesBall());
     }
 }

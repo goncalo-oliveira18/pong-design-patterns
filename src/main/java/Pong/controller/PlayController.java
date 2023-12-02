@@ -54,7 +54,7 @@ public class PlayController extends Controller<PlayModel> implements BallObserve
         return new BallController(model.getCourtModel(), model.getCourtModel().getBalls());
     }
     private PowerBoxController createPowerBoxController(){
-        return new PowerBoxController(model.getCourtModel(), model.getCourtModel().getPowerBoxes());
+        return new PowerBoxController(model.getCourtModel(), model.getCourtModel().getPowerBoxesBall());
     }
     @Override
     public void execute(Game game, GUI gui) {

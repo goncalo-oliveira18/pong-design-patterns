@@ -9,6 +9,9 @@ public class PlayModel {
     private ScoreBoardModel scoreBoardModel;
     public PlayModel(DefaultCourtFactory courtFactory){
         this.courtFactory = courtFactory;
+        restartCourtModel();
+    }
+    public void restartCourtModel(){
         courtModel = courtFactory.createModel();
     }
     public CourtModel getCourtModel(){

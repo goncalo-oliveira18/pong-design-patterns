@@ -4,6 +4,8 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.BallObserver;
 import Pong.model.CourtModel;
+import Pong.model.creator.elements.PowerBoxCreator;
+import Pong.model.creator.factory.RandomCourtFactory;
 import Pong.model.elements.PowerBoxModel;
 
 import java.util.ArrayList;

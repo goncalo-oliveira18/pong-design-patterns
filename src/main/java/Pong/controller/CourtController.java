@@ -6,38 +6,30 @@ import Pong.controller.elements.*;
 import Pong.model.CourtModel;
 import Pong.model.ScoreBoardModel;
 import Pong.model.creator.factory.DefaultCourtFactory;
+import Pong.model.creator.factory.RandomCourtFactory;
 import Pong.model.elements.PowerBoxModel;
+
+import java.util.List;
 
 public class CourtController extends Controller<CourtModel>{
     //private Gui gui;
-    private BallController ballController;
-    private PaddleController paddleController;
-    private PowerBoxController powerBoxController;
-    private ScoreBoardController scoreBoardController;
-    public CourtController(CourtModel model) {
+    private List<ElementController> elementControllerList;
+    private RandomCourtFactory randomCourtFactory;
+    public CourtController(CourtModel model, List<ElementController> elementControllerList) {
         super(model);
-        paddleController = createPaddleController(model);
-        ballController = createBallController(model);
-        powerBoxController = createPowerBoxController(model);
-
-        ballController.addBallObserver(powerBoxController);
-    }
-    private PaddleController createPaddleController(CourtModel modelArg){
-        return new PaddleController(modelArg, modelArg.getPaddles());
-    }
-    private BallController createBallController(CourtModel modelArg){
-        return new BallController(modelArg, modelArg.getBalls());
-    }
-    private PowerBoxController createPowerBoxController(CourtModel modelArg){
-        return new PowerBoxController(modelArg, modelArg.getPowerBoxes());
+        randomCourtFactory = new RandomCourtFactory(model);
+        this.elementControllerList = elementControllerList;
     }
 
 
+    public void createRandomElements(){
+        randomCourtFactory.createElements();
+    }
     @Override
     public void execute(Game game, GUI gui) {
-        paddleController.execute(game, gui);
-        ballController.execute(game, gui);
-        powerBoxController.execute(game, gui);
+        for(ElementController controller : elementControllerList){
+            controller.execute(game, gui);
+        }
     }
 
 }

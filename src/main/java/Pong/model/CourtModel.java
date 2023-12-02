@@ -14,7 +14,7 @@ public class CourtModel extends Model{
     private List<PaddleModel> paddleList;
     private List<BallModel> ballList;
     private List<PowerBoxModel> powerBoxList;
-    private ScoreBoardModel scoreBoardModel;
+    private static ScoreBoardModel scoreBoardModel;
     private CourtFactory courtFactory;
     static int PADDLE_HEIGHT=8;
     static int PADDLE_WIDTH=2;

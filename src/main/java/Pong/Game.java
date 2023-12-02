@@ -4,7 +4,6 @@ import Pong.GUI.GUI;
 import Pong.GUI.LanternaGUI;
 import Pong.model.MenuModel;
 import Pong.model.creator.factory.InitialFactory;
-import Pong.state.GameState;
 import Pong.state.MenuState;
 import Pong.state.State;
 import Pong.model.CourtModel;
@@ -19,7 +18,6 @@ public class Game {
     public Game() throws IOException, FontFormatException {
         this.state = new MenuState(new MenuModel());
         this.gui = new LanternaGUI(110, 68);
-      //  this.state = new GameState(new InitialFactory().createCourt());
     }
     public void setState(State state){this.state=state;}
     public void run() throws IOException {

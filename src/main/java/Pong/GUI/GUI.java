@@ -5,6 +5,8 @@ import Pong.model.Position;
 import com.googlecode.lanterna.TextColor;
 
 import java.io.IOException;
+import java.util.List;
+
 public interface GUI {
 
     boolean getNextAction() throws IOException;
@@ -19,6 +21,7 @@ public interface GUI {
     void refresh() throws IOException;
     void close() throws IOException;
     void addObserver(KeyObserver observer);
+    public List<KeyObserver> getObservers();
 
 
 }

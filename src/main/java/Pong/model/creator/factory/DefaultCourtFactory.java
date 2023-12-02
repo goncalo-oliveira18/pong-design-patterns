@@ -13,20 +13,15 @@ import java.util.List;
 public class DefaultCourtFactory extends CourtFactory{
     private CourtModel courtModel;
     private BallCreator ballCreator;
-    private GUI gui;
     private PaddleCreator paddleCreator;
 
-    public DefaultCourtFactory(GUI gui){
-        this.gui = gui;
+    public DefaultCourtFactory(){
         courtModel = new CourtModel();
         createElements();
     }
     @Override
     public void createElements() {
-        courtModel.getBalls().clear();
-        courtModel.getPaddles().clear();
-        courtModel.getPowerBoxes().clear();
         ballCreator.create(courtModel.getBalls());
-        paddleCreator.create(courtModel.getPaddles(), gui);
+        paddleCreator.create(courtModel.getPaddles());
     }
 }

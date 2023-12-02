@@ -91,6 +91,9 @@ public class LanternaGUI implements GUI{
         }
         keyObservers.add(observer);
     }
+    public List<KeyObserver> getObservers(){
+        return keyObservers;
+    }
     @Override
     public void drawBall(Position position) {
         TextGraphics graphics = screen.newTextGraphics();

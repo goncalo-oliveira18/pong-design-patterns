@@ -8,8 +8,10 @@ import Pong.view.View;
 public abstract class State <T> {
     protected Controller<T> controller;
     protected View<T> view;
-    public State(T model)
+    protected GUI gui;
+    public State(T model, GUI gui)
     {
+        this.gui = gui;
         createController(model);
         createView(model);
     }

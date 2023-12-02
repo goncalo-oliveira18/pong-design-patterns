@@ -7,7 +7,6 @@ import Pong.model.ScoreBoardModel;
 import Pong.model.elements.PowerBoxModel;
 
 public class ScoreBoardController extends Controller<ScoreBoardModel> implements BallObserver{
-    private ScoreBoardModel scoreBoard;
     public ScoreBoardController(ScoreBoardModel scoreBoard) {
         super(scoreBoard);
     }
@@ -18,12 +17,12 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
 
     @Override
     public void onBallHitRightSide() {
-        scoreBoard.increaseScore1();
+        model.increaseScore1();
     }
 
     @Override
     public void onBallHitLeftSide() {
-        scoreBoard.increaseScore2();
+        model.increaseScore2();
     }
 
     @Override

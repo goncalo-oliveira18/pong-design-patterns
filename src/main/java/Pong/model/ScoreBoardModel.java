@@ -1,9 +1,11 @@
 package Pong.model;
 
 public class ScoreBoardModel extends Model{
-    private int score1=0;
-    private int score2=0;
+    private int score1;
+    private int score2;
     public ScoreBoardModel(){
+        score1 = 0;
+        score2 = 0;
     }
     public void increaseScore1(){
         score1++;

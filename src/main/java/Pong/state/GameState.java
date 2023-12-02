@@ -10,12 +10,12 @@ import Pong.view.CourtView;
 import Pong.view.PlayView;
 
 public class GameState extends State<PlayModel>{
-    public GameState(PlayModel model) {
-        super(model);
+    public GameState(PlayModel model, GUI gui) {
+        super(model, gui);
     }
     @Override
     public void createController(PlayModel model) {
-        controller = new PlayController(model);
+        controller = new PlayController(model, gui);
     }
 
     @Override

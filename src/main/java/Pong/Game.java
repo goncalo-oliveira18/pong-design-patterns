@@ -16,8 +16,8 @@ public class Game {
     private State state;
     private GUI gui;
     public Game() throws IOException, FontFormatException {
-        this.state = new MenuState(new MenuModel());
         this.gui = new LanternaGUI(110, 68);
+        this.state = new MenuState(new MenuModel(), gui);
     }
     public void setState(State state){this.state=state;}
     public void run() throws IOException {

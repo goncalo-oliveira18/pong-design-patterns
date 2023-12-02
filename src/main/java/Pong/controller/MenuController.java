@@ -17,7 +17,7 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
     public void execute(Game game, GUI gui) {
         gui.addObserver(this);
         if (flag==1){
-            game.setState(new GameState(new PlayFactory().createModel()));
+            game.setState(new GameState(new PlayFactory().createModel(), gui));
         }
         if (flag==2){
             game.setState(null);

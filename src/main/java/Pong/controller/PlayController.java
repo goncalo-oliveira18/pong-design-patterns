@@ -19,8 +19,10 @@ public class PlayController extends Controller<PlayModel> implements BallObserve
     private BallController ballController;
     private PowerBoxController powerBoxController;
     private ScoreBoardController scoreBoardController;
-    public PlayController(PlayModel model) {
+    private GUI gui;
+    public PlayController(PlayModel model, GUI gui) {
         super(model);
+        this.gui = gui;
         createControllers();
     }
 
@@ -28,10 +30,14 @@ public class PlayController extends Controller<PlayModel> implements BallObserve
         paddleController = createPaddleController();
         powerBoxController = createPowerBoxController();
         ballController = createBallController();
+        scoreBoardController = createScoreBoardController();
         ballController.addBallObserver(powerBoxController);
         ballController.addBallObserver(this);
+        ballController.addBallObserver(scoreBoardController);
         courtController = createCourtController();
-        scoreBoardController = createScoreBoardController();
+
+        gui.getObservers().clear();
+        gui.addObserver(paddleController);
     }
     private CourtController createCourtController(){
         List<ElementController> controllerList = Arrays.asList(paddleController, powerBoxController, ballController);

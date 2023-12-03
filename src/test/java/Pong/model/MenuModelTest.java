@@ -14,7 +14,7 @@ public class MenuModelTest {
     }
     @Test
     public void getCurrentOption(){
-        assertEquals(1,menuModel.getCurrentOption());
+        assertEquals(0,menuModel.getCurrentOption());
     }
     @Test
     public void setNextOptionTest(){

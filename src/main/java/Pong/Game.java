@@ -2,26 +2,40 @@ package Pong;
 
 import Pong.GUI.GUI;
 import Pong.GUI.LanternaGUI;
+import Pong.GUI.LanternaTerminal;
 import Pong.model.MenuModel;
 import Pong.model.creator.factory.InitialFactory;
 import Pong.state.GameState;
 import Pong.state.MenuState;
 import Pong.state.State;
 import Pong.model.CourtModel;
+import com.googlecode.lanterna.TerminalSize;
 
 import java.awt.*;
 import java.io.IOException;
-import java.net.URISyntaxException;
 
 public class Game {
     private State state;
     private GUI gui;
+    public static final TerminalSize DEFAULT_TERMINAL_SIZE = new TerminalSize(30, 18);
+    public static final int DEFAULT_FONT_SIZE = 40;
     public Game() throws IOException, FontFormatException {
         this.state = new MenuState(new MenuModel());
-        this.gui = new LanternaGUI(110, 68);
-      //  this.state = new GameState(new InitialFactory().createCourt());
+        changeTerminalProperty(DEFAULT_TERMINAL_SIZE, DEFAULT_FONT_SIZE);
     }
     public void setState(State state){this.state=state;}
+    public void changeTerminalProperty(TerminalSize size, int fontSize) throws IOException, FontFormatException {
+        changeGui(new LanternaGUI(new LanternaTerminal(size.getColumns(), size.getRows(), fontSize).getScreen()));
+    }
+    public void changeTerminalProperty() throws IOException, FontFormatException {
+        changeGui(new LanternaGUI(new LanternaTerminal().getScreen()));
+    }
+    private void changeGui (LanternaGUI newGUI) throws IOException {
+        if (gui != null) {
+            gui.close();
+        }
+        this.gui = newGUI;
+    }
     public void run() throws IOException {
         int FPS = 40;
         int frameTime = 1000 / FPS;

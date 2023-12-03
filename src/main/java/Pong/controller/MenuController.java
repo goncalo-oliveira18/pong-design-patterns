@@ -6,6 +6,9 @@ import Pong.model.MenuModel;
 import Pong.model.creator.factory.InitialFactory;
 import Pong.state.GameState;
 
+import java.awt.*;
+import java.io.IOException;
+
 public class MenuController extends Controller<MenuModel> implements KeyObserver {
     private int flag=0;
     //private Gui gui;
@@ -18,6 +21,11 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
         gui.addObserver(this);
         if (flag==1){
             game.setState(new GameState(new InitialFactory().createCourt()));
+            try {
+                game.changeTerminalProperty();
+            } catch (IOException | FontFormatException e) {
+                e.printStackTrace();
+            }
         }
         if (flag==2){
             game.setState(null);

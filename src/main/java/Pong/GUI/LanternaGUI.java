@@ -10,17 +10,8 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.terminal.Terminal;
-
 import Pong.model.Position;
-import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
-
-import java.awt.*;
-import java.io.File;
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,40 +23,6 @@ public class LanternaGUI implements GUI{
         keyObservers = new ArrayList<>();
     }
 
-    public LanternaGUI(int width, int height) throws IOException, FontFormatException {
-    AWTTerminalFontConfiguration fontConfig = loadFont();
-        Terminal terminal = createTerminal(width, height, fontConfig);
-        this.screen = createScreen(terminal);
-        keyObservers = new ArrayList<>();
-    }
-    protected Screen createScreen(Terminal terminal) throws IOException {
-        final Screen screen;
-        screen = new TerminalScreen(terminal);
-        screen.setCursorPosition(null);
-        screen.startScreen();
-        screen.doResizeIfNecessary();
-        return screen;
-    }
-    protected Terminal createTerminal(int width, int height, AWTTerminalFontConfiguration fontConfig) throws IOException {
-        TerminalSize terminalSize = new TerminalSize(width, height);
-        DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
-                .setInitialTerminalSize(terminalSize);
-        terminalFactory.setForceAWTOverSwing(true);
-        terminalFactory.setTerminalEmulatorFontConfiguration(fontConfig);
-        Terminal terminal = terminalFactory.createTerminal();
-        return terminal;
-    }
-    private AWTTerminalFontConfiguration loadFont() throws FontFormatException, IOException {
-       File fontFile = new File("src/main/resources/PongFont.ttf");
-        Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
-
-        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        ge.registerFont(font);
-
-        Font loadedFont = font.deriveFont(Font.PLAIN, 12);
-        AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(loadedFont);
-        return fontConfig;
-    }
     public boolean getNextAction() throws IOException {
         KeyStroke keyStroke = screen.pollInput();
         if (keyStroke == null) return true;
@@ -82,13 +39,7 @@ public class LanternaGUI implements GUI{
         }
     }
 
-    //Temporary function! (Not efficient)
     public void addObserver(KeyObserver observer){
-        for(KeyObserver observersInList: keyObservers){
-            if(observersInList == observer){
-                return;
-            }
-        }
         keyObservers.add(observer);
     }
     @Override

@@ -14,19 +14,19 @@ public class InstructionView extends View<InstructionModel> {
 
     @Override
     public void drawElements(GUI gui) {
-        gui.drawText(new Position(5, 3), "INSTRUCTIONS", "#FFFFFF");
+        gui.drawText(new Position(5, 6), "INSTRUCTIONS", "#FFFFFF");
         gui.drawText(new Position(5,13),"    Use the Q key to close the application;","#FFFFFF");
         gui.drawText(new Position(5,20),"INSIDE THE GAME:","#FFFFFF");
-        gui.drawText(new Position(5,25),"   The player on the left moves up using the W key and down using the S key;","#FFFFFF");
-        gui.drawText(new Position(5,28),"   The player on the left moves up using the arrowUp key and down using the arrowDown key;","#FFFFFF");
-        gui.drawText(new Position(5,31),"   The purple powerboxes have effect on the paddles;","#FFFFFF");
-        gui.drawPowerbox(new Position(60,30),TextColor.Factory.fromString("#8A2BE2"));
-        gui.drawText(new Position(5,34),"   The yellow powerboxes have effect on the ball;","#FFFFFF");
-        gui.drawPowerbox(new Position(60,34), TextColor.Factory.fromString("#CCCC00"));
-        gui.drawText(new Position(5,37),"   Use the ENTER key to leave the game;","#FFFFFF");
-        gui.drawText(new Position(5,44),"INSIDE THE MENU:","#FFFFFF");
-        gui.drawText(new Position(5,49),"   To navigate within the menu use the ARROWUP and ARROWDOWN key;","#FFFFFF");
-        gui.drawText(new Position(5,52),"   Use the ENTER key to select the option;","#FFFFFF");
+        gui.drawText(new Position(5,25),"   The Player on the left moves the ", "#FFFFFF");  gui.drawText(new Position(41,25), "paddle", "#0000FF"); gui.drawText(new Position(48,25), "UP using the W key and DOWN using the S key;","#FFFFFF");
+        gui.drawText(new Position(5,29),"   The Player on the right moves the ", "#FFFFFF");  gui.drawText(new Position(42,29), "paddle", "#FF0000"); gui.drawText(new Position(49,29), "UP using the arrowUp key and DOWN using the arrowDown key;","#FFFFFF");
+        gui.drawText(new Position(5,33),"   The purple powerboxes affect the paddle that last touched the ball;","#FFFFFF");
+        gui.drawPowerbox(new Position(2,32),TextColor.Factory.fromString("#8A2BE2"));
+        gui.drawText(new Position(5,37),"   The yellow powerboxes affect the ball;","#FFFFFF");
+        gui.drawPowerbox(new Position(2,36), TextColor.Factory.fromString("#CCCC00"));
+        gui.drawText(new Position(5,41),"   Use the ENTER key to leave the game;","#FFFFFF");
+        gui.drawText(new Position(5,48),"INSIDE THE MENU:","#FFFFFF");
+        gui.drawText(new Position(5,52),"   To navigate within the menu use the ARROWUP and ARROWDOWN key;","#FFFFFF");
+        gui.drawText(new Position(5,56),"   Use the ENTER key to select the option;","#FFFFFF");
 
 
         for (int i = 0; i < model.getNumOptions(); i++) {

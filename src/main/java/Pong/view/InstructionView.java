@@ -19,6 +19,9 @@ public class InstructionView extends View<InstructionModel> {
         gui.drawText(new Position(5,13),"+The player on the left moves up using the arrowUp key and down using the arrowDown key;","#FFFFFF");
         gui.drawText(new Position(5,14),"+To exit the game use the enter key;","#FFFFFF");
         gui.drawText(new Position(5,18),"INSIDE THE MENU:","#FFFFFF");
+        gui.drawText(new Position(5,21),"To navigate within the menu use the ARROWUP and ARROWDOWN key","#FFFFFF");
+        gui.drawText(new Position(5,22),"Use the ENTER key to select the option","#FFFFFF");
+
 
         for (int i = 0; i < model.getNumOptions(); i++) {
             gui.drawText(new Position(5, 30 + i), model.getOption(i), i == model.getCurrentOption() ? "#FFD700" : "#FFFFFF");

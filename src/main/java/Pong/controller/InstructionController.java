@@ -16,7 +16,6 @@ public class InstructionController extends Controller<InstructionModel> implemen
     int flag = 0;
     @Override
     public void execute(Game game, GUI gui) {
-        gui.addObserver(this);
         if (flag==1) {
             game.setState(new MenuState(new MenuModel(), gui));
         }

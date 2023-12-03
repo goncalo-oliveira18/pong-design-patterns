@@ -4,13 +4,18 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
+import Pong.model.MenuModel;
 import Pong.model.Position;
 import Pong.model.elements.PaddleModel;
+import Pong.state.MenuState;
 
+import java.awt.*;
+import java.io.IOException;
 import java.util.List;
 
 public class PaddleController extends ElementController implements KeyObserver {
     private List<PaddleModel> paddleModelList;
+    private boolean exit = false;
 
     public PaddleController(CourtModel model, List<PaddleModel> paddleModelList) {
         super(model);
@@ -19,7 +24,14 @@ public class PaddleController extends ElementController implements KeyObserver {
 
     @Override
     public void execute(Game game, GUI gui) {
-
+        if(exit){
+            try{
+                game.setState(new MenuState(new MenuModel(), gui));
+                game.changeTerminalProperty(Game.DEFAULT_TERMINAL_SIZE,Game.DEFAULT_FONT_SIZE);
+            }catch(IOException e){
+            }catch (FontFormatException e){
+            }
+        }
     }
 
     public void movePaddle(Position position, PaddleModel paddle) {
@@ -70,7 +82,7 @@ public class PaddleController extends ElementController implements KeyObserver {
 
     @Override
     public void enterCase() {
-
+        exit=true;
     }
 
 }

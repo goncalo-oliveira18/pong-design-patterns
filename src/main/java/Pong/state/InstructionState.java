@@ -2,6 +2,7 @@ package Pong.state;
 
 import Pong.GUI.GUI;
 import Pong.controller.InstructionController;
+import Pong.controller.MenuController;
 import Pong.model.InstructionModel;
 import Pong.view.InstructionView;
 
@@ -14,7 +15,10 @@ public class InstructionState extends State<InstructionModel> {
 
     @Override
     public void createController(InstructionModel model) {
-        controller=new InstructionController(model);
+        InstructionController tmp = new InstructionController(model);
+        controller = tmp;
+        gui.addObserver(tmp);
+
     }
 
     @Override

@@ -7,8 +7,8 @@ import Pong.controller.elements.ElementController;
 import Pong.controller.elements.PaddleController;
 import Pong.controller.elements.PowerBoxController;
 import Pong.model.PlayModel;
-import Pong.model.elements.PaddleModel;
 import Pong.model.elements.PowerBoxBallModel;
+import Pong.model.elements.PowerBoxPaddleModel;
 
 import java.util.Arrays;
 import java.util.List;
@@ -34,7 +34,6 @@ public class PlayController extends Controller<PlayModel> implements BallObserve
         ballController.addBallObserver(powerBoxController);
         ballController.addBallObserver(this);
         ballController.addBallObserver(scoreBoardController);
-        ballController.addBallObserver(paddleController);
         courtController = createCourtController();
 
         gui.getObservers().clear();
@@ -54,7 +53,7 @@ public class PlayController extends Controller<PlayModel> implements BallObserve
         return new BallController(model.getCourtModel(), model.getCourtModel().getBalls());
     }
     private PowerBoxController createPowerBoxController(){
-        return new PowerBoxController(model.getCourtModel(), model.getCourtModel().getPowerBoxesBall());
+        return new PowerBoxController(model.getCourtModel(), model.getCourtModel().getPowerBoxesBall(), model.getCourtModel().getPowerBoxesPaddle());
     }
     @Override
     public void execute(Game game, GUI gui) {
@@ -79,6 +78,11 @@ public class PlayController extends Controller<PlayModel> implements BallObserve
     }
 
     @Override
-    public void onBallHitPowerBox(PowerBoxBallModel powerBox, PaddleModel paddle) {
+    public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox) {
+    }
+
+    @Override
+    public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox) {
+
     }
 }

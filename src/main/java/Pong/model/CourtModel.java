@@ -22,6 +22,7 @@ public class CourtModel extends Model{
     static int POWERBOX_WIDTH=3;
     static int COURT_HEIGHT=68;
     static int COURT_WIDTH=110;
+    static int MAX_NUM_POWERBOXES = 5;
 
 
     public CourtModel(){
@@ -38,6 +39,7 @@ public class CourtModel extends Model{
     public static int getCourtWidth(){return COURT_WIDTH;}
     public static int getPowerBoxWidth(){return POWERBOX_WIDTH;}
     public static int getBallDiameter(){return BALL_DIAMETER;}
+    public static int getMaxNumberOfPowerBoxes(){return MAX_NUM_POWERBOXES;}
     public void setCourtFactory(CourtFactory courtFactory){
         this.courtFactory = courtFactory;
     }

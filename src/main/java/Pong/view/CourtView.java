@@ -5,7 +5,8 @@ import Pong.model.elements.ElementModel;
 import Pong.view.elements.BallView;
 import Pong.view.elements.ElementView;
 import Pong.view.elements.PaddleView;
-import Pong.view.elements.PowerBoxView;
+import Pong.view.elements.PowerBoxPaddleView;
+import Pong.view.elements.PowerBoxBallView;
 
 import java.util.List;
 
@@ -16,8 +17,9 @@ public class CourtView extends View<CourtModel> {
        // System.out.println( model.getPaddles().size());
         drawElements(gui, model.getPaddles(), new PaddleView());
         drawElements(gui, model.getBalls(), new BallView());
-        drawElements(gui, model.getPowerBoxesBall(), new PowerBoxView());
         gui.drawCourt();
+        drawElements(gui, model.getPowerBoxesBall(), new PowerBoxBallView());
+        drawElements(gui, model.getPowerBoxesPaddle(), new PowerBoxPaddleView());
     }
 
     private <T extends ElementModel> void drawElements(GUI gui, List<T> elements, ElementView<T> viewer) {

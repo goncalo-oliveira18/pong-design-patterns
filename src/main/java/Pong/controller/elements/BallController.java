@@ -7,6 +7,7 @@ import Pong.model.CourtModel;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
 import Pong.model.elements.PowerBoxBallModel;
+import Pong.model.elements.PowerBoxPaddleModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -56,7 +57,15 @@ public class BallController extends ElementController{
                 if(ball.collision(powerBox)){
                     powerBox.applyPower(ball);
                     for(BallObserver ballObserver: ballObservers){
-                        ballObserver.onBallHitPowerBox(powerBox,lastPaddle);
+                        ballObserver.onBallHitPowerBoxBall(powerBox);
+                    }
+                }
+            }
+            for (PowerBoxPaddleModel powerBox : model.getPowerBoxesPaddle()){
+                if(ball.collision(powerBox)){
+                    powerBox.applyPower(lastPaddle);
+                    for(BallObserver ballObserver: ballObservers){
+                        ballObserver.onBallHitPowerBoxPaddle(powerBox);
                     }
                 }
             }

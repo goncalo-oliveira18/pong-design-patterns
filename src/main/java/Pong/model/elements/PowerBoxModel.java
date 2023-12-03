@@ -4,7 +4,7 @@ import com.googlecode.lanterna.TextColor;
 
 public abstract class PowerBoxModel<T extends ElementModel> extends ElementModel {
     protected final PowerStrategy<T> strategy;
-    public PowerBoxModel(int x, int y, int width, int height, PowerStrategy strategy) {
+    public PowerBoxModel(int x, int y, int width, int height, PowerStrategy<T> strategy) {
         super(x, y, width, height);
         this.strategy = strategy;
     }

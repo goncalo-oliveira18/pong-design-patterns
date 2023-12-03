@@ -4,27 +4,34 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.BallObserver;
 import Pong.model.CourtModel;
-import Pong.model.elements.PaddleModel;
 import Pong.model.elements.PowerBoxBallModel;
+import Pong.model.elements.PowerBoxPaddleModel;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class PowerBoxController extends ElementController implements BallObserver {
-    private List<PowerBoxBallModel> powerBoxModelList;
-    private List<PowerBoxBallModel> powerBoxesToRemove;
+    private List<PowerBoxBallModel> powerBoxBallList;
+    private List<PowerBoxPaddleModel> powerBoxPaddleList;
+    private List<PowerBoxBallModel> powerBoxesBallToRemove;
+    private List<PowerBoxPaddleModel> powerBoxesPaddleToRemove;
 
-    public PowerBoxController(CourtModel model, List<PowerBoxBallModel> powerBoxModelList) {
+    public PowerBoxController(CourtModel model, List<PowerBoxBallModel> powerBoxModelList, List<PowerBoxPaddleModel> powerBoxPaddleList) {
         super(model);
-        this.powerBoxModelList = powerBoxModelList;
-        powerBoxesToRemove = new ArrayList<>();
+        this.powerBoxBallList = powerBoxModelList;
+        this.powerBoxPaddleList = powerBoxPaddleList;
+        powerBoxesBallToRemove = new ArrayList<>();
+        powerBoxesPaddleToRemove = new ArrayList<>();
     }
 
 
     @Override
     public void execute(Game game, GUI gui) {
-        for(PowerBoxBallModel powerBoxToRemove : powerBoxesToRemove){
-            powerBoxModelList.remove(powerBoxToRemove);
+        for(PowerBoxBallModel powerBoxToRemove : powerBoxesBallToRemove){
+            powerBoxBallList.remove(powerBoxToRemove);
+        }
+        for(PowerBoxPaddleModel powerBoxToRemove : powerBoxesPaddleToRemove){
+            powerBoxPaddleList.remove(powerBoxToRemove);
         }
     }
 
@@ -44,7 +51,12 @@ public class PowerBoxController extends ElementController implements BallObserve
     }
 
     @Override
-    public void onBallHitPowerBox(PowerBoxBallModel powerBox, PaddleModel paddle) {
-        powerBoxesToRemove.add(powerBox);
+    public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox) {
+        powerBoxesBallToRemove.add(powerBox);
+    }
+
+    @Override
+    public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox) {
+        powerBoxesPaddleToRemove.add(powerBox);
     }
 }

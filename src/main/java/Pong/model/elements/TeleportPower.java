@@ -9,14 +9,8 @@ public class TeleportPower implements PowerStrategy<BallModel> {
     @Override
     public void applyPower(BallModel ball) {
         MyRandom random = new MyRandom();
-        int randomX = random.nextInt() % CourtModel.getCourtWidth();
-        while(randomX < 15 || randomX > CourtModel.getCourtWidth() - 15){
-            randomX = random.nextInt() % CourtModel.getCourtWidth();
-        }
-        int randomY = random.nextInt() % CourtModel.getCourtHeight();
-        while(randomY < 7 || randomY > CourtModel.getCourtHeight() - 7){
-            randomY = random.nextInt() % CourtModel.getCourtHeight();
-        }
+        int randomX = random.nextInt(15, CourtModel.getCourtWidth() - 15);
+        int randomY = random.nextInt(7, CourtModel.getCourtHeight() - 7);
         ball.setPosition(new Position(randomX, randomY));
 
     }

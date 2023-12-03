@@ -1,6 +1,6 @@
 package Pong.model.elements.creator;
 import Pong.MyRandom;
-import Pong.model.creator.elements.PowerBoxCreator;
+import Pong.model.creator.elements.PowerBoxBallCreator;
 import Pong.model.elements.PowerBoxBallModel;
 import Pong.model.elements.ReflectionPower;
 import Pong.model.elements.SpeedPower;
@@ -28,7 +28,7 @@ public class PowerBoxCreatorTest {
                 return 1;
             }
         }
-        PowerBoxCreator powerBoxCreator = new PowerBoxCreator(new MyRandomStub());
+        PowerBoxBallCreator powerBoxCreator = new PowerBoxBallCreator(new MyRandomStub());
         powerBoxCreator.create(powerBoxList);
         assertEquals(powerBoxList.size(), 1);
         PowerBoxBallModel powerBoxModel = powerBoxList.get(0);
@@ -45,7 +45,7 @@ public class PowerBoxCreatorTest {
                 return 0;
             }
         }
-        PowerBoxCreator powerBoxCreator = new PowerBoxCreator(new MyRandomStub());
+        PowerBoxBallCreator powerBoxCreator = new PowerBoxBallCreator(new MyRandomStub());
         powerBoxCreator.create(powerBoxList);
         assertEquals(powerBoxList.size(), 1);
         PowerBoxBallModel powerBoxModel = powerBoxList.get(0);

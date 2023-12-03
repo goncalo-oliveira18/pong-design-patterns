@@ -58,6 +58,7 @@ public class PlayController extends Controller<PlayModel> implements BallObserve
     @Override
     public void execute(Game game, GUI gui) {
         courtController.execute(game, gui);
+        scoreBoardController.execute(game,gui);
     }
 
     @Override

@@ -19,4 +19,6 @@ public class ScoreBoardModel extends Model{
     public int getScore2(){
         return score2;
     }
+
+
 }

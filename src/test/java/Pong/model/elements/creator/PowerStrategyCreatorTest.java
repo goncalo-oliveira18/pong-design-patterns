@@ -1,6 +1,8 @@
 package Pong.model.elements.creator;
 
+import Pong.model.creator.elements.power.PowerStrategyBallCreator;
 import Pong.model.creator.elements.power.PowerStrategyCreator;
+import Pong.model.creator.elements.power.PowerStrategyPaddleCreator;
 import Pong.model.elements.power.PowerStrategy;
 import Pong.model.elements.power.ReflectionPower;
 import Pong.model.elements.power.SpeedPower;
@@ -11,28 +13,30 @@ import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.times;
 
 public class PowerStrategyCreatorTest {
-    private PowerStrategyCreator creator;
+    private PowerStrategyBallCreator creator1;
+    private PowerStrategyPaddleCreator creator2;
     @BeforeEach
     public void setUp(){
-        creator = new PowerStrategyCreator();
+        creator1 = new PowerStrategyBallCreator();
+        creator2 = new PowerStrategyPaddleCreator();
     }
 
     @Test
     public void createReflectionPower() {
-        PowerStrategy reflectionPower = creator.createReflectionPower();
+        PowerStrategy reflectionPower = creator1.createReflectionPower();
         assertNotNull(reflectionPower);
         assertTrue(reflectionPower instanceof ReflectionPower);
     }
 
     @Test
     public void createSpeedPower() {
-        PowerStrategy speedPower = creator.createSpeedPower();
+        PowerStrategy speedPower = creator1.createSpeedPower();
         assertNotNull(speedPower);
         assertTrue(speedPower instanceof SpeedPower);
     }
     @Test
     public void createPowerStrategy() {
-        PowerStrategyCreator creatorSpy = spy(creator);
+        PowerStrategyBallCreator creatorSpy = spy(creator1);
         doReturn(new ReflectionPower()).when(creatorSpy).createReflectionPower();
         doReturn(new SpeedPower()).when(creatorSpy).createSpeedPower();
 

@@ -2,6 +2,7 @@ package Pong.GUI;
 
 import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
+import Pong.model.elements.PaddleModel;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TextColor;
@@ -79,16 +80,21 @@ public class LanternaGUITest {
     @Test
     public void testDrawPaddle() {
         TextGraphics textGraphics = mock(TextGraphics.class);
-        when(screen.newTextGraphics()).thenReturn(textGraphics);
-        Position position = new Position(5, 10); // Replace with actual coordinates
+        Position position = new Position(5, 10);
         TextColor color = TextColor.ANSI.BLUE;
+        when(screen.newTextGraphics()).thenReturn(textGraphics);
+        PaddleModel paddleModel = mock(PaddleModel.class);
+        when(paddleModel.getWidth()).thenReturn(8);
+        when(paddleModel.getHeight()).thenReturn(2);
+        when(paddleModel.getColor()).thenReturn(color);
+        when(paddleModel.getPosition()).thenReturn(position);
 
-        gui.drawPaddle(Pa, color);
+        gui.drawPaddle(paddleModel);
 
         verify(screen, times(1)).newTextGraphics();
         verify(textGraphics, times(1)).setBackgroundColor(color);
         TerminalPosition expectedTopLeftCorner = new TerminalPosition(position.getX(), position.getY());
-        TerminalSize expectedPaddleSize = new TerminalSize(CourtModel.getPaddleWidth(), CourtModel.getPaddleHeight());
+        TerminalSize expectedPaddleSize = new TerminalSize(8, 2);
         verify(textGraphics).fillRectangle(expectedTopLeftCorner, expectedPaddleSize, ' ');
     }
 

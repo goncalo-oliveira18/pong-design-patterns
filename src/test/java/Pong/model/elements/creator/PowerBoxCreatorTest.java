@@ -1,5 +1,6 @@
 package Pong.model.elements.creator;
 import Pong.MyRandom;
+import Pong.model.CourtModel;
 import Pong.model.creator.elements.power.PowerBoxBallCreator;
 import Pong.model.elements.power.PowerBoxBallModel;
 import Pong.model.elements.power.ReflectionPower;
@@ -24,16 +25,18 @@ public class PowerBoxCreatorTest {
     public void createPowerBoxModelSpeed() {
         class MyRandomStub extends MyRandom{
             @Override
-            public int nextInt(){
-                return 1;
+            public int nextInt(int min, int max){
+                if(min == 0 && max == CourtModel.getCourtWidth()) return 20;
+                else if(min == 0 && max == CourtModel.getCourtHeight()) return 18;
+                else return 1;
             }
         }
         PowerBoxBallCreator powerBoxCreator = new PowerBoxBallCreator(new MyRandomStub());
         powerBoxCreator.create(powerBoxList);
-        assertEquals(powerBoxList.size(), 1);
-        PowerBoxBallModel powerBoxModel = powerBoxList.get(0);
-        assertEquals(1, powerBoxModel.getPosition().getX());
-        assertEquals(1, powerBoxModel.getPosition().getY());
+       assertEquals(3, powerBoxList.size());
+       PowerBoxBallModel powerBoxModel = powerBoxList.get(0);
+        assertEquals(20, powerBoxModel.getPosition().getX());
+        assertEquals(18, powerBoxModel.getPosition().getY());
         assert(powerBoxModel.getPowerStrategy() instanceof SpeedPower);
     }
 
@@ -41,16 +44,18 @@ public class PowerBoxCreatorTest {
     public void createPowerBoxModelReflection() {
         class MyRandomStub extends MyRandom{
             @Override
-            public int nextInt(){
-                return 0;
+            public int nextInt(int min, int max){
+                if(min == 0 && max == CourtModel.getCourtWidth()) return 19;
+                else if(min == 0 && max == CourtModel.getCourtHeight()) return 16;
+                else return 0;
             }
         }
         PowerBoxBallCreator powerBoxCreator = new PowerBoxBallCreator(new MyRandomStub());
         powerBoxCreator.create(powerBoxList);
-        assertEquals(powerBoxList.size(), 1);
+        assertEquals(powerBoxList.size(), 3);
         PowerBoxBallModel powerBoxModel = powerBoxList.get(0);
-        assertEquals(0, powerBoxModel.getPosition().getX());
-        assertEquals(0, powerBoxModel.getPosition().getY());
+        assertEquals(19, powerBoxModel.getPosition().getX());
+        assertEquals(16, powerBoxModel.getPosition().getY());
         assert(powerBoxModel.getPowerStrategy() instanceof ReflectionPower);
     }
 }

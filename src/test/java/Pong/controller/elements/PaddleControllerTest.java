@@ -35,32 +35,37 @@ public class PaddleControllerTest {
         Position position2 = new Position(0, -100);
         Position position3 = new Position(30, 0);
         Position position4 = new Position(10, 25);
-        Position position5 = new Position(20, 42);
-        Position position6 = new Position(20, 80);
-        assertFalse(paddleController1.canPaddleMove(position1));
-        assertFalse(paddleController1.canPaddleMove(position2));
-        assertTrue(paddleController1.canPaddleMove(position3));
-        assertTrue(paddleController1.canPaddleMove(position4));
-        assertTrue(paddleController1.canPaddleMove(position5));
-        assertFalse(paddleController1.canPaddleMove(position6));
+        Position position5 = new Position(20, CourtModel.getCourtHeight() - 5);
+        Position position6 = new Position(20, CourtModel.getCourtHeight() - 4);
+        assertFalse(paddleController1.canPaddleMove(position1, 4));
+        assertFalse(paddleController1.canPaddleMove(position2, 4));
+        assertTrue(paddleController1.canPaddleMove(position3, 5));
+        assertTrue(paddleController1.canPaddleMove(position4, 7));
+        assertTrue(paddleController1.canPaddleMove(position5, 5));
+        assertFalse(paddleController1.canPaddleMove(position6, 5));
     }
     @Test
     public void movePaddleTest() {
         PaddleController paddleControllerSpy = spy(paddleController1);
         Position validPosition = new Position(1, 1);
-        doReturn(true).when(paddleControllerSpy).canPaddleMove(validPosition);
+        int validHeight = 5;
+        when(paddleModelList.get(0).getHeight()).thenReturn(validHeight);
+
+        doReturn(true).when(paddleControllerSpy).canPaddleMove(validPosition, validHeight);
         paddleControllerSpy.movePaddle(validPosition, paddleModelList.get(0));
 
         verify(paddleControllerSpy, times(1)).movePaddle(validPosition, paddleModelList.get(0));
-        verify(paddleControllerSpy, times(1)).canPaddleMove(validPosition);
+        verify(paddleControllerSpy, times(1)).canPaddleMove(validPosition, validHeight);
         verify(paddleModel, times(1)).setPosition(validPosition);
 
         Position invalidPosition = new Position(2, 2);
+        int invalidHeight = 7;
+        when(paddleModelList.get(0).getHeight()).thenReturn(invalidHeight);
 
-        doReturn(false).when(paddleControllerSpy).canPaddleMove(invalidPosition);
+        doReturn(false).when(paddleControllerSpy).canPaddleMove(invalidPosition, invalidHeight);
         paddleControllerSpy.movePaddle(invalidPosition, paddleModelList.get(0));
         verify(paddleControllerSpy, times(1)).movePaddle(invalidPosition, paddleModelList.get(0));
-        verify(paddleControllerSpy, times(1)).canPaddleMove(invalidPosition);
+        verify(paddleControllerSpy, times(1)).canPaddleMove(invalidPosition, invalidHeight);
         verify(paddleModel, times(0)).setPosition(invalidPosition);
     }
 }

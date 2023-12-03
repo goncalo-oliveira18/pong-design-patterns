@@ -21,6 +21,7 @@ public class Game {
         changeTerminalProperty(DEFAULT_TERMINAL_SIZE, DEFAULT_FONT_SIZE);
         this.state = new MenuState(new MenuModel(), gui);
     }
+
     public void setState(State state){this.state=state;}
     public void changeTerminalProperty(TerminalSize size, int fontSize) throws IOException, FontFormatException {
         changeGui(new LanternaGUI(new LanternaTerminal(size.getColumns(), size.getRows(), fontSize).getScreen()));

@@ -26,11 +26,11 @@ public class PaddleController extends ElementController implements KeyObserver {
     public void execute(Game game, GUI gui) {
         if(exit){
             try{
-                game.setState(new MenuState(new MenuModel(), gui));
                 game.changeTerminalProperty(Game.DEFAULT_TERMINAL_SIZE,Game.DEFAULT_FONT_SIZE);
             }catch(IOException e){
             }catch (FontFormatException e){
             }
+            game.setState(new MenuState(new MenuModel(), game.getGUI()));
         }
     }
 

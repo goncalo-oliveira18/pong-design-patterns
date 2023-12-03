@@ -9,6 +9,9 @@ import Pong.state.GameState;
 import Pong.state.InstructionState;
 import Pong.state.MenuState;
 
+import java.awt.*;
+import java.io.IOException;
+
 public class InstructionController extends Controller<InstructionModel> implements KeyObserver{
     public InstructionController(InstructionModel model) {
         super(model);
@@ -17,7 +20,12 @@ public class InstructionController extends Controller<InstructionModel> implemen
     @Override
     public void execute(Game game, GUI gui) {
         if (flag==1) {
-            game.setState(new MenuState(new MenuModel(), gui));
+            try{
+                game.changeTerminalProperty(Game.DEFAULT_TERMINAL_SIZE,Game.DEFAULT_FONT_SIZE);
+            }catch(IOException e){
+            }catch (FontFormatException e){
+            }
+            game.setState(new MenuState(new MenuModel(), game.getGUI()));
         }
 
     }

@@ -9,7 +9,7 @@ public class MenuModel extends Model{
     private int currentOption;
     public MenuModel(){
         currentOption = 0;
-        this.options= Arrays.asList("Start", "Exit","Instructions");
+        this.options= Arrays.asList("Start", "Instructions","Exit");
         numOption = options.size();
     }
     public int getNumOptions(){

@@ -19,8 +19,6 @@ public class PaddleController extends ElementController implements KeyObserver {
 
     @Override
     public void execute(Game game, GUI gui) {
-        //Temporary (inefficient):
-        gui.addObserver(this);
 
     }
 

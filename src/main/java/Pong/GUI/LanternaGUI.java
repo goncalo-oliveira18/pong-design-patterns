@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LanternaGUI implements GUI{
-    final Screen screen;
+    private final Screen screen;
     private List<KeyObserver> keyObservers;
     public LanternaGUI(Screen screen) {
         this.screen = screen;

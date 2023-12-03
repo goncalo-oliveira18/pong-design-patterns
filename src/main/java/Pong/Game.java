@@ -56,4 +56,6 @@ public class Game {
         }
         gui.close();
     }
+
+    public GUI getGUI(){return gui;}
 }

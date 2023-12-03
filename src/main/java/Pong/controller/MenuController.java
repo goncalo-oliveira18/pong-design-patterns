@@ -25,7 +25,7 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
             } catch (IOException | FontFormatException e) {
                 e.printStackTrace();
             }
-            game.setState(new GameState(new PlayFactory().createModel(), gui));
+            game.setState(new GameState(new PlayFactory().createModel(), game.getGUI()));
         }
         if (flag==2){
             game.setState(null);

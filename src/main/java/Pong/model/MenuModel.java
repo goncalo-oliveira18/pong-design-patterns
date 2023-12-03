@@ -9,7 +9,7 @@ public class MenuModel extends Model{
     private int currentOption;
     public MenuModel(){
         currentOption = 0;
-        this.options= Arrays.asList("Start", "Exit");
+        this.options= Arrays.asList("Start", "Exit","Instructions");
         numOption = options.size();
     }
     public int getNumOptions(){
@@ -24,6 +24,7 @@ public class MenuModel extends Model{
     public boolean selectedExit() {
         return currentOption==1;
     }
+    public boolean selectedInstructions(){return currentOption==2;}
     public int getCurrentOption(){
         return currentOption;
     }

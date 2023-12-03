@@ -3,7 +3,6 @@ package Pong;
 import Pong.GUI.GUI;
 import Pong.GUI.LanternaGUI;
 import Pong.model.MenuModel;
-import Pong.model.creator.factory.InitialFactory;
 import Pong.state.MenuState;
 import Pong.state.State;
 import Pong.model.CourtModel;

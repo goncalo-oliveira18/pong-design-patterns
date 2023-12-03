@@ -1,7 +1,7 @@
 package Pong.controller;
 
-import Pong.model.elements.PowerBoxBallModel;
-import Pong.model.elements.PowerBoxPaddleModel;
+import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.elements.power.PowerBoxPaddleModel;
 
 public interface BallObserver {
     void onBallHitLeftSide();

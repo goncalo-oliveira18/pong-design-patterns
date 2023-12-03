@@ -1,12 +1,15 @@
-package Pong.model.creator.elements;
+package Pong.model.creator.elements.power;
 
 import Pong.MyRandom;
 import Pong.model.CourtModel;
+import Pong.model.creator.elements.ElementCreator;
 import Pong.model.elements.*;
+import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.elements.power.PowerStrategy;
 
 import java.util.List;
 
-public class PowerBoxBallCreator extends ElementCreator<PowerBoxBallModel>{
+public class PowerBoxBallCreator extends ElementCreator<PowerBoxBallModel> {
     private PowerStrategy<BallModel> powerStrategy;
     private PowerStrategyCreator<BallModel> powerStrategyCreator;
     private final MyRandom random;

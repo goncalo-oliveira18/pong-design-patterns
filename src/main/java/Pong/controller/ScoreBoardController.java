@@ -3,8 +3,8 @@ package Pong.controller;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.ScoreBoardModel;
-import Pong.model.elements.PowerBoxBallModel;
-import Pong.model.elements.PowerBoxPaddleModel;
+import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.elements.power.PowerBoxPaddleModel;
 
 public class ScoreBoardController extends Controller<ScoreBoardModel> implements BallObserver{
     public ScoreBoardController(ScoreBoardModel scoreBoard) {

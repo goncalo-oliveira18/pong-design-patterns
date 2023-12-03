@@ -7,8 +7,8 @@ import Pong.controller.elements.ElementController;
 import Pong.controller.elements.PaddleController;
 import Pong.controller.elements.PowerBoxController;
 import Pong.model.PlayModel;
-import Pong.model.elements.PowerBoxBallModel;
-import Pong.model.elements.PowerBoxPaddleModel;
+import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.elements.power.PowerBoxPaddleModel;
 
 import java.util.Arrays;
 import java.util.List;

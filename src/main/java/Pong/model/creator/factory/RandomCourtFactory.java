@@ -2,11 +2,11 @@ package Pong.model.creator.factory;
 
 import Pong.MyRandom;
 import Pong.model.CourtModel;
-import Pong.model.creator.elements.PowerBoxBallCreator;
-import Pong.model.creator.elements.PowerBoxPaddleCreator;
-import Pong.model.elements.PowerBoxBallModel;
-import Pong.model.elements.PowerBoxModel;
-import Pong.model.elements.PowerBoxPaddleModel;
+import Pong.model.creator.elements.power.PowerBoxBallCreator;
+import Pong.model.creator.elements.power.PowerBoxPaddleCreator;
+import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.elements.power.PowerBoxModel;
+import Pong.model.elements.power.PowerBoxPaddleModel;
 
 import java.util.ArrayList;
 import java.util.List;

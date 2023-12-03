@@ -83,7 +83,7 @@ public class LanternaGUITest {
         Position position = new Position(5, 10); // Replace with actual coordinates
         TextColor color = TextColor.ANSI.BLUE;
 
-        gui.drawPaddle(position, color);
+        gui.drawPaddle(Pa, color);
 
         verify(screen, times(1)).newTextGraphics();
         verify(textGraphics, times(1)).setBackgroundColor(color);

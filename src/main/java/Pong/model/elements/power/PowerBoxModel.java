@@ -1,5 +1,6 @@
-package Pong.model.elements;
+package Pong.model.elements.power;
 
+import Pong.model.elements.ElementModel;
 import com.googlecode.lanterna.TextColor;
 
 public abstract class PowerBoxModel<T extends ElementModel> extends ElementModel {

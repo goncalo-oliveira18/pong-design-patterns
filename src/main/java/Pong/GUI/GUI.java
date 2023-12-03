@@ -2,6 +2,7 @@ package Pong.GUI;
 
 import Pong.controller.KeyObserver;
 import Pong.model.Position;
+import Pong.model.elements.PaddleModel;
 import com.googlecode.lanterna.TextColor;
 
 import java.io.IOException;
@@ -11,7 +12,7 @@ public interface GUI {
 
     boolean getNextAction() throws IOException;
     void drawBall(Position position);
-    void drawPaddle(Position position, TextColor color);
+    void drawPaddle(PaddleModel paddle);
     void drawPowerbox(Position position, TextColor color);
     void drawText(Position position, String text, String color);
     void drawCourt();

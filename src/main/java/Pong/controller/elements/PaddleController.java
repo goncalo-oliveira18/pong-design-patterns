@@ -2,13 +2,10 @@ package Pong.controller.elements;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.controller.BallObserver;
 import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
 import Pong.model.Position;
 import Pong.model.elements.PaddleModel;
-import Pong.model.elements.PowerBoxBallModel;
-import Pong.model.elements.PowerBoxPaddleModel;
 
 import java.util.List;
 
@@ -28,16 +25,16 @@ public class PaddleController extends ElementController implements KeyObserver {
     }
 
     public void movePaddle(Position position, PaddleModel paddle) {
-        if (canPaddleMove(position)) {
+        if (canPaddleMove(position, paddle.getHeight())) {
             paddle.setPosition(position);
         }
     }
 
-    public boolean canPaddleMove(Position position) {
+    public boolean canPaddleMove(Position position, int paddleHeight) {
         if (position.getY()  < 0) {
             return false;
         }
-        else if (position.getY() > CourtModel.getCourtHeight() - CourtModel.getPaddleHeight()) {
+        else if (position.getY() > CourtModel.getCourtHeight() - paddleHeight) {
             return false;
         }
         return true;

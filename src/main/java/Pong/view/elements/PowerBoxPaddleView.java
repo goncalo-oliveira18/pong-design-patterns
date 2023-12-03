@@ -1,8 +1,7 @@
 package Pong.view.elements;
 
 import Pong.GUI.GUI;
-import Pong.model.elements.PowerBoxModel;
-import Pong.model.elements.PowerBoxPaddleModel;
+import Pong.model.elements.power.PowerBoxPaddleModel;
 
 public class PowerBoxPaddleView implements ElementView<PowerBoxPaddleModel>{
     public PowerBoxPaddleView(){}

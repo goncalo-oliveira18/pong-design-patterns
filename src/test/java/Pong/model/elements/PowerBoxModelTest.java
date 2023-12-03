@@ -1,5 +1,7 @@
 package Pong.model.elements;
 
+import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.elements.power.PowerStrategy;
 import org.junit.jupiter.api.BeforeEach;
 
 public class PowerBoxModelTest {

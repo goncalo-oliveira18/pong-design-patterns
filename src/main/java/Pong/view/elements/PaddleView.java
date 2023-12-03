@@ -12,6 +12,6 @@ public class PaddleView implements ElementView<PaddleModel>{
 
     }
     public void draw(PaddleModel model, GUI gui){
-        gui.drawPaddle(model.getPosition(), model.getColor());
+        gui.drawPaddle(model);
     }
 }

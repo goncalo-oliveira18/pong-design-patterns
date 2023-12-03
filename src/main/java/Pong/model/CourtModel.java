@@ -3,8 +3,8 @@ package Pong.model;
 import Pong.model.creator.factory.CourtFactory;
 import Pong.model.elements.BallModel;
 import Pong.model.elements.PaddleModel;
-import Pong.model.elements.PowerBoxBallModel;
-import Pong.model.elements.PowerBoxPaddleModel;
+import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.elements.power.PowerBoxPaddleModel;
 
 import java.util.ArrayList;
 import java.util.List;

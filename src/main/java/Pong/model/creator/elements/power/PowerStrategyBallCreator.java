@@ -1,6 +1,10 @@
-package Pong.model.creator.elements;
+package Pong.model.creator.elements.power;
 
 import Pong.model.elements.*;
+import Pong.model.elements.power.PowerStrategy;
+import Pong.model.elements.power.ReflectionPower;
+import Pong.model.elements.power.SpeedPower;
+import Pong.model.elements.power.TeleportPower;
 
 public class PowerStrategyBallCreator implements PowerStrategyCreator<BallModel> {
     @Override

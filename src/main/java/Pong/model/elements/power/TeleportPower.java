@@ -1,8 +1,9 @@
-package Pong.model.elements;
+package Pong.model.elements.power;
 
 import Pong.MyRandom;
 import Pong.model.CourtModel;
 import Pong.model.Position;
+import Pong.model.elements.BallModel;
 
 public class TeleportPower implements PowerStrategy<BallModel> {
     public TeleportPower(){}

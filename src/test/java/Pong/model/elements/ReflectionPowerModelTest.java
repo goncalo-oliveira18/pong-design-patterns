@@ -1,7 +1,6 @@
 package Pong.model.elements;
 
-import Pong.model.elements.BallModel;
-import Pong.model.elements.ReflectionPower;
+import Pong.model.elements.power.ReflectionPower;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;

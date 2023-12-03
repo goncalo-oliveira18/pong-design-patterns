@@ -1,5 +1,6 @@
-package Pong.model.elements;
+package Pong.model.elements.power;
 
+import Pong.model.elements.PaddleModel;
 import com.googlecode.lanterna.TextColor;
 
 public class PowerBoxPaddleModel extends PowerBoxModel<PaddleModel> {

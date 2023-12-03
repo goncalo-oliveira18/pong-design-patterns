@@ -15,7 +15,7 @@ public class InstructionView extends View<InstructionModel> {
     @Override
     public void drawElements(GUI gui) {
         gui.drawText(new Position(5, 6), "INSTRUCTIONS", "#FFFFFF");
-        gui.drawText(new Position(5,13),"    Use the Q key to close the application;","#FFFFFF");
+        gui.drawText(new Position(5,13),"   Use the Q key to close the application;","#FFFFFF");
         gui.drawText(new Position(5,20),"INSIDE THE GAME:","#FFFFFF");
         gui.drawText(new Position(5,25),"   The Player on the left moves the ", "#FFFFFF");  gui.drawText(new Position(41,25), "paddle", "#0000FF"); gui.drawText(new Position(48,25), "UP using the W key and DOWN using the S key;","#FFFFFF");
         gui.drawText(new Position(5,29),"   The Player on the right moves the ", "#FFFFFF");  gui.drawText(new Position(42,29), "paddle", "#FF0000"); gui.drawText(new Position(49,29), "UP using the arrowUp key and DOWN using the arrowDown key;","#FFFFFF");

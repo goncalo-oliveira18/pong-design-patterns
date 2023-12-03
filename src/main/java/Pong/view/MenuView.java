@@ -25,9 +25,9 @@ public class MenuView extends View<MenuModel>{
             gui.drawText(new Position(x, y), "~", "#00FF00");
         }
 */
-        gui.drawText(new Position(Game.DEFAULT_TERMINAL_SIZE.getColumns() / 2 - 4, 3), "PONG", "#FF0000");
-        gui.drawText(new Position(Game.DEFAULT_TERMINAL_SIZE.getColumns() / 2 + 1 , 3), "GAME", "#0000FF");
-        gui.drawText(new Position(Game.DEFAULT_TERMINAL_SIZE.getColumns() / 2 - 2 , 5), "Menu", "#FFFFFF");
+        gui.drawText(new Position(Game.DEFAULT_TERMINAL_SIZE.getColumns() / 2 - 4, 2), "PONG", "#FF0000");
+        gui.drawText(new Position(Game.DEFAULT_TERMINAL_SIZE.getColumns() / 2 + 1 , 2), "GAME", "#0000FF");
+        gui.drawText(new Position(Game.DEFAULT_TERMINAL_SIZE.getColumns() / 2 - 2 , 4), "Menu", "#FFFFFF");
         for (int i=0;i<model.getNumOptions();i++){
             gui.drawText(new Position(5,9+i * 2),model.getOption(i), i== model.getCurrentOption() ? "#FFD700" : "#FFFFFF");
         }

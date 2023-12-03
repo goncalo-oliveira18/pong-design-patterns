@@ -2,9 +2,11 @@ package Pong.controller;
 
 import Pong.GUI.GUI;
 import Pong.Game;
+import Pong.model.InstructionModel;
 import Pong.model.MenuModel;
 import Pong.model.creator.factory.PlayFactory;
 import Pong.state.GameState;
+import Pong.state.InstructionState;
 
 public class MenuController extends Controller<MenuModel> implements KeyObserver {
     private int flag=0;
@@ -21,6 +23,9 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
         }
         if (flag==2){
             game.setState(null);
+        }
+        if (flag==3){
+            game.setState(new InstructionState(new InstructionModel(),gui));
         }
     }
 
@@ -52,6 +57,9 @@ public class MenuController extends Controller<MenuModel> implements KeyObserver
         }
         if (model.selectedExit()){
             flag=2;
+        }
+        if (model.selectedInstructions()){
+            flag=3;
         }
     }
 }

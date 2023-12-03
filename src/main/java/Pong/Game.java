@@ -18,7 +18,6 @@ public class Game {
     public static final TerminalSize DEFAULT_TERMINAL_SIZE = new TerminalSize(30, 18);
     public static final int DEFAULT_FONT_SIZE = 40;
     public Game() throws IOException, FontFormatException {
-        this.state = new MenuState(new MenuModel(), gui);
         changeTerminalProperty(DEFAULT_TERMINAL_SIZE, DEFAULT_FONT_SIZE);
         this.state = new MenuState(new MenuModel(), gui);
     }

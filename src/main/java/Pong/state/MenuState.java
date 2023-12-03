@@ -13,7 +13,9 @@ public class MenuState extends State<MenuModel>{
     }
     @Override
     public void createController(MenuModel model) {
-        controller = new MenuController(model);
+        MenuController tmp = new MenuController(model);
+        controller = tmp;
+        gui.addObserver(tmp);
     }
 
     @Override

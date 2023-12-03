@@ -13,14 +13,12 @@ import java.io.IOException;
 
 public class MenuController extends Controller<MenuModel> implements KeyObserver {
     private int flag=0;
-    //private Gui gui;
-    public MenuController(MenuModel model) {//vai receber Gui para o MenuView
+    public MenuController(MenuModel model) {
         super(model);
     }
 
     @Override
     public void execute(Game game, GUI gui) {
-        gui.addObserver(this);
         if (flag==1){
             try {
                 game.changeTerminalProperty();

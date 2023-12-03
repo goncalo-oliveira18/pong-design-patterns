@@ -2,6 +2,7 @@ package Pong.GUI;
 
 import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
+import Pong.model.elements.PaddleModel;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
@@ -42,6 +43,9 @@ public class LanternaGUI implements GUI{
     public void addObserver(KeyObserver observer){
         keyObservers.add(observer);
     }
+    public List<KeyObserver> getObservers(){
+        return keyObservers;
+    }
     @Override
     public void drawBall(Position position) {
         TextGraphics graphics = screen.newTextGraphics();
@@ -54,19 +58,23 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawPaddle(Position position, TextColor color) {
+    public void drawPaddle(PaddleModel paddle) {
         TextGraphics graphics = screen.newTextGraphics();
-        graphics.setBackgroundColor(color);
-        TerminalPosition topLeftCorner = new TerminalPosition(position.getX(), position.getY());
-        TerminalSize paddleSize = new TerminalSize(CourtModel.getPaddleWidth(), CourtModel.getPaddleHeight());
+        graphics.setBackgroundColor(paddle.getColor());
+        graphics.setForegroundColor(TextColor.ANSI.BLACK);
+        TerminalPosition topLeftCorner = new TerminalPosition(paddle.getPosition().getX(), paddle.getPosition().getY());
+        TerminalSize paddleSize = new TerminalSize(paddle.getWidth(), paddle.getHeight());
         graphics.fillRectangle(topLeftCorner, paddleSize, ' ');
+        if(paddle.getInversion()){
+            graphics.fillRectangle(topLeftCorner, paddleSize, '!');
+        }
 
     }
 
     @Override
-    public void drawPowerbox(Position position) {
+    public void drawPowerbox(Position position, TextColor color) {
         TextGraphics graphics = screen.newTextGraphics();
-        graphics.setForegroundColor(TextColor.Factory.fromString("#CCCC00"));
+        graphics.setForegroundColor(color);
         graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), '{');
         graphics.setCharacter(new TerminalPosition(position.getX() + 1, position.getY()), '-');
         graphics.setCharacter(new TerminalPosition(position.getX() + 2, position.getY()), '}');

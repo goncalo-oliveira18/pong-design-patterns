@@ -1,14 +1,12 @@
 package Pong.model.elements;
 
-import Pong.model.elements.BallModel;
-import Pong.model.elements.ReflectionPower;
+import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.elements.power.PowerStrategy;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import static org.mockito.Mockito.*;
-import org.mockito.Mockito;
+
 public class PowerBoxModelTest {
 
-    PowerBoxModel powerBox;
+    PowerBoxBallModel powerBox;
     PowerStrategy powerStrategy;
     @BeforeEach
     public void setup(){

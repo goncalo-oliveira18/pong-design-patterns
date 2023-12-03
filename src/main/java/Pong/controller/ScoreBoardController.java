@@ -2,15 +2,13 @@ package Pong.controller;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.CourtModel;
 import Pong.model.ScoreBoardModel;
-import Pong.model.elements.PowerBoxModel;
+import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.elements.power.PowerBoxPaddleModel;
 
-public class ScoreBoardController extends Controller<CourtModel> implements BallObserver{
-    private ScoreBoardModel scoreBoard;
-    public ScoreBoardController(CourtModel model, ScoreBoardModel scoreBoard) {
-        super(model);
-        this.scoreBoard = scoreBoard;
+public class ScoreBoardController extends Controller<ScoreBoardModel> implements BallObserver{
+    public ScoreBoardController(ScoreBoardModel scoreBoard) {
+        super(scoreBoard);
     }
 
     @Override
@@ -19,12 +17,12 @@ public class ScoreBoardController extends Controller<CourtModel> implements Ball
 
     @Override
     public void onBallHitRightSide() {
-        scoreBoard.increaseScore1();
+        model.increaseScore1();
     }
 
     @Override
     public void onBallHitLeftSide() {
-        scoreBoard.increaseScore2();
+        model.increaseScore2();
     }
 
     @Override
@@ -32,7 +30,12 @@ public class ScoreBoardController extends Controller<CourtModel> implements Ball
     }
 
     @Override
-    public void onBallHitPowerBox(PowerBoxModel powerBox) {
+    public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox) {
+
+    }
+
+    @Override
+    public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox) {
 
     }
 }

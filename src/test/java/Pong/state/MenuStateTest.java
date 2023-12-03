@@ -14,7 +14,8 @@ public class MenuStateTest {
     private MenuState menuState;
     @BeforeEach
     public void setUp(){
-        menuState = new MenuState(new MenuModel());
+        GUI gui = mock(GUI.class);
+        menuState = new MenuState(new MenuModel(), gui);
     }
 
     @Test

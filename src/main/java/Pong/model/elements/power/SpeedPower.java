@@ -1,4 +1,6 @@
-package Pong.model.elements;
+package Pong.model.elements.power;
+
+import Pong.model.elements.BallModel;
 
 public class SpeedPower implements PowerStrategy<BallModel> {
     private int multiplier = 2;

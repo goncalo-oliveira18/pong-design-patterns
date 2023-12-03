@@ -4,8 +4,6 @@ import Pong.GUI.GUI;
 import Pong.GUI.LanternaGUI;
 import Pong.GUI.LanternaTerminal;
 import Pong.model.MenuModel;
-import Pong.model.creator.factory.InitialFactory;
-import Pong.state.GameState;
 import Pong.state.MenuState;
 import Pong.state.State;
 import Pong.model.CourtModel;
@@ -20,8 +18,9 @@ public class Game {
     public static final TerminalSize DEFAULT_TERMINAL_SIZE = new TerminalSize(30, 18);
     public static final int DEFAULT_FONT_SIZE = 40;
     public Game() throws IOException, FontFormatException {
-        this.state = new MenuState(new MenuModel());
+        this.state = new MenuState(new MenuModel(), gui);
         changeTerminalProperty(DEFAULT_TERMINAL_SIZE, DEFAULT_FONT_SIZE);
+        this.state = new MenuState(new MenuModel(), gui);
     }
     public void setState(State state){this.state=state;}
     public void changeTerminalProperty(TerminalSize size, int fontSize) throws IOException, FontFormatException {

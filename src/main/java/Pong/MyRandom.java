@@ -7,11 +7,9 @@ public class MyRandom{
     public MyRandom(){
         random = new Random();
     }
-    public int nextInt(){
-        return random.nextInt();
+    public int nextInt(int min, int max){
+        return random.nextInt(max - min) + min;
     }
 
-    public int nextInt(int range) {
-        return random.nextInt(range);
-    }
+
 }

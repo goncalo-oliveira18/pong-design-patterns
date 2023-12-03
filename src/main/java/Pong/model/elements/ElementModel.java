@@ -6,7 +6,7 @@ public abstract class ElementModel extends Model {
     protected Position position;
     protected int width, height;
 
-   
+
     public ElementModel(int x, int y, int width, int height){
         position = new Position(x, y);
         this.width = width;
@@ -15,6 +15,8 @@ public abstract class ElementModel extends Model {
 
     public int getWidth(){return width;}
     public int getHeight(){return height;}
+    public void setWidth(int width){this.width = width;}
+    public void setHeight(int height){this.height = height;}
     public Position getPosition() {
         return position;
     }

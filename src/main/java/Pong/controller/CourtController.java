@@ -4,65 +4,29 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.elements.*;
 import Pong.model.CourtModel;
-import Pong.model.ScoreBoardModel;
-import Pong.model.creator.factory.DefaultCourtFactory;
-import Pong.model.elements.PowerBoxModel;
+import Pong.model.creator.factory.RandomCourtFactory;
 
-public class CourtController extends Controller<CourtModel> implements BallObserver{
+import java.util.List;
+
+public class CourtController extends Controller<CourtModel>{
     //private Gui gui;
-    private BallController ballController;
-    private PaddleController paddleController;
-    private PowerBoxController powerBoxController;
-    private ScoreBoardController scoreBoardController;
-    public CourtController(CourtModel model) {
+    private List<ElementController> elementControllerList;
+    private RandomCourtFactory randomCourtFactory;
+    public CourtController(CourtModel model, List<ElementController> elementControllerList) {
         super(model);
-        scoreBoardController = createScoreBoardController(model);
-        paddleController = createPaddleController(model);
-        ballController = createBallController(model);
-        powerBoxController = createPowerBoxController(model);
-         ballController.addBallObserver(scoreBoardController);
-        ballController.addBallObserver(powerBoxController);
-        ballController.addBallObserver(this);
-    }
-    private PaddleController createPaddleController(CourtModel modelArg){
-        return new PaddleController(modelArg, modelArg.getPaddles());
-    }
-    private BallController createBallController(CourtModel modelArg){
-        return new BallController(modelArg, modelArg.getBalls());
-    }
-    private PowerBoxController createPowerBoxController(CourtModel modelArg){
-        return new PowerBoxController(modelArg, modelArg.getPowerBoxes());
-    }
-    private ScoreBoardController createScoreBoardController(CourtModel modelArg){
-        return new ScoreBoardController(modelArg, modelArg.getScoreBoardModel());
+        randomCourtFactory = new RandomCourtFactory(model);
+        this.elementControllerList = elementControllerList;
     }
 
+
+    public void createRandomElements(){
+        randomCourtFactory.createElements();
+    }
     @Override
     public void execute(Game game, GUI gui) {
-        paddleController.execute(game, gui);
-        ballController.execute(game, gui);
-        powerBoxController.execute(game, gui);
+        for(ElementController controller : elementControllerList){
+            controller.execute(game, gui);
+        }
     }
 
-    @Override
-    public void onBallHitLeftSide() {
-        model.setCourtFactory(new DefaultCourtFactory(model));
-        model.createElements();
-    }
-
-    @Override
-    public void onBallHitRightSide() {
-        model.setCourtFactory(new DefaultCourtFactory(model));
-        model.createElements();
-    }
-
-    @Override
-    public void onBallHitPaddle() {
-        model.createElements();
-    }
-
-    @Override
-    public void onBallHitPowerBox(PowerBoxModel powerBox) {
-
-    }
 }

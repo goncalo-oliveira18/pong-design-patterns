@@ -31,6 +31,7 @@ public class BallControllerTest {
     public void executeTest(){
         assertTrue(true);
     }
+
     @Test
     public void moveBallTest(){
         BallController ballControllerSpy = spy(ballController);

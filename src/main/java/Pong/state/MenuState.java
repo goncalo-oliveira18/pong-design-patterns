@@ -15,6 +15,7 @@ public class MenuState extends State<MenuModel>{
     public void createController(MenuModel model) {
         MenuController tmp = new MenuController(model);
         controller = tmp;
+        gui.clear();
         gui.addObserver(tmp);
     }
 

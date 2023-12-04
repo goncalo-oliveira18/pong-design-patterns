@@ -12,12 +12,15 @@ public class WinnerState extends State<WinnerModel>{
     public WinnerState(WinnerModel model, GUI gui,int winner) {
         super(model, gui);
         this.winner=winner;
+        //Temporary
+        createView(model);
     }
 
     @Override
     public void createController(WinnerModel model) {
         WinnerController tmp = new WinnerController(model);
         controller = tmp;
+        gui.clear();
         gui.addObserver(tmp);
     }
 

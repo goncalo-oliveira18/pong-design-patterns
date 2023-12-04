@@ -18,13 +18,13 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
 
     @Override
     public void execute(Game game, GUI gui) {
-        if (model.getScore1()==1){
+        if (model.getScore1()==0){
             try{
                 game.changeTerminalProperty(Game.DEFAULT_TERMINAL_SIZE,Game.DEFAULT_FONT_SIZE);
             }catch(IOException e){
             }catch (FontFormatException e){
             }
-            game.setState(new WinnerState(new WinnerModel(),gui,1));
+            game.setState(new WinnerState(new WinnerModel(), game.getGUI(),1));
         }
         if (model.getScore2()==1) {
             try{
@@ -32,7 +32,7 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
             }catch(IOException e){
             }catch (FontFormatException e){
             }
-            game.setState(new WinnerState(new WinnerModel(), gui, 2));
+            game.setState(new WinnerState(new WinnerModel(), game.getGUI(), 2));
         }
     }
 

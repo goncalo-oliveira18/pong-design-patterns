@@ -15,10 +15,10 @@ public class WinnerView extends View<WinnerModel>{
     @Override
     public void drawElements(GUI gui) {
         if(winner==1){
-            gui.drawText(new Position(5, 5), "PLAYER 1 WON!","#FFFFFF");
+            gui.drawText(new Position(5, 5), "PLAYER 1 WON","#FFFFFF");
         }
         if(winner==2){
-            gui.drawText(new Position(5, 5), "PLAYER 2 WON!","#FFFFFF");
+            gui.drawText(new Position(5, 5), "PLAYER 2 WON","#FFFFFF");
         }
         for (int i = 0; i < model.getNumOptions(); i++) {
             gui.drawText(new Position(5, 9 + i), model.getOption(i), i == model.getCurrentOption() ? "#FFD700" : "#FFFFFF");

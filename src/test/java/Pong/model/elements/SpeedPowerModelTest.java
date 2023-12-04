@@ -1,6 +1,7 @@
 package Pong.model.elements;
 
-import Pong.model.elements.power.SpeedPower;
+import Pong.model.game.elements.BallModel;
+import Pong.model.game.elements.power.SpeedPower;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;

@@ -1,11 +1,8 @@
 package Pong.model;
 
-import Pong.model.Position;
-import Pong.model.CourtModel;
+import Pong.model.game.CourtModel;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
 
 public class CourtModelTest {

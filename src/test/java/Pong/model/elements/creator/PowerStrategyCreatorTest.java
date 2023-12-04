@@ -1,11 +1,10 @@
 package Pong.model.elements.creator;
 
 import Pong.model.creator.elements.power.PowerStrategyBallCreator;
-import Pong.model.creator.elements.power.PowerStrategyCreator;
 import Pong.model.creator.elements.power.PowerStrategyPaddleCreator;
-import Pong.model.elements.power.PowerStrategy;
-import Pong.model.elements.power.ReflectionPower;
-import Pong.model.elements.power.SpeedPower;
+import Pong.model.game.elements.power.PowerStrategy;
+import Pong.model.game.elements.power.ReflectionPower;
+import Pong.model.game.elements.power.SpeedPower;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

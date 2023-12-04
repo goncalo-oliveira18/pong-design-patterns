@@ -1,8 +1,7 @@
 package Pong.GUI;
 
 import Pong.controller.KeyObserver;
-import Pong.model.CourtModel;
-import Pong.model.elements.PaddleModel;
+import Pong.model.game.elements.PaddleModel;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TextColor;
@@ -12,7 +11,7 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
-import Pong.model.Position;
+import Pong.model.game.elements.Position;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

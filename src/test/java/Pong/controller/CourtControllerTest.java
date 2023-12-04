@@ -1,7 +1,7 @@
 package Pong.controller;
 
-import Pong.controller.CourtController;
-import Pong.model.CourtModel;
+import Pong.controller.game.CourtController;
+import Pong.model.game.CourtModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

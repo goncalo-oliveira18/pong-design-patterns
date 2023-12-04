@@ -1,6 +1,6 @@
 package Pong.model;
 
-import Pong.model.MenuModel;
+import Pong.model.menu.MenuModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

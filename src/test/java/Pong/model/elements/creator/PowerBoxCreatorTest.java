@@ -1,10 +1,10 @@
 package Pong.model.elements.creator;
 import Pong.MyRandom;
-import Pong.model.CourtModel;
+import Pong.model.game.CourtModel;
 import Pong.model.creator.elements.power.PowerBoxBallCreator;
-import Pong.model.elements.power.PowerBoxBallModel;
-import Pong.model.elements.power.ReflectionPower;
-import Pong.model.elements.power.SpeedPower;
+import Pong.model.game.elements.power.PowerBoxBallModel;
+import Pong.model.game.elements.power.ReflectionPower;
+import Pong.model.game.elements.power.SpeedPower;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

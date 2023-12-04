@@ -1,8 +1,8 @@
 package Pong.GUI;
 
 import Pong.controller.KeyObserver;
-import Pong.model.Position;
-import Pong.model.elements.PaddleModel;
+import Pong.model.game.elements.Position;
+import Pong.model.game.elements.PaddleModel;
 import com.googlecode.lanterna.TextColor;
 
 import java.io.IOException;

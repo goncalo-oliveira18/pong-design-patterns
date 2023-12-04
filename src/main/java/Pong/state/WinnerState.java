@@ -2,10 +2,10 @@ package Pong.state;
 
 import Pong.GUI.GUI;
 
-import Pong.controller.WinnerController;
-import Pong.model.WinnerModel;
+import Pong.controller.menu.WinnerController;
+import Pong.model.menu.WinnerModel;
 
-import Pong.view.WinnerView;
+import Pong.view.menu.WinnerView;
 
 public class WinnerState extends State<WinnerModel>{
     private int winner;

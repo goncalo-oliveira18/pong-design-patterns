@@ -1,7 +1,10 @@
 package Pong.model.creator.elements;
 
-import Pong.model.CourtModel;
-import Pong.model.elements.*;
+import Pong.model.game.CourtModel;
+import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.PaddleOneStrategy;
+import Pong.model.game.elements.PaddleStrategy;
+import Pong.model.game.elements.PaddleTwoStrategy;
 
 import java.util.List;
 

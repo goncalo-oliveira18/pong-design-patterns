@@ -1,11 +1,9 @@
 package Pong.state;
 
 import Pong.GUI.GUI;
-import Pong.model.MenuModel;
-import Pong.state.MenuState;
+import Pong.model.menu.MenuModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;

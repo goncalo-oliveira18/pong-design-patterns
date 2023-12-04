@@ -1,6 +1,8 @@
 package Pong.model;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import Pong.model.game.ScoreBoardModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

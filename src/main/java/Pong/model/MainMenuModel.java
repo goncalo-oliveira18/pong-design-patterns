@@ -9,4 +9,5 @@ public class MainMenuModel extends MenuModel{
         this.options= Arrays.asList("Start", "Instructions","Exit");
         numOption = options.size();
     }
+    public boolean selectedInstructions(){return currentOption==1;}
 }

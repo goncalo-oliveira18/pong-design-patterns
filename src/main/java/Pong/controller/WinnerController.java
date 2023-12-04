@@ -11,8 +11,7 @@ import Pong.state.MenuState;
 import java.awt.*;
 import java.io.IOException;
 
-public class WinnerController extends Controller<WinnerModel> implements KeyObserver{
-    private int flag = 0;
+public class WinnerController extends MenuController<WinnerModel> implements KeyObserver{
     public WinnerController(WinnerModel model) {
         super(model);
     }
@@ -33,29 +32,8 @@ public class WinnerController extends Controller<WinnerModel> implements KeyObse
     }
 
     @Override
-    public void moveUpOne() {
-
-    }
-
-    @Override
-    public void moveDownOne() {
-
-    }
-
-    @Override
-    public void moveUpTwo() {
-        model.setPreviousOption();
-    }
-
-    @Override
-    public void moveDownTwo() {
-        model.setNextOption();
-
-    }
-
-    @Override
     public void enterCase() {
-        if (model.selectedPlayAgain()){
+        if (model.selectedStart()){
             flag=1;
         }
         if(model.selectedExit()){

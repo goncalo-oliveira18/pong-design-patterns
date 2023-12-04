@@ -22,9 +22,8 @@ public abstract class MenuModel extends Model {
         return currentOption==0;
     }
     public boolean selectedExit() {
-        return currentOption==1;
+        return currentOption == numOption - 1;
     }
-    public boolean selectedInstructions(){return currentOption==2;}
     public int getCurrentOption(){
         return currentOption;
     }

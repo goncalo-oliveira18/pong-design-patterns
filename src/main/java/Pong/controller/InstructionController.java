@@ -9,11 +9,10 @@ import Pong.state.MenuState;
 import java.awt.*;
 import java.io.IOException;
 
-public class InstructionController extends Controller<InstructionModel> implements KeyObserver{
+public class InstructionController extends MenuController<InstructionModel> implements KeyObserver{
     public InstructionController(InstructionModel model) {
         super(model);
     }
-    int flag = 0;
     @Override
     public void execute(Game game, GUI gui) {
         if (flag==1) {
@@ -26,27 +25,6 @@ public class InstructionController extends Controller<InstructionModel> implemen
         }
 
     }
-
-    @Override
-    public void moveUpOne() {
-
-    }
-
-    @Override
-    public void moveDownOne() {
-
-    }
-
-    @Override
-    public void moveUpTwo() {
-
-    }
-
-    @Override
-    public void moveDownTwo() {
-
-    }
-
     @Override
     public void enterCase() {
         if (model.selectedExit()){

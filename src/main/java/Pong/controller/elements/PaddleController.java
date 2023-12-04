@@ -30,7 +30,7 @@ public class PaddleController extends ElementController implements KeyObserver {
             }catch(IOException e){
             }catch (FontFormatException e){
             }
-            game.setState(new MenuState(new MainMenuModel(), game.getGUI()));
+            game.setState(new MenuState(new MainMenuModel(game), game.getGUI()));
         }
     }
 

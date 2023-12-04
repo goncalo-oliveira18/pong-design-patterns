@@ -27,7 +27,7 @@ public class WinnerController extends MenuController<WinnerModel> implements Key
             game.setState(new GameState(new PlayFactory().createModel(), game.getGUI()));
         }
         if (flag==2){
-            game.setState(new MenuState(new MainMenuModel(), game.getGUI()));
+            game.setState(new MenuState(new MainMenuModel(game), game.getGUI()));
         }
     }
 

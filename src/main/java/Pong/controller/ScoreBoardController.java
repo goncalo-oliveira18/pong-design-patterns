@@ -24,7 +24,7 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
             }catch(IOException e){
             }catch (FontFormatException e){
             }
-            game.setState(new WinnerState(new WinnerModel(), game.getGUI(),1));
+            game.setState(new WinnerState(new WinnerModel(game), game.getGUI(),1));
         }
         if (model.getScore2()==7) {
             try{
@@ -32,7 +32,7 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
             }catch(IOException e){
             }catch (FontFormatException e){
             }
-            game.setState(new WinnerState(new WinnerModel(), game.getGUI(), 2));
+            game.setState(new WinnerState(new WinnerModel(game), game.getGUI(), 2));
         }
     }
 

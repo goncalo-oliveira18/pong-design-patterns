@@ -32,7 +32,7 @@ public class InstructionView extends View<InstructionModel> {
 
 
         for (int i = 0; i < model.getNumOptions(); i++) {
-            gui.drawText(new Position(5, 65 + i), model.getOption(i), i == model.getCurrentOption() ? "#FFD700" : "#FFFFFF");
+            gui.drawText(new Position(5, 65 + i), model.getOption(i).getText(), i == model.getCurrentOption() ? "#FFD700" : "#FFFFFF");
         }
     }
 }

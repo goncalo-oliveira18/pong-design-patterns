@@ -27,7 +27,7 @@ public class WinnerView extends View<WinnerModel> {
         }
         gui.drawText(new Position(18, 5), "$","#FFEA00");
         for (int i = 0; i < model.getNumOptions(); i++) {
-            gui.drawText(new Position(5, 12 + i*2), model.getOption(i), i == model.getCurrentOption() ? "#FFD700" : "#FFFFFF");
+            gui.drawText(new Position(5, 12 + i*2), model.getOption(i).getText(), i == model.getCurrentOption() ? "#FFD700" : "#FFFFFF");
             if(i == model.getCurrentOption()) gui.drawText(new Position(4,12+i * 2), "~", "#9FD12D");
         }
     }

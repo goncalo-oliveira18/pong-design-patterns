@@ -4,6 +4,10 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.InstructionModel;
 import Pong.model.MainMenuModel;
+import Pong.model.command.Command;
+import Pong.model.command.ExitCommand;
+import Pong.model.command.InstructionsCommand;
+import Pong.model.command.StartCommand;
 import Pong.model.creator.factory.PlayFactory;
 import Pong.state.GameState;
 import Pong.state.InstructionState;
@@ -18,37 +22,17 @@ public class MainMenuController extends MenuController<MainMenuModel> implements
 
     @Override
     public void execute(Game game, GUI gui) {
-        if (flag==1){
-            try {
-                game.changeTerminalProperty();
-            } catch (IOException | FontFormatException e) {
-                e.printStackTrace();
-            }
-            game.setState(new GameState(new PlayFactory().createModel(), game.getGUI()));
-        }
-        if (flag==2){
-            try {
-                game.changeTerminalProperty();
-            } catch (IOException | FontFormatException e) {
-                e.printStackTrace();
-            }
-            game.setState(new InstructionState(new InstructionModel(), game.getGUI()));
-        }
-        if (flag==3){
-            game.setState(null);
+        try {
+            selectedCommand.execute();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (FontFormatException e) {
+            throw new RuntimeException(e);
         }
     }
 
     @Override
     public void enterCase() {
-        if (model.selectedStart()){
-            flag=1;
-        }
-        if (model.selectedExit()){
-            flag=3;
-        }
-        if (model.selectedInstructions()){
-            flag=2;
-        }
+       selectedCommand = model.getOption(model.getCurrentOption());
     }
 }

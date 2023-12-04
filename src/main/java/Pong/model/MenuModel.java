@@ -1,11 +1,14 @@
 package Pong.model;
 
+import Pong.Game;
+import Pong.model.command.Command;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public abstract class MenuModel extends Model {
-    protected List<String> options;
+    protected List<Command> options;
     protected int numOption;
     protected int currentOption;
     public MenuModel(){
@@ -15,7 +18,7 @@ public abstract class MenuModel extends Model {
     public int getNumOptions(){
         return numOption;
     }
-    public String getOption(int i) {
+    public Command getOption(int i) {
         return options.get(i);
     }
     public boolean selectedStart() {

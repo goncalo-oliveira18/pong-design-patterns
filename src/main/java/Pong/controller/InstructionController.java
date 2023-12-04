@@ -4,6 +4,10 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.InstructionModel;
 import Pong.model.MainMenuModel;
+import Pong.model.command.Command;
+import Pong.model.command.ExitCommand;
+import Pong.model.command.ReturnMenuCommand;
+import Pong.model.command.StartCommand;
 import Pong.state.MenuState;
 
 import java.awt.*;
@@ -16,12 +20,14 @@ public class InstructionController extends MenuController<InstructionModel> impl
     @Override
     public void execute(Game game, GUI gui) {
         if (flag==1) {
-            try{
-                game.changeTerminalProperty(Game.DEFAULT_TERMINAL_SIZE,Game.DEFAULT_FONT_SIZE);
-            }catch(IOException e){
-            }catch (FontFormatException e){
+            Command c = new ReturnMenuCommand(game);
+            try {
+                c.execute();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            } catch (FontFormatException e) {
+                throw new RuntimeException(e);
             }
-            game.setState(new MenuState(new MainMenuModel(), game.getGUI()));
         }
 
     }

@@ -1,8 +1,9 @@
-package Pong.view;
+package Pong.view.menu;
 
 import Pong.GUI.GUI;
 import Pong.model.InstructionModel;
 import Pong.model.Position;
+import Pong.view.View;
 import com.googlecode.lanterna.TextColor;
 
 public class InstructionView extends View<InstructionModel> {

@@ -1,16 +1,16 @@
 package Pong.model;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class MenuModel extends Model{
-    private List<String> options;
-    private int numOption;
-    private int currentOption;
+public abstract class MenuModel extends Model {
+    protected List<String> options;
+    protected int numOption;
+    protected int currentOption;
     public MenuModel(){
         currentOption = 0;
-        this.options= Arrays.asList("Start", "Instructions","Exit");
-        numOption = options.size();
+        options = new ArrayList<>();
     }
     public int getNumOptions(){
         return numOption;

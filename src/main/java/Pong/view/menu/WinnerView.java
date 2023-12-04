@@ -1,15 +1,16 @@
-package Pong.view;
+package Pong.view.menu;
 
 import Pong.GUI.GUI;
 
 import Pong.Game;
 import Pong.model.Position;
 import Pong.model.WinnerModel;
+import Pong.view.View;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 
-public class WinnerView extends View<WinnerModel>{
+public class WinnerView extends View<WinnerModel> {
     private int winner;
     public WinnerView(WinnerModel model, int winner) {
         super(model);

@@ -1,6 +1,7 @@
-package Pong.view;
+package Pong.view.game;
 import Pong.GUI.GUI;
 import Pong.model.PlayModel;
+import Pong.view.View;
 
 
 public class PlayView extends View<PlayModel> {

@@ -2,8 +2,7 @@ package Pong.controller;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.MenuModel;
-import Pong.model.ScoreBoardModel;
+import Pong.model.MainMenuModel;
 import Pong.model.WinnerModel;
 import Pong.model.creator.factory.PlayFactory;
 import Pong.state.GameState;
@@ -29,7 +28,7 @@ public class WinnerController extends Controller<WinnerModel> implements KeyObse
             game.setState(new GameState(new PlayFactory().createModel(), game.getGUI()));
         }
         if (flag==2){
-            game.setState(new MenuState(new MenuModel(), game.getGUI()));
+            game.setState(new MenuState(new MainMenuModel(), game.getGUI()));
         }
     }
 

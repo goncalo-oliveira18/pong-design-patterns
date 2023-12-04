@@ -1,4 +1,4 @@
-package Pong.view.elements;
+package Pong.view.game.elements;
 
 import Pong.GUI.GUI;
 import Pong.model.elements.power.PowerBoxBallModel;

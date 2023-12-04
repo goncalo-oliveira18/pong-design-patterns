@@ -3,10 +3,7 @@ package Pong.controller;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.InstructionModel;
-import Pong.model.MenuModel;
-import Pong.model.creator.factory.PlayFactory;
-import Pong.state.GameState;
-import Pong.state.InstructionState;
+import Pong.model.MainMenuModel;
 import Pong.state.MenuState;
 
 import java.awt.*;
@@ -25,7 +22,7 @@ public class InstructionController extends Controller<InstructionModel> implemen
             }catch(IOException e){
             }catch (FontFormatException e){
             }
-            game.setState(new MenuState(new MenuModel(), game.getGUI()));
+            game.setState(new MenuState(new MainMenuModel(), game.getGUI()));
         }
 
     }

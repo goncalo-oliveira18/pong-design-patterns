@@ -3,10 +3,9 @@ package Pong;
 import Pong.GUI.GUI;
 import Pong.GUI.LanternaGUI;
 import Pong.GUI.LanternaTerminal;
-import Pong.model.MenuModel;
+import Pong.model.MainMenuModel;
 import Pong.state.MenuState;
 import Pong.state.State;
-import Pong.model.CourtModel;
 import com.googlecode.lanterna.TerminalSize;
 
 import java.awt.*;
@@ -19,7 +18,7 @@ public class Game {
     public static final int DEFAULT_FONT_SIZE = 40;
     public Game() throws IOException, FontFormatException {
         changeTerminalProperty(DEFAULT_TERMINAL_SIZE, DEFAULT_FONT_SIZE);
-        this.state = new MenuState(new MenuModel(), gui);
+        this.state = new MenuState(new MainMenuModel(), gui);
     }
 
     public void setState(State state){this.state=state;}

@@ -4,7 +4,7 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.KeyObserver;
 import Pong.model.CourtModel;
-import Pong.model.MenuModel;
+import Pong.model.MainMenuModel;
 import Pong.model.Position;
 import Pong.model.elements.PaddleModel;
 import Pong.state.MenuState;
@@ -30,7 +30,7 @@ public class PaddleController extends ElementController implements KeyObserver {
             }catch(IOException e){
             }catch (FontFormatException e){
             }
-            game.setState(new MenuState(new MenuModel(), game.getGUI()));
+            game.setState(new MenuState(new MainMenuModel(), game.getGUI()));
         }
     }
 

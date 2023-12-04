@@ -1,16 +1,15 @@
 package Pong.model;
 
-import Pong.model.MenuModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MenuModelTest {
-    private MenuModel menuModel;
+    private MainMenuModel menuModel;
     @BeforeEach
     public void setUp(){
-        this.menuModel=new MenuModel();
+        this.menuModel=new MainMenuModel();
     }
     @Test
     public void getCurrentOption(){

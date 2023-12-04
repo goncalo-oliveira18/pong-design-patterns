@@ -1,17 +1,13 @@
-package Pong.view;
+package Pong.view.menu;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.MyRandom;
-import Pong.model.CourtModel;
-import Pong.model.MenuModel;
+import Pong.model.MainMenuModel;
 import Pong.model.Position;
-import com.googlecode.lanterna.TextColor;
+import Pong.view.View;
 
-import java.util.Random;
-
-public class MenuView extends View<MenuModel>{
-    public MenuView(MenuModel menuModel){
+public class MenuView extends View<MainMenuModel> {
+    public MenuView(MainMenuModel menuModel){
         super(menuModel);
     }
     @Override

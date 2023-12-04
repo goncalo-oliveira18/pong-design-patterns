@@ -1,11 +1,9 @@
 package Pong.state;
 
 import Pong.GUI.GUI;
-import Pong.model.MenuModel;
-import Pong.state.MenuState;
+import Pong.model.MainMenuModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
@@ -15,7 +13,7 @@ public class MenuStateTest {
     @BeforeEach
     public void setUp(){
         GUI gui = mock(GUI.class);
-        menuState = new MenuState(new MenuModel(), gui);
+        menuState = new MenuState(new MainMenuModel(), gui);
     }
 
     @Test

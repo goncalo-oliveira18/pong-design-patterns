@@ -5,7 +5,7 @@ import Pong.GUI.GUI;
 import Pong.controller.WinnerController;
 import Pong.model.WinnerModel;
 
-import Pong.view.WinnerView;
+import Pong.view.menu.WinnerView;
 
 public class WinnerState extends State<WinnerModel>{
     private int winner;

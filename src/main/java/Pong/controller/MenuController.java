@@ -3,7 +3,7 @@ package Pong.controller;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.InstructionModel;
-import Pong.model.MenuModel;
+import Pong.model.MainMenuModel;
 import Pong.model.creator.factory.PlayFactory;
 import Pong.state.GameState;
 import Pong.state.InstructionState;
@@ -11,9 +11,9 @@ import Pong.state.InstructionState;
 import java.awt.*;
 import java.io.IOException;
 
-public class MenuController extends Controller<MenuModel> implements KeyObserver {
+public class MenuController extends Controller<MainMenuModel> implements KeyObserver {
     private int flag=0;
-    public MenuController(MenuModel model) {
+    public MenuController(MainMenuModel model) {
         super(model);
     }
 

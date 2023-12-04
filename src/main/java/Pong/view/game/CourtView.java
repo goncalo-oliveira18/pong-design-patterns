@@ -1,13 +1,14 @@
-package Pong.view;
+package Pong.view.game;
 import Pong.GUI.GUI;
 import Pong.model.CourtModel;
 import Pong.model.Position;
 import Pong.model.elements.ElementModel;
-import Pong.view.elements.BallView;
-import Pong.view.elements.ElementView;
-import Pong.view.elements.PaddleView;
-import Pong.view.elements.PowerBoxPaddleView;
-import Pong.view.elements.PowerBoxBallView;
+import Pong.view.View;
+import Pong.view.game.elements.BallView;
+import Pong.view.game.elements.ElementView;
+import Pong.view.game.elements.PaddleView;
+import Pong.view.game.elements.PowerBoxPaddleView;
+import Pong.view.game.elements.PowerBoxBallView;
 
 import java.util.List;
 

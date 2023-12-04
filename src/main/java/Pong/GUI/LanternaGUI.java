@@ -12,6 +12,10 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import Pong.model.Position;
+
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -46,6 +50,8 @@ public class LanternaGUI implements GUI{
     public List<KeyObserver> getObservers(){
         return keyObservers;
     }
+
+
     @Override
     public void drawBall(Position position) {
         TextGraphics graphics = screen.newTextGraphics();

@@ -1,6 +1,7 @@
 package Pong.view;
 import Pong.GUI.GUI;
 import Pong.model.CourtModel;
+import Pong.model.Position;
 import Pong.model.elements.ElementModel;
 import Pong.view.elements.BallView;
 import Pong.view.elements.ElementView;
@@ -20,6 +21,8 @@ public class CourtView extends View<CourtModel> {
         gui.drawCourt();
         drawElements(gui, model.getPowerBoxesBall(), new PowerBoxBallView());
         drawElements(gui, model.getPowerBoxesPaddle(), new PowerBoxPaddleView());
+        gui.drawText(new Position(3, 65 ),"EXIT" , "#FFD700" );
+
     }
 
     private <T extends ElementModel> void drawElements(GUI gui, List<T> elements, ElementView<T> viewer) {
@@ -30,4 +33,5 @@ public class CourtView extends View<CourtModel> {
     private <T extends ElementModel> void drawElement(GUI gui, T element, ElementView<T> viewer) {
         viewer.draw(element, gui);
     }
+
 }

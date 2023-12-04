@@ -4,7 +4,7 @@ import Pong.model.Position;
 import com.googlecode.lanterna.TextColor;
 
 public interface PaddleStrategy {
-    static int speed = 3;
+    static int speed = 6;
     TextColor getColor();
     Position moveUpOne(Position position); //For Key W
     Position moveDownOne(Position position); // For Key S

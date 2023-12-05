@@ -34,24 +34,52 @@ public class PaddleModelTest {
         paddleOne.setPosition(paddleOne.moveUpOne());
         paddleOne.setPosition(paddleOne.moveDownOne());
         assertEquals(20, paddleOne.getPosition().getY());
+        assertEquals(10, paddleOne.getPosition().getX());
         paddleOne.setPosition(paddleOne.moveUpOne());
         paddleOne.setPosition(paddleOne.moveUpOne());
-        assertEquals(14, paddleOne.getPosition().getY());
+        assertEquals(20 - PaddleStrategy.speed * 2, paddleOne.getPosition().getY());
+        assertEquals(10, paddleOne.getPosition().getX());
         paddleOne.setPosition(paddleOne.moveDownOne());
         paddleOne.setPosition(paddleOne.moveDownOne());
         paddleOne.setPosition(paddleOne.moveDownOne());
-        assertEquals(23, paddleOne.getPosition().getY());
+        assertEquals(20 + PaddleStrategy.speed, paddleOne.getPosition().getY());
+        assertEquals(10, paddleOne.getPosition().getX());
+
+        paddleOne.invert();
+        paddleOne.setPosition(paddleOne.moveDownOne());
+        paddleOne.setPosition(paddleOne.moveDownOne());
+        paddleOne.setPosition(paddleOne.moveDownOne());
+        assertEquals(20 - PaddleStrategy.speed * 2, paddleOne.getPosition().getY());
+        assertEquals(10, paddleOne.getPosition().getX());
+        paddleOne.setPosition(paddleOne.moveUpOne());
+        paddleOne.setPosition(paddleOne.moveUpOne());
+        assertEquals(20, paddleOne.getPosition().getY());
+        assertEquals(10, paddleOne.getPosition().getX());
 
         paddleTwo.setPosition(paddleTwo.moveUpTwo());
         paddleTwo.setPosition(paddleTwo.moveDownTwo());
         assertEquals(20, paddleTwo.getPosition().getY());
+        assertEquals(10, paddleTwo.getPosition().getX());
         paddleTwo.setPosition(paddleTwo.moveUpTwo());
         paddleTwo.setPosition(paddleTwo.moveUpTwo());
-        assertEquals(14, paddleTwo.getPosition().getY());
+        assertEquals(20 - PaddleStrategy.speed * 2, paddleTwo.getPosition().getY());
+        assertEquals(10, paddleTwo.getPosition().getX());
         paddleTwo.setPosition(paddleTwo.moveDownTwo());
         paddleTwo.setPosition(paddleTwo.moveDownTwo());
         paddleTwo.setPosition(paddleTwo.moveDownTwo());
-        assertEquals(23, paddleTwo.getPosition().getY());
+        assertEquals(20 + PaddleStrategy.speed, paddleTwo.getPosition().getY());
+        assertEquals(10, paddleTwo.getPosition().getX());
+
+        paddleTwo.invert();
+        paddleTwo.setPosition(paddleTwo.moveDownTwo());
+        paddleTwo.setPosition(paddleTwo.moveDownTwo());
+        paddleTwo.setPosition(paddleTwo.moveDownTwo());
+        assertEquals(20 - PaddleStrategy.speed * 2, paddleTwo.getPosition().getY());
+        assertEquals(10, paddleTwo.getPosition().getX());
+        paddleTwo.setPosition(paddleTwo.moveUpTwo());
+        paddleTwo.setPosition(paddleTwo.moveUpTwo());
+        assertEquals(20, paddleTwo.getPosition().getY());
+        assertEquals(10, paddleTwo.getPosition().getX());
     }
     @Test
     public void getColorTest(){

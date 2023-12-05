@@ -31,21 +31,22 @@ public class PadelStrategyTest {
         assertEquals(10,position.getY());
         paddleTwoStrategy.moveUpTwo(position);
         paddleTwoStrategy.moveUpTwo(position);
-        assertEquals(4,position.getY());
+        assertEquals(-2,position.getY());
         paddleTwoStrategy.moveDownTwo(position);
         paddleTwoStrategy.moveDownTwo(position);
         paddleTwoStrategy.moveDownTwo(position);
-        assertEquals(13,position.getY());
+        assertEquals(16,position.getY());
         assertEquals(10,position.getX());
 
         //paddlestrategyone
+        position = new Position(10,10);
         paddleOneStrategy.moveUpTwo(position);
-        assertEquals(13,position.getY());
+        assertEquals(10,position.getY());
         paddleOneStrategy.moveDownTwo(position);
-        assertEquals(13,position.getY());
+        assertEquals(10,position.getY());
         paddleOneStrategy.moveUpOne(position);
         paddleOneStrategy.moveUpOne(position);
-        assertEquals(7,position.getY());
+        assertEquals(-2,position.getY());
         paddleOneStrategy.moveDownOne(position);
         paddleOneStrategy.moveDownOne(position);
         paddleOneStrategy.moveDownOne(position);

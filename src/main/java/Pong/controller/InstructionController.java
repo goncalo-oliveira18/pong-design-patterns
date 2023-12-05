@@ -17,24 +17,5 @@ public class InstructionController extends MenuController<InstructionModel> impl
     public InstructionController(InstructionModel model) {
         super(model);
     }
-    @Override
-    public void execute(Game game, GUI gui) {
-        if (flag==1) {
-            Command c = new ReturnMenuCommand(game);
-            try {
-                c.execute();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            } catch (FontFormatException e) {
-                throw new RuntimeException(e);
-            }
-        }
 
-    }
-    @Override
-    public void enterCase() {
-        if (model.selectedExit()){
-            flag=1;
-        }
-    }
 }

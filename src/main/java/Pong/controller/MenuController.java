@@ -15,12 +15,20 @@ import java.awt.*;
 import java.io.IOException;
 
 public abstract class MenuController<T extends MenuModel> extends Controller<T> implements KeyObserver {
-    protected int flag;
     protected Command selectedCommand;
     public MenuController(T model) {
         super(model);
-        flag = 0;
         selectedCommand = new NullCommand();
+    }
+    @Override
+    public void execute(Game game, GUI gui) {
+        try {
+            selectedCommand.execute();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (FontFormatException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -40,6 +48,10 @@ public abstract class MenuController<T extends MenuModel> extends Controller<T> 
     @Override
     public void moveDownTwo() {
         model.setNextOption();
+    }
+    @Override
+    public void enterCase() {
+        selectedCommand = model.getOption(model.getCurrentOption());
     }
 
 }

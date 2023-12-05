@@ -7,11 +7,10 @@ import Pong.state.GameState;
 import java.awt.*;
 import java.io.IOException;
 
-public class PlayAgainCommand extends Command{
-    private Game game;
+public class PlayAgainCommand extends StartCommand{
 
     public PlayAgainCommand(Game game) {
-        this.game = game;
+        super(game);
     }
 
     @Override
@@ -19,9 +18,4 @@ public class PlayAgainCommand extends Command{
         return "Play Again";
     }
 
-    @Override
-    public void execute() throws IOException, FontFormatException {
-        game.changeTerminalProperty();
-        game.setState(new GameState(new PlayFactory().createModel(), game.getGUI()));
-    }
 }

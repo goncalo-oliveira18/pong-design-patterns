@@ -4,6 +4,8 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.ScoreBoardModel;
 import Pong.model.WinnerModel;
+import Pong.model.command.Command;
+import Pong.model.command.WinnerCommand;
 import Pong.model.elements.power.PowerBoxBallModel;
 import Pong.model.elements.power.PowerBoxPaddleModel;
 import Pong.state.WinnerState;
@@ -18,21 +20,15 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
 
     @Override
     public void execute(Game game, GUI gui) {
-        if (model.getScore1()==7){
-            try{
-                game.changeTerminalProperty(Game.DEFAULT_TERMINAL_SIZE,Game.DEFAULT_FONT_SIZE);
-            }catch(IOException e){
-            }catch (FontFormatException e){
+        if (model.getScore1()== Game.ENDING_RESULT || model.getScore2() == Game.ENDING_RESULT) {
+            int winner = model.getScore1() == Game.ENDING_RESULT ? 1 : 2;
+            System.out.println(winner);
+            Command winnerCommand = new WinnerCommand(game, winner);
+            try {
+                winnerCommand.execute();
+            } catch (IOException e) {
+            } catch (FontFormatException e) {
             }
-            game.setState(new WinnerState(new WinnerModel(game), game.getGUI(),1));
-        }
-        if (model.getScore2()==7) {
-            try{
-                game.changeTerminalProperty(Game.DEFAULT_TERMINAL_SIZE,Game.DEFAULT_FONT_SIZE);
-            }catch(IOException e){
-            }catch (FontFormatException e){
-            }
-            game.setState(new WinnerState(new WinnerModel(game), game.getGUI(), 2));
         }
     }
 

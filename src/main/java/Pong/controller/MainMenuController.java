@@ -19,20 +19,4 @@ public class MainMenuController extends MenuController<MainMenuModel> implements
     public MainMenuController(MainMenuModel model) {
         super(model);
     }
-
-    @Override
-    public void execute(Game game, GUI gui) {
-        try {
-            selectedCommand.execute();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } catch (FontFormatException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @Override
-    public void enterCase() {
-       selectedCommand = model.getOption(model.getCurrentOption());
-    }
 }

@@ -1,6 +1,7 @@
 package Pong.view.menu;
 
 import Pong.GUI.GUI;
+import Pong.Game;
 import Pong.model.InstructionModel;
 import Pong.model.Position;
 import Pong.view.View;
@@ -25,7 +26,10 @@ public class InstructionView extends View<InstructionModel> {
         gui.drawText(new Position(5,37),"   The yellow powerboxes affect the ball;","#FFFFFF");
         gui.drawPowerbox(new Position(2,36), TextColor.Factory.fromString("#CCCC00"));
         gui.drawText(new Position(5,41),"   Use the ENTER key to leave the game;","#FFFFFF");
-        gui.drawText(new Position(5,45),"   The first player to reach 10 points wins;","#FFFFFF");  gui.drawText(new Position(3, 45), "$","#FFEA00");
+
+        gui.drawText(new Position(3, 45), "$","#FFEA00");
+
+        gui.drawText(new Position(5,45),"   The first player to reach ","#FFFFFF");  gui.drawText(new Position(34,45), String.valueOf(Game.ENDING_RESULT),"#FFFFFF");  gui.drawText(new Position(36,45)," points wins;","#FFFFFF");
         gui.drawText(new Position(5,52),"INSIDE THE MENU:","#FFFFFF");
         gui.drawText(new Position(5,56),"   To navigate within the menu use the ARROWUP and ARROWDOWN key;","#FFFFFF");
         gui.drawText(new Position(5,60),"   Use the ENTER key to select the option;","#FFFFFF");

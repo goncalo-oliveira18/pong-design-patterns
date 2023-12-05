@@ -15,29 +15,4 @@ public class WinnerController extends MenuController<WinnerModel> implements Key
     public WinnerController(WinnerModel model) {
         super(model);
     }
-
-    @Override
-    public void execute(Game game, GUI gui) {
-        if (flag==1){
-            try{
-                game.changeTerminalProperty();
-            }catch(IOException e){
-            }catch (FontFormatException e){
-            }
-            game.setState(new GameState(new PlayFactory().createModel(), game.getGUI()));
-        }
-        if (flag==2){
-            game.setState(new MenuState(new MainMenuModel(game), game.getGUI()));
-        }
-    }
-
-    @Override
-    public void enterCase() {
-        if (model.selectedStart()){
-            flag=1;
-        }
-        if(model.selectedExit()){
-            flag=2;
-        }
-    }
 }

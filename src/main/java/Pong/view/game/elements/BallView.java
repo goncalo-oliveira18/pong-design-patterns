@@ -1,7 +1,7 @@
 package Pong.view.game.elements;
 
 import Pong.GUI.GUI;
-import Pong.model.elements.BallModel;
+import Pong.model.game.elements.BallModel;
 
 public class BallView implements ElementView<BallModel>{
     public BallView() {

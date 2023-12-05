@@ -1,7 +1,7 @@
 package Pong.view.game;
 
 import Pong.GUI.GUI;
-import Pong.model.ScoreBoardModel;
+import Pong.model.game.ScoreBoardModel;
 import Pong.view.View;
 
 public class ScoreBoardView extends View<ScoreBoardModel> {

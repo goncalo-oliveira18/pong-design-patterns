@@ -1,6 +1,8 @@
 package Pong.model.elements;
 
-import Pong.model.Position;
+import Pong.model.game.elements.PaddleOneStrategy;
+import Pong.model.game.elements.PaddleTwoStrategy;
+import Pong.model.game.elements.Position;
 import com.googlecode.lanterna.TextColor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

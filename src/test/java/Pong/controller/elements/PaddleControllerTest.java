@@ -1,15 +1,13 @@
 package Pong.controller.elements;
 
-import Pong.GUI.GUI;
-import Pong.controller.elements.PaddleController;
-import Pong.model.CourtModel;
-import Pong.model.Position;
-import Pong.model.elements.PaddleModel;
+import Pong.controller.game.elements.PaddleController;
+import Pong.model.game.CourtModel;
+import Pong.model.game.elements.Position;
+import Pong.model.game.elements.PaddleModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 

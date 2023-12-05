@@ -1,8 +1,8 @@
 package Pong.GUI;
 
 import Pong.controller.KeyObserver;
-import Pong.model.CourtModel;
-import Pong.model.elements.PaddleModel;
+import Pong.model.game.CourtModel;
+import Pong.model.game.elements.PaddleModel;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
@@ -11,11 +11,8 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
-import Pong.model.Position;
+import Pong.model.game.elements.Position;
 
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;

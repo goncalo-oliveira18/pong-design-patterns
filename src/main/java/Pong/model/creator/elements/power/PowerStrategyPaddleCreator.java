@@ -1,9 +1,9 @@
 package Pong.model.creator.elements.power;
 
-import Pong.model.elements.*;
-import Pong.model.elements.power.EnlargePower;
-import Pong.model.elements.power.InvertPower;
-import Pong.model.elements.power.PowerStrategy;
+import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.power.EnlargePower;
+import Pong.model.game.elements.power.InvertPower;
+import Pong.model.game.elements.power.PowerStrategy;
 
 public class PowerStrategyPaddleCreator implements PowerStrategyCreator<PaddleModel> {
     @Override

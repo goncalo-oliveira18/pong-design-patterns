@@ -1,8 +1,9 @@
 package Pong.model.elements;
 
-import Pong.model.Position;
-import Pong.model.elements.BallModel;
-import Pong.model.elements.PaddleModel;
+import Pong.model.game.elements.BallModel;
+import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.PaddleStrategy;
+import Pong.model.game.elements.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

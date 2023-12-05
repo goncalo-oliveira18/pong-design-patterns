@@ -1,8 +1,9 @@
 package Pong.model.creator.elements.power;
 
-import Pong.model.elements.*;
-import Pong.model.elements.power.InvertPower;
-import Pong.model.elements.power.PowerStrategy;
+
+import Pong.model.game.elements.ElementModel;
+import Pong.model.game.elements.power.InvertPower;
+import Pong.model.game.elements.power.PowerStrategy;
 
 public interface PowerStrategyCreator<T extends ElementModel> {
 

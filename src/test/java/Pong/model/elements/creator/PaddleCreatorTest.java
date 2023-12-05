@@ -2,8 +2,7 @@ package Pong.model.elements.creator;
 
 
 import Pong.model.creator.elements.PaddleCreator;
-import Pong.model.elements.BallModel;
-import Pong.model.elements.PaddleModel;
+import Pong.model.game.elements.PaddleModel;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;

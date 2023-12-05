@@ -1,11 +1,11 @@
 package Pong.model.creator.elements.power;
 
 import Pong.MyRandom;
-import Pong.model.CourtModel;
+import Pong.model.game.CourtModel;
 import Pong.model.creator.elements.ElementCreator;
-import Pong.model.elements.*;
-import Pong.model.elements.power.PowerBoxPaddleModel;
-import Pong.model.elements.power.PowerStrategy;
+import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.power.PowerBoxPaddleModel;
+import Pong.model.game.elements.power.PowerStrategy;
 
 import java.util.List;
 

@@ -1,6 +1,6 @@
 package Pong.model;
 
-import Pong.model.Position;
+import Pong.model.game.elements.Position;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

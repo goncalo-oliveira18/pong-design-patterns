@@ -1,6 +1,6 @@
 package Pong.view.game;
 import Pong.GUI.GUI;
-import Pong.model.PlayModel;
+import Pong.model.game.PlayModel;
 import Pong.view.View;
 
 

@@ -1,8 +1,8 @@
 package Pong.state;
 
 import Pong.GUI.GUI;
-import Pong.controller.PlayController;
-import Pong.model.PlayModel;
+import Pong.controller.game.PlayController;
+import Pong.model.game.PlayModel;
 import Pong.view.game.PlayView;
 
 public class GameState extends State<PlayModel>{

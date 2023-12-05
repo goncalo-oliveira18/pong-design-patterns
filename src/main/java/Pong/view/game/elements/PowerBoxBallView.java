@@ -1,7 +1,7 @@
 package Pong.view.game.elements;
 
 import Pong.GUI.GUI;
-import Pong.model.elements.power.PowerBoxBallModel;
+import Pong.model.game.elements.power.PowerBoxBallModel;
 
 public class PowerBoxBallView implements ElementView<PowerBoxBallModel>{
     public PowerBoxBallView(){}

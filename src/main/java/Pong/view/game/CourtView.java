@@ -1,8 +1,8 @@
 package Pong.view.game;
 import Pong.GUI.GUI;
-import Pong.model.CourtModel;
-import Pong.model.Position;
-import Pong.model.elements.ElementModel;
+import Pong.model.game.CourtModel;
+import Pong.model.game.elements.Position;
+import Pong.model.game.elements.ElementModel;
 import Pong.view.View;
 import Pong.view.game.elements.BallView;
 import Pong.view.game.elements.ElementView;

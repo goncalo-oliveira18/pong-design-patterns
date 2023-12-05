@@ -3,8 +3,8 @@ package Pong.view.menu;
 import Pong.GUI.GUI;
 
 import Pong.Game;
-import Pong.model.Position;
-import Pong.model.WinnerModel;
+import Pong.model.game.elements.Position;
+import Pong.model.menu.WinnerModel;
 import Pong.view.View;
 
 import java.io.BufferedReader;

@@ -1,8 +1,8 @@
 package Pong.model.command;
 
 import Pong.Game;
-import Pong.model.MainMenuModel;
-import Pong.state.MenuState;
+import Pong.model.menu.MainMenuModel;
+import Pong.state.menu.MenuState;
 
 import java.awt.*;
 import java.io.IOException;

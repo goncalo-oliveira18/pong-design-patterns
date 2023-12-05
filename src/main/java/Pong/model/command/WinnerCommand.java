@@ -1,10 +1,8 @@
 package Pong.model.command;
 
 import Pong.Game;
-import Pong.model.WinnerModel;
-import Pong.model.creator.factory.PlayFactory;
-import Pong.state.GameState;
-import Pong.state.WinnerState;
+import Pong.model.menu.WinnerModel;
+import Pong.state.menu.WinnerState;
 
 import java.awt.*;
 import java.io.IOException;

@@ -1,19 +1,21 @@
-package Pong.controller;
+package Pong.controller.game;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.ScoreBoardModel;
-import Pong.model.WinnerModel;
+import Pong.controller.Controller;
+import Pong.model.game.ScoreBoardModel;
+import Pong.model.game.elements.BallModel;
+import Pong.model.game.elements.PaddleModel;
+import Pong.model.menu.WinnerModel;
 import Pong.model.command.Command;
 import Pong.model.command.WinnerCommand;
-import Pong.model.elements.power.PowerBoxBallModel;
-import Pong.model.elements.power.PowerBoxPaddleModel;
-import Pong.state.WinnerState;
+import Pong.model.game.elements.power.PowerBoxBallModel;
+import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
 import java.awt.*;
 import java.io.IOException;
 
-public class ScoreBoardController extends Controller<ScoreBoardModel> implements BallObserver{
+public class ScoreBoardController extends Controller<ScoreBoardModel> implements CollisionObserver{
     public ScoreBoardController(ScoreBoardModel scoreBoard) {
         super(scoreBoard);
     }
@@ -22,7 +24,6 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
     public void execute(Game game, GUI gui) {
         if (model.getScore1()== Game.ENDING_RESULT || model.getScore2() == Game.ENDING_RESULT) {
             int winner = model.getScore1() == Game.ENDING_RESULT ? 1 : 2;
-            System.out.println(winner);
             Command winnerCommand = new WinnerCommand(game, winner);
             try {
                 winnerCommand.execute();
@@ -38,17 +39,18 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
     }
 
     @Override
+    public void onBallHitPaddle(BallModel ball, PaddleModel paddle) {
+
+    }
+
+    @Override
+    public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox, BallModel ball) {
+
+    }
+
+    @Override
     public void onBallHitLeftSide() {
         model.increaseScore2();
-    }
-
-    @Override
-    public void onBallHitPaddle() {
-    }
-
-    @Override
-    public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox) {
-
     }
 
     @Override

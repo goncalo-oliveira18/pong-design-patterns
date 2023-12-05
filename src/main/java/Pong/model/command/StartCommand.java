@@ -2,7 +2,7 @@ package Pong.model.command;
 
 import Pong.Game;
 import Pong.model.creator.factory.PlayFactory;
-import Pong.state.GameState;
+import Pong.state.game.GameState;
 
 import java.awt.*;
 import java.io.IOException;

@@ -3,11 +3,15 @@ package Pong.controller.game.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.KeyObserver;
+import Pong.model.MenuModel;
+import Pong.model.command.Command;
+import Pong.model.command.ReturnMenuCommand;
+import Pong.model.command.WinnerCommand;
 import Pong.model.game.CourtModel;
-import Pong.model.menu.MenuModel;
+import Pong.model.menu.MainMenuModel;
 import Pong.model.game.elements.Position;
 import Pong.model.game.elements.PaddleModel;
-import Pong.state.MenuState;
+import Pong.state.menu.MenuState;
 
 import java.awt.*;
 import java.io.IOException;
@@ -25,12 +29,12 @@ public class PaddleController extends ElementController implements KeyObserver {
     @Override
     public void execute(Game game, GUI gui) {
         if(exit){
-            try{
-                game.changeTerminalProperty(Game.DEFAULT_TERMINAL_SIZE,Game.DEFAULT_FONT_SIZE);
-            }catch(IOException e){
-            }catch (FontFormatException e){
+            Command exit = new ReturnMenuCommand(game);
+            try {
+                exit.execute();
+            } catch (IOException e) {
+            } catch (FontFormatException e) {
             }
-            game.setState(new MenuState(new MenuModel(), game.getGUI()));
         }
     }
 

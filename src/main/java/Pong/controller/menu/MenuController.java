@@ -1,15 +1,13 @@
-package Pong.controller;
+package Pong.controller.menu;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.InstructionModel;
-import Pong.model.MainMenuModel;
+import Pong.controller.Controller;
+import Pong.controller.KeyObserver;
+import Pong.model.menu.InstructionModel;
 import Pong.model.MenuModel;
 import Pong.model.command.Command;
 import Pong.model.command.NullCommand;
-import Pong.model.creator.factory.PlayFactory;
-import Pong.state.GameState;
-import Pong.state.InstructionState;
 
 import java.awt.*;
 import java.io.IOException;

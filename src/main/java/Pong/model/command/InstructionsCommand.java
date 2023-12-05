@@ -1,10 +1,8 @@
 package Pong.model.command;
 
 import Pong.Game;
-import Pong.model.InstructionModel;
-import Pong.model.creator.factory.PlayFactory;
-import Pong.state.GameState;
-import Pong.state.InstructionState;
+import Pong.model.menu.InstructionModel;
+import Pong.state.menu.InstructionState;
 
 import java.awt.*;
 import java.io.IOException;

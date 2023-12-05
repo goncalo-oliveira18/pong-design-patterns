@@ -2,8 +2,8 @@ package Pong.view.menu;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.InstructionModel;
-import Pong.model.Position;
+import Pong.model.menu.InstructionModel;
+import Pong.model.game.elements.Position;
 import Pong.view.View;
 import com.googlecode.lanterna.TextColor;
 

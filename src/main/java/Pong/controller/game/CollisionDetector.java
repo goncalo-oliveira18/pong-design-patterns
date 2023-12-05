@@ -31,7 +31,7 @@ public class CollisionDetector {
             checkPointTwo(ball);
         }
     }
-   private void checkPaddleCollisions(BallModel ball){
+   public void checkPaddleCollisions(BallModel ball){
         for (PaddleModel paddle : model.getPaddles()) {
             if (ball.collision(paddle)) {
                 for(CollisionObserver collisionObserver : collisionObservers){
@@ -40,7 +40,7 @@ public class CollisionDetector {
             }
         }
     }
-    private void checkPowerBoxBallCollisions(BallModel ball) {
+    public void checkPowerBoxBallCollisions(BallModel ball) {
         for (PowerBoxBallModel powerBox : model.getPowerBoxesBall()) {
             if (ball.collision(powerBox)) {
                 for(CollisionObserver collisionObserver : collisionObservers){
@@ -49,7 +49,7 @@ public class CollisionDetector {
             }
         }
     }
-    private void checkPowerBoxPaddleCollisions(BallModel ball) {
+    public void checkPowerBoxPaddleCollisions(BallModel ball) {
         for (PowerBoxPaddleModel powerBox : model.getPowerBoxesPaddle()) {
             if(ball.collision(powerBox)) {
                 for (CollisionObserver collisionObserver : collisionObservers) {
@@ -58,14 +58,14 @@ public class CollisionDetector {
             }
         }
     }
-    private void checkPointOne(BallModel ball) {
+    public void checkPointOne(BallModel ball) {
         if (ball.getPosition().getX() <= 0) {
             for(CollisionObserver collisionObserver : collisionObservers){
                 collisionObserver.onBallHitLeftSide();
             }
         }
     }
-    private void checkPointTwo(BallModel ball) {
+    public void checkPointTwo(BallModel ball) {
         if (ball.getPosition().getX() >= CourtModel.getCourtWidth() - ball.getWidth())
         {
             for(CollisionObserver collisionObserver : collisionObservers){

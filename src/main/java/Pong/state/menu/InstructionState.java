@@ -1,8 +1,9 @@
-package Pong.state;
+package Pong.state.menu;
 
 import Pong.GUI.GUI;
-import Pong.controller.InstructionController;
-import Pong.model.InstructionModel;
+import Pong.controller.menu.InstructionController;
+import Pong.model.menu.InstructionModel;
+import Pong.state.State;
 import Pong.view.menu.InstructionView;
 
 public class InstructionState extends State<InstructionModel> {

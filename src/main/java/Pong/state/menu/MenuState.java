@@ -1,11 +1,12 @@
-package Pong.state;
+package Pong.state.menu;
 
 import Pong.GUI.GUI;
-import Pong.controller.MainMenuController;
-import Pong.model.MainMenuModel;
+import Pong.controller.menu.MainMenuController;
+import Pong.model.menu.MainMenuModel;
+import Pong.state.State;
 import Pong.view.menu.MenuView;
 
-public class MenuState extends State<MainMenuModel>{
+public class MenuState extends State<MainMenuModel> {
     public MenuState(MainMenuModel model, GUI gui) { //Vai receber Gui do Game
         super(model, gui);
     }

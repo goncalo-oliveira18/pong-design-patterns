@@ -5,6 +5,7 @@ import Pong.model.command.Command;
 import Pong.model.command.ExitCommand;
 import Pong.model.command.InstructionsCommand;
 import Pong.model.command.StartCommand;
+import Pong.model.menu.MainMenuModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

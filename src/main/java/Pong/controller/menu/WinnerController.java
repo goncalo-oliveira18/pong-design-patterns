@@ -1,17 +1,10 @@
-package Pong.controller;
+package Pong.controller.menu;
 
-import Pong.GUI.GUI;
-import Pong.Game;
-import Pong.model.MainMenuModel;
-import Pong.model.WinnerModel;
-import Pong.model.creator.factory.PlayFactory;
-import Pong.state.GameState;
-import Pong.state.MenuState;
+import Pong.controller.KeyObserver;
+import Pong.controller.menu.MenuController;
+import Pong.model.menu.WinnerModel;
 
-import java.awt.*;
-import java.io.IOException;
-
-public class WinnerController extends MenuController<WinnerModel> implements KeyObserver{
+public class WinnerController extends MenuController<WinnerModel> implements KeyObserver {
     public WinnerController(WinnerModel model) {
         super(model);
     }

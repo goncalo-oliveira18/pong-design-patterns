@@ -3,6 +3,7 @@ package Pong.controller.game;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.Controller;
+import Pong.controller.game.ScoreBoardController;
 import Pong.controller.game.elements.BallController;
 import Pong.controller.game.elements.ElementController;
 import Pong.controller.game.elements.PaddleController;

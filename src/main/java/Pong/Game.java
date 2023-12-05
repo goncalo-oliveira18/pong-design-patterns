@@ -3,14 +3,13 @@ package Pong;
 import Pong.GUI.GUI;
 import Pong.GUI.LanternaGUI;
 import Pong.GUI.LanternaTerminal;
-import Pong.model.MainMenuModel;
-import Pong.state.MenuState;
+import Pong.model.menu.MainMenuModel;
+import Pong.state.menu.MenuState;
 import Pong.state.State;
 import com.googlecode.lanterna.TerminalSize;
 
 import java.awt.*;
 import java.io.IOException;
-import java.util.Stack;
 
 public class Game {
     private State state;

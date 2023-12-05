@@ -1,13 +1,14 @@
-package Pong.state;
+package Pong.state.menu;
 
 import Pong.GUI.GUI;
 
 import Pong.controller.menu.WinnerController;
 import Pong.model.menu.WinnerModel;
 
+import Pong.state.State;
 import Pong.view.menu.WinnerView;
 
-public class WinnerState extends State<WinnerModel>{
+public class WinnerState extends State<WinnerModel> {
     private int winner;
     public WinnerState(WinnerModel model, GUI gui,int winner) {
         super(model, gui);

@@ -3,6 +3,7 @@ import Pong.MyRandom;
 import Pong.model.game.CourtModel;
 import Pong.model.creator.elements.power.PowerBoxBallCreator;
 import Pong.model.game.elements.power.PowerBoxBallModel;
+import Pong.model.game.elements.power.PowerBoxPaddleModel;
 import Pong.model.game.elements.power.ReflectionPower;
 import Pong.model.game.elements.power.SpeedPower;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,6 +14,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.verify;
 
 public class PowerBoxCreatorTest {
     private List<PowerBoxBallModel> powerBoxList;
@@ -21,6 +23,16 @@ public class PowerBoxCreatorTest {
         powerBoxList = new ArrayList<PowerBoxBallModel>();
     }
 
+    @Test
+    public void createTest(){
+        List<PowerBoxPaddleModel> powerBoxPaddleModels = new ArrayList<>();
+        PowerBoxPaddleCreator powerBoxPaddleCreator = new PowerBoxPaddleCreator(new MyRandom());
+        for(PowerBoxPaddleModel powerBox : powerBoxPaddleModels){
+            assert(powerBox.getPosition().getX() >= 15 && powerBox.getPosition().getX() < CourtModel.getCourtWidth() - 15);
+            assert(powerBox.getPosition().getY() >= 5 && powerBox.getPosition().getX() < CourtModel.getCourtHeight() - 5);
+        }
+
+    }
     @Test
     public void createPowerBoxModelSpeed() {
         class MyRandomStub extends MyRandom{

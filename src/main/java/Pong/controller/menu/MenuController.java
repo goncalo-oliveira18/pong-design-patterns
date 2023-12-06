@@ -5,7 +5,7 @@ import Pong.Game;
 import Pong.controller.Controller;
 import Pong.controller.KeyObserver;
 import Pong.model.menu.InstructionModel;
-import Pong.model.MenuModel;
+import Pong.model.menu.MenuModel;
 import Pong.model.command.Command;
 import Pong.model.command.NullCommand;
 

@@ -1,6 +1,7 @@
-package Pong.model;
+package Pong.model.menu;
 
 import Pong.Game;
+import Pong.model.Model;
 import Pong.model.command.Command;
 
 import java.util.ArrayList;

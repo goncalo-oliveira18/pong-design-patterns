@@ -3,7 +3,7 @@ package Pong.controller.game.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.KeyObserver;
-import Pong.model.MenuModel;
+import Pong.model.menu.MenuModel;
 import Pong.model.command.Command;
 import Pong.model.command.ReturnMenuCommand;
 import Pong.model.command.WinnerCommand;

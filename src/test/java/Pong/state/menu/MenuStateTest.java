@@ -1,4 +1,4 @@
-package Pong.state;
+package Pong.state.menu;
 
 import Pong.GUI.GUI;
 import Pong.Game;
@@ -30,6 +30,6 @@ public class MenuStateTest {
         reset(gui);
         menuState.createController(model);
         verify(gui, times(1)).clear();
-        verify(gui, times(1)).addObserver((any()));
+        verify(gui, times(1)).addObserver((any(MainMenuController.class)));
     }
 }

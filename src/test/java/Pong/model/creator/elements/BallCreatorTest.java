@@ -1,4 +1,4 @@
-package Pong.model.elements.creator;
+package Pong.model.creator.elements;
 
 import Pong.model.creator.elements.BallCreator;
 import Pong.model.game.elements.BallModel;

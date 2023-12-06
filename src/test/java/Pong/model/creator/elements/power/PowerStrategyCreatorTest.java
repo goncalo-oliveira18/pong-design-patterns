@@ -1,4 +1,4 @@
-package Pong.model.elements.creator;
+package Pong.model.creator.elements.power;
 
 import Pong.model.creator.elements.power.PowerStrategyBallCreator;
 import Pong.model.creator.elements.power.PowerStrategyPaddleCreator;

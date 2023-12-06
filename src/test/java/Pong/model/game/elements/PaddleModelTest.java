@@ -1,4 +1,4 @@
-package Pong.model.elements;
+package Pong.model.game.elements;
 
 import Pong.model.game.elements.*;
 import com.googlecode.lanterna.TextColor;

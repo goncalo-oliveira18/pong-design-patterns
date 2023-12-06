@@ -1,4 +1,4 @@
-package Pong.model;
+package Pong.model.game;
 
 import Pong.model.game.CourtModel;
 import org.junit.jupiter.api.BeforeEach;

@@ -1,4 +1,4 @@
-package Pong.model.elements;
+package Pong.model.game.elements.power;
 
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.power.SpeedPower;

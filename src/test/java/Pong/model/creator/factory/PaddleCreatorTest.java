@@ -1,4 +1,4 @@
-package Pong.model.elements.creator;
+package Pong.model.creator.factory;
 
 
 import Pong.model.creator.elements.PaddleCreator;

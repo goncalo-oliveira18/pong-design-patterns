@@ -1,4 +1,4 @@
-package Pong.model;
+package Pong.model.game;
 
 import static org.junit.jupiter.api.Assertions.*;
 

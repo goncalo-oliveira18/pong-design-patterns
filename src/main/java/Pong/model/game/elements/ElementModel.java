@@ -1,7 +1,7 @@
 package Pong.model.game.elements;
 import Pong.model.Model;
 
-public abstract class CElementModel extends Model {
+public abstract class ElementModel extends Model {
     protected Position position;
     protected int width, height;
 

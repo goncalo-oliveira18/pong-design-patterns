@@ -2,8 +2,8 @@ package Pong.view.menu;
 
 import Pong.GUI.GUI;
 
-import Pong.model.command.ExitCommand;
-import Pong.model.command.PlayAgainCommand;
+import Pong.model.command.menu.*;
+
 import Pong.model.game.elements.Position;
 import Pong.model.menu.WinnerModel;
 import org.junit.jupiter.api.BeforeEach;

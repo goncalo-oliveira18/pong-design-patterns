@@ -2,9 +2,9 @@ package Pong.view.menu;
 
 import Pong.GUI.GUI;
 import Pong.model.command.Command;
-import Pong.model.command.ExitCommand;
-import Pong.model.command.InstructionsCommand;
-import Pong.model.command.StartCommand;
+import Pong.model.command.menu.ExitCommand;
+import Pong.model.command.menu.InstructionsCommand;
+import Pong.model.command.menu.StartCommand;
 import Pong.model.game.elements.Position;
 import Pong.model.menu.MainMenuModel;
 import Pong.model.menu.MenuModel;

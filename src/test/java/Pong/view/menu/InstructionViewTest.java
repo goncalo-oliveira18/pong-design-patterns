@@ -1,7 +1,7 @@
 package Pong.view.menu;
 
 import Pong.GUI.GUI;
-import Pong.model.command.ExitCommand;
+import Pong.model.command.menu.*;
 
 import Pong.model.game.elements.Position;
 import Pong.model.menu.InstructionModel;

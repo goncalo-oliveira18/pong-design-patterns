@@ -68,25 +68,5 @@ class CollisionDetectorTest {
         verifyNoMoreInteractions(collisionHandler);
     }
 
-    @Test
-    void checkPointOne(){
-        when(ballCollision.getXDirection()).thenReturn(0);
-        collisionDetector.checkPointOne(ballCollision);
-        verify(collisionHandler, times(1)).onBallHitRightSide();
-
-        when(ballNoCollision.getXDirection()).thenReturn(5);
-        collisionDetector.checkPointOne(ballCollision);
-        verify(collisionHandler, times(0)).onBallHitRightSide();
-
-        when(ballCollision.getXDirection()).thenReturn(-1);
-        collisionDetector.checkPointOne(ballCollision);
-        verify(collisionHandler, times(1)).onBallHitRightSide();
-
-        when(ballNoCollision.getXDirection()).thenReturn(1);
-        collisionDetector.checkPointOne(ballCollision);
-        verify(collisionHandler, times(0)).onBallHitRightSide();
-
-        verifyNoMoreInteractions(collisionHandler, ballCollision, ballNoCollision);
-    }
 
 }

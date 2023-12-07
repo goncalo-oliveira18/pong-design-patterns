@@ -12,7 +12,7 @@ import java.io.IOException;
 public class PowerBoxPaddleHitCommand extends Command {
     private PowerBoxPaddleModel powerBoxModel;
     private PaddleModel paddleModel;
-    PowerBoxPaddleHitCommand(PowerBoxPaddleModel powerBoxModel, PaddleModel paddleModel){
+    public PowerBoxPaddleHitCommand(PowerBoxPaddleModel powerBoxModel, PaddleModel paddleModel){
         this.powerBoxModel = powerBoxModel;
         this.paddleModel = paddleModel;
     }

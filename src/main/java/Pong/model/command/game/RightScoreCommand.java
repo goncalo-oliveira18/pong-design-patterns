@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class RightScoreCommand extends Command{
     private ScoreBoardModel scoreBoardModel;
-    RightScoreCommand(ScoreBoardModel scoreBoardModel){
+    public RightScoreCommand(ScoreBoardModel scoreBoardModel){
         this.scoreBoardModel = scoreBoardModel;
     }
     @Override

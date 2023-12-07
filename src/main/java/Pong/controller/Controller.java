@@ -10,7 +10,7 @@ public abstract class Controller <T> {
     public Controller(T model){
         this.model = model;
     }
-    protected T getModel(){return model;}
+    public T getModel(){return model;}
 
     public abstract void execute(Game game, GUI gui);
 

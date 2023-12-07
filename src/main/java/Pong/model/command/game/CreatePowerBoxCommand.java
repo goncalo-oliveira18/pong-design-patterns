@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class CreatePowerBoxCommand extends Command {
     private PlayController playController;
-    CreatePowerBoxCommand(PlayController playController){
+    public CreatePowerBoxCommand(PlayController playController){
         this.playController = playController;
     }
     @Override

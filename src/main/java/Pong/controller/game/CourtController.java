@@ -19,7 +19,6 @@ public class CourtController extends Controller<CourtModel> {
         this.elementControllerList = elementControllerList;
     }
 
-
     public void createRandomElements(){
         randomCourtFactory.createElements();
     }

@@ -8,7 +8,7 @@ import java.io.IOException;
 
 public class InvertBallDirCommand extends Command {
     private BallModel ballModel;
-    InvertBallDirCommand(BallModel ballModel){
+    public InvertBallDirCommand(BallModel ballModel){
         this.ballModel = ballModel;
     }
     @Override

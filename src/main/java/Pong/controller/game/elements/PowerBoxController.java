@@ -37,6 +37,7 @@ public class PowerBoxController extends ElementController implements CollisionOb
         }
     }
 
+    public void setLastPaddle(PaddleModel lastPaddle){this.lastPaddle = lastPaddle;}
     @Override
     public void onBallHitLeftSide() {
     }
@@ -59,4 +60,5 @@ public class PowerBoxController extends ElementController implements CollisionOb
         powerBox.applyPower(lastPaddle);
         powerBoxesPaddleToRemove.add(powerBox);
     }
+
 }

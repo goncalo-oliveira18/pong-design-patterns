@@ -10,7 +10,7 @@ import java.io.IOException;
 public class PowerBoxBallHitCommand extends Command {
     private PowerBoxBallModel powerBoxModel;
     private BallModel ballModel;
-    PowerBoxBallHitCommand(PowerBoxBallModel powerBoxModel, BallModel ballModel){
+    public PowerBoxBallHitCommand(PowerBoxBallModel powerBoxModel, BallModel ballModel){
         this.powerBoxModel = powerBoxModel;
         this.ballModel = ballModel;
     }

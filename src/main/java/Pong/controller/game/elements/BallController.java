@@ -3,6 +3,7 @@ package Pong.controller.game.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.game.CollisionObserver;
+import Pong.model.command.Command;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.Position;
 import Pong.model.game.elements.BallModel;
@@ -10,17 +11,22 @@ import Pong.model.game.elements.PaddleModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
+import java.awt.*;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
-public class BallController extends ElementController implements CollisionObserver {
+public class BallController extends CmdControlledElement{
     List<BallModel> ballModelList;
     PaddleModel lastPaddle;
     public BallController(CourtModel model, List<BallModel> ballModelList){
         super(model);
         this.ballModelList = ballModelList;
     }
+
     @Override
     public void execute(Game game, GUI gui) {
+       executeCommands();
         moveBall();
     }
 
@@ -40,10 +46,11 @@ public class BallController extends ElementController implements CollisionObserv
             }
         }
     }
-
+    public void addCommand(Command command){
+        commandList.add(command);}
     private void handleCollisionWithPaddle(BallModel ball, PaddleModel paddle) {
         int penetrationDepth = calculatePenetrationDepth(ball, paddle);
-        if (penetrationDepth > 0) {
+        if (penetrationDepth >= 0) {
             ball.setPosition(new Position(ball.getPosition().getX() - ball.getXDirection() * penetrationDepth, ball.getPosition().getY()));
         }
     }
@@ -60,25 +67,4 @@ public class BallController extends ElementController implements CollisionObserv
         return Math.min(xPenetration, yPenetration);
     }
 
-    @Override
-    public void onBallHitLeftSide() {
-    }
-
-    @Override
-    public void onBallHitRightSide() {
-    }
-
-    @Override
-    public void onBallHitPaddle(BallModel ball, PaddleModel paddle) {
-        handleCollisionWithPaddle(ball, paddle);
-        ball.setXDirection(-ball.getXDirection());
-    }
-
-    @Override
-    public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox, BallModel ball) {
-    }
-
-    @Override
-    public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox) {
-    }
 }

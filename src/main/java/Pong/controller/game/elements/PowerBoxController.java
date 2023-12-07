@@ -3,16 +3,19 @@ package Pong.controller.game.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.game.CollisionObserver;
+import Pong.model.command.Command;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
+import java.awt.*;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PowerBoxController extends ElementController implements CollisionObserver {
+public class PowerBoxController extends CmdControlledElement implements CollisionObserver {
     private List<PowerBoxBallModel> powerBoxBallList;
     private List<PowerBoxPaddleModel> powerBoxPaddleList;
     private List<PowerBoxBallModel> powerBoxesBallToRemove;
@@ -25,10 +28,25 @@ public class PowerBoxController extends ElementController implements CollisionOb
         powerBoxesBallToRemove = new ArrayList<>();
         powerBoxesPaddleToRemove = new ArrayList<>();
     }
-
+    public void addPowerBoxBallRemoval(PowerBoxBallModel powerBoxBallModel){
+        powerBoxesBallToRemove.add(powerBoxBallModel);
+    }
+    public void addPowerBoxPaddleRemoval(PowerBoxPaddleModel powerBoxPaddleModel){
+        powerBoxesPaddleToRemove.add(powerBoxPaddleModel);
+    }
 
     @Override
     public void execute(Game game, GUI gui) {
+        while(!commandList.isEmpty()){
+            try {
+                commandList.get(0).execute();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            } catch (FontFormatException e) {
+                throw new RuntimeException(e);
+            }
+            commandList.remove(0);
+        }
         for(PowerBoxBallModel powerBoxToRemove : powerBoxesBallToRemove){
             powerBoxBallList.remove(powerBoxToRemove);
         }

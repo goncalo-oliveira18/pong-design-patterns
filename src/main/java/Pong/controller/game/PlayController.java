@@ -22,6 +22,7 @@ public class PlayController extends Controller<PlayModel> implements CollisionOb
     private ScoreBoardController scoreBoardController;
     List<ElementController> controllerList;
     private CollisionDetector collisionDetector;
+    private CollisionHandler collisionHandler;
     private GUI gui;
     public PlayController(PlayModel model, GUI gui) {
         super(model);
@@ -31,8 +32,6 @@ public class PlayController extends Controller<PlayModel> implements CollisionOb
     }
 
     private void createControllers(){
-        collisionDetector = new CollisionDetector(model.getCourtModel());
-
         scoreBoardController = createScoreBoardController();
         PaddleController paddleController = createPaddleController();
         PowerBoxController powerBoxController = createPowerBoxController();
@@ -43,12 +42,13 @@ public class PlayController extends Controller<PlayModel> implements CollisionOb
         controllerList.add(ballController);
         courtController = createCourtController();
 
+        collisionHandler = new CollisionHandler(ballController, powerBoxController, scoreBoardController, this);
+        collisionDetector = new CollisionDetector(model.getCourtModel(), collisionHandler);
+
         collisionDetector.getObservers().clear();
-        collisionDetector.addCollisionObserver(ballController);
         collisionDetector.addCollisionObserver(powerBoxController);
         collisionDetector.addCollisionObserver(scoreBoardController);
         collisionDetector.addCollisionObserver(this);
-
         gui.getObservers().clear();
         gui.addObserver(paddleController);
     }

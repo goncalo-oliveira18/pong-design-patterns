@@ -12,10 +12,12 @@ import java.util.List;
 
 public class CollisionDetector {
     private CourtModel model;
+    private CollisionHandler collisionHandler;
     List<CollisionObserver> collisionObservers;
 
-    public CollisionDetector(CourtModel model) {
+    public CollisionDetector(CourtModel model, CollisionHandler collisionHandler) {
         this.model = model;
+        this.collisionHandler = collisionHandler;
         collisionObservers = new ArrayList<>();
     }
     public void addCollisionObserver(CollisionObserver collisionObserver){
@@ -34,27 +36,21 @@ public class CollisionDetector {
    public void checkPaddleCollisions(BallModel ball){
         for (PaddleModel paddle : model.getPaddles()) {
             if (ball.collision(paddle)) {
-                for(CollisionObserver collisionObserver : collisionObservers){
-                    collisionObserver.onBallHitPaddle(ball, paddle);
-                }
+                collisionHandler.onBallHitPaddle(ball, paddle);
             }
         }
     }
     public void checkPowerBoxBallCollisions(BallModel ball) {
         for (PowerBoxBallModel powerBox : model.getPowerBoxesBall()) {
             if (ball.collision(powerBox)) {
-                for(CollisionObserver collisionObserver : collisionObservers){
-                    collisionObserver.onBallHitPowerBoxBall(powerBox,ball);
-                }
+                collisionHandler.onBallHitPowerBoxBall(powerBox, ball);
             }
         }
     }
     public void checkPowerBoxPaddleCollisions(BallModel ball) {
         for (PowerBoxPaddleModel powerBox : model.getPowerBoxesPaddle()) {
             if(ball.collision(powerBox)) {
-                for (CollisionObserver collisionObserver : collisionObservers) {
-                    collisionObserver.onBallHitPowerBoxPaddle(powerBox);
-                }
+                collisionHandler.onBallHitPowerBoxPaddle(powerBox);
             }
         }
     }

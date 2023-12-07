@@ -17,5 +17,6 @@ public class PowerBoxBallHitCommand extends Command {
     @Override
     public void execute() throws IOException, FontFormatException {
         powerBoxModel.applyPower(ballModel);
+
     }
 }

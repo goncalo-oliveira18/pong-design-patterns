@@ -11,13 +11,11 @@ import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
 public class CollisionHandler {
     private BallController ballController;
-    private PaddleController paddleController;
     private PowerBoxController powerBoxController;
     private ScoreBoardController scoreBoardController;
     private PlayController playController;
-    public CollisionHandler(BallController ballController, PaddleController paddleController, PowerBoxController powerBoxController, ScoreBoardController scoreBoardController, PlayController playController){
+    public CollisionHandler(BallController ballController, PowerBoxController powerBoxController, ScoreBoardController scoreBoardController, PlayController playController){
         this.ballController = ballController;
-        this.paddleController = paddleController;
         this.powerBoxController = powerBoxController;
         this.scoreBoardController = scoreBoardController;
         this.playController = playController;
@@ -35,14 +33,19 @@ public class CollisionHandler {
         Command commandBall = new InvertBallDirCommand(ball);
         Command commandPlay = new CreatePowerBoxCommand(playController);
         Command commandPaddle = new LastPaddleTouchCommand(powerBoxController, paddle);
+        ballController.addCommand(commandBall);
     }
 
     public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox, BallModel ball) {
         Command command = new PowerBoxBallHitCommand(powerBox, ball);
+        powerBoxController.addCommand(command);
+        powerBoxController.addPowerBoxBallRemoval(powerBox);
     }
 
     public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox, PaddleModel paddle) {
         Command command = new PowerBoxPaddleHitCommand(powerBox, paddle);
+        powerBoxController.addCommand(command);
+        powerBoxController.addPowerBoxPaddleRemoval(powerBox);
 
     }
 }

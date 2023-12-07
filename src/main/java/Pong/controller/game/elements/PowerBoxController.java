@@ -40,11 +40,9 @@ public class PowerBoxController extends ElementController implements CollisionOb
     @Override
     public void onBallHitLeftSide() {
     }
-
     @Override
     public void onBallHitRightSide() {
     }
-
     @Override
     public void onBallHitPaddle(BallModel ball, PaddleModel paddle) {
         lastPaddle = paddle;

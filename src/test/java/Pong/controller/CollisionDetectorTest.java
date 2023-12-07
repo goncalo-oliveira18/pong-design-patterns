@@ -68,5 +68,39 @@ class CollisionDetectorTest {
         verifyNoMoreInteractions(collisionHandler);
     }
 
+    @Test
+    void checkBallCollisions(){
+        when(model.getBalls()).thenReturn(Arrays.asList(ballCollision, ballNoCollision));
+        CollisionDetector collisionDetectorSpy = spy(collisionDetector);
+        doNothing().when(collisionDetectorSpy).checkPaddleCollisions(ballCollision);
+        doNothing().when(collisionDetectorSpy).checkPowerBoxBallCollisions(ballCollision);
+        doNothing().when(collisionDetectorSpy).checkPowerBoxPaddleCollisions(ballCollision);
+        doNothing().when(collisionDetectorSpy).checkPointOne(ballCollision);
+        doNothing().when(collisionDetectorSpy).checkPointTwo(ballCollision);
+
+        doNothing().when(collisionDetectorSpy).checkPaddleCollisions(ballNoCollision);
+        doNothing().when(collisionDetectorSpy).checkPowerBoxBallCollisions(ballNoCollision);
+        doNothing().when(collisionDetectorSpy).checkPowerBoxPaddleCollisions(ballNoCollision);
+        doNothing().when(collisionDetectorSpy).checkPointOne(ballNoCollision);
+        doNothing().when(collisionDetectorSpy).checkPointTwo(ballNoCollision);
+
+        collisionDetectorSpy.checkBallCollisions();
+        verify(collisionDetectorSpy, times(1)).checkBallCollisions();
+
+        verify(collisionDetectorSpy,times(1)).checkPaddleCollisions(ballCollision);
+        verify(collisionDetectorSpy,times(1)).checkPowerBoxBallCollisions(ballCollision);
+        verify(collisionDetectorSpy,times(1)).checkPowerBoxPaddleCollisions(ballCollision);
+        verify(collisionDetectorSpy,times(1)).checkPointOne(ballCollision);
+        verify(collisionDetectorSpy,times(1)).checkPointTwo(ballCollision);
+
+        verify(collisionDetectorSpy,times(1)).checkPaddleCollisions(ballNoCollision);
+        verify(collisionDetectorSpy,times(1)).checkPowerBoxBallCollisions(ballNoCollision);
+        verify(collisionDetectorSpy,times(1)).checkPowerBoxPaddleCollisions(ballNoCollision);
+        verify(collisionDetectorSpy,times(1)).checkPointOne(ballNoCollision);
+        verify(collisionDetectorSpy,times(1)).checkPointTwo(ballNoCollision);
+
+        verifyNoMoreInteractions(collisionDetectorSpy);
+    }
+
 
 }

@@ -6,9 +6,6 @@ import Pong.model.game.elements.PaddleModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
-import java.util.ArrayList;
-import java.util.List;
-
 
 public class CollisionDetector {
     private CourtModel model;
@@ -18,7 +15,7 @@ public class CollisionDetector {
         this.model = model;
         this.collisionHandler = collisionHandler;
     }
-    public void checkBallColisions() {
+    public void checkBallCollisions() {
         for (BallModel ball : model.getBalls()) {
             checkPaddleCollisions(ball);
             checkPowerBoxBallCollisions(ball);

@@ -63,13 +63,9 @@ public class PowerBoxBallCreatorTest {
             assert(powerBox.getPosition().getY() >= 5 && powerBox.getPosition().getY() <= CourtModel.getCourtHeight() - 5);
         }
         assertEquals(0,powerBoxBallList.size());
-
-
-
-
     }
     @Test
-    public void createPowerBoxModelSpeed() {
+    public void createPowerBoxModelSpeedTest() {
         class MyRandomStub extends MyRandom{
             @Override
             public int nextInt(int min, int max){
@@ -88,7 +84,7 @@ public class PowerBoxBallCreatorTest {
     }
 
     @Test
-    public void createPowerBoxModelReflection() {
+    public void createPowerBoxModelReflectionTest() {
         class MyRandomStub extends MyRandom{
             @Override
             public int nextInt(int min, int max){
@@ -106,7 +102,7 @@ public class PowerBoxBallCreatorTest {
         assert(powerBoxModel.getPowerStrategy() instanceof ReflectionPower);
     }
     @Test
-    public void createTeleportPower(){
+    public void createPowerBoxModelTeleportTest(){
 
         class MyRandomStub extends MyRandom{
             @Override

@@ -16,14 +16,12 @@ public class CourtView extends View<CourtModel> {
     public CourtView(CourtModel courtModel){super(courtModel);}
     @Override
     public void drawElements(GUI gui){
-       // System.out.println( model.getPaddles().size());
         drawElements(gui, model.getPaddles(), new PaddleView());
         drawElements(gui, model.getBalls(), new BallView());
         gui.drawCourt();
         drawElements(gui, model.getPowerBoxesBall(), new PowerBoxBallView());
         drawElements(gui, model.getPowerBoxesPaddle(), new PowerBoxPaddleView());
         gui.drawText(new Position(3, 65 ),"EXIT" , "#FFD700" );
-
     }
 
     private <T extends ElementModel> void drawElements(GUI gui, List<T> elements, ElementView<T> viewer) {

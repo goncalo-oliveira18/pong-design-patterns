@@ -3,6 +3,7 @@ package Pong.controller.game.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.KeyObserver;
+import Pong.controller.KeyObserverChar;
 import Pong.model.menu.MenuModel;
 import Pong.model.command.Command;
 import Pong.model.command.ReturnMenuCommand;
@@ -17,7 +18,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 
-public class PaddleController extends ElementController implements KeyObserver {
+public class PaddleController extends ElementController implements KeyObserverChar {
     private List<PaddleModel> paddleModelList;
     private boolean exit = false;
 

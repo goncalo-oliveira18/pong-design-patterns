@@ -28,16 +28,6 @@ public abstract class MenuController<T extends MenuModel> extends Controller<T> 
             throw new RuntimeException(e);
         }
     }
-
-    @Override
-    public void moveUpOne() {
-        //Do nothing
-    }
-
-    @Override
-    public void moveDownOne() {//Do nothing
-    }
-
     @Override
     public void moveUpTwo() {
         model.setPreviousOption();

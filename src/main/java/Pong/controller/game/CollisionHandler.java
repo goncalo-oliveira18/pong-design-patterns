@@ -25,17 +25,20 @@ public class CollisionHandler {
     public void onBallHitLeftSide() {
         Command command = new RightScoreCommand(scoreBoardController.getModel());
         scoreBoardController.addCommand(command);
+        playController.createControllers();
     }
 
     public void onBallHitRightSide() {
         Command command = new LeftScoreCommand(scoreBoardController.getModel());
         scoreBoardController.addCommand(command);
+        playController.createControllers();
     }
 
     public void onBallHitPaddle(BallModel ball, PaddleModel paddle) {
         Command commandBall = new InvertBallDirCommand(ball);
         Command commandPlay = new CreatePowerBoxCommand(playController);
         ballController.addCommand(commandBall);
+        powerBoxController.addCommand(commandPlay);
         lastTouched = paddle;
     }
 

@@ -60,18 +60,12 @@ public class CollisionDetector {
     public void checkPointOne(BallModel ball) {
         if (ball.getPosition().getX() <= 0) {
             collisionHandler.onBallHitLeftSide();
-            for(CollisionObserver collisionObserver : collisionObservers){
-                collisionObserver.onBallHitRightSide();
-            }
         }
     }
     public void checkPointTwo(BallModel ball) {
         if (ball.getPosition().getX() >= CourtModel.getCourtWidth() - ball.getWidth())
         {
             collisionHandler.onBallHitRightSide();
-            for(CollisionObserver collisionObserver : collisionObservers){
-                collisionObserver.onBallHitRightSide();
-            }
         }
     }
 }

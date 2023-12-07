@@ -8,31 +8,36 @@ import Pong.controller.game.elements.BallController;
 import Pong.controller.game.elements.ElementController;
 import Pong.controller.game.elements.PaddleController;
 import Pong.controller.game.elements.PowerBoxController;
+import Pong.model.command.Command;
 import Pong.model.game.PlayModel;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
+import java.awt.*;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayController extends Controller<PlayModel> implements CollisionObserver {
+public class PlayController extends Controller<PlayModel> implements CmdControlledInterface {
     private CourtController courtController;
     private ScoreBoardController scoreBoardController;
     List<ElementController> controllerList;
     private CollisionDetector collisionDetector;
     private CollisionHandler collisionHandler;
+    private List<Command> commandList;
     private GUI gui;
     public PlayController(PlayModel model, GUI gui) {
         super(model);
+        commandList = new ArrayList<>();
         controllerList = new ArrayList<>();
         scoreBoardController = createScoreBoardController();
         this.gui = gui;
         createControllers();
     }
 
-    private void createControllers(){
+    public void createControllers(){
         PaddleController paddleController = createPaddleController();
         PowerBoxController powerBoxController = createPowerBoxController();
         BallController ballController = createBallController();
@@ -45,8 +50,6 @@ public class PlayController extends Controller<PlayModel> implements CollisionOb
         collisionHandler = new CollisionHandler(ballController, powerBoxController, scoreBoardController, this);
         collisionDetector = new CollisionDetector(model.getCourtModel(), collisionHandler);
 
-        collisionDetector.getObservers().clear();
-        collisionDetector.addCollisionObserver(this);
         gui.getObservers().clear();
         gui.addObserver(paddleController);
     }
@@ -69,34 +72,31 @@ public class PlayController extends Controller<PlayModel> implements CollisionOb
     public ScoreBoardController getScoreBoardController(){return scoreBoardController;}
     @Override
     public void execute(Game game, GUI gui) {
+        executeCommands();
         collisionDetector.checkBallColisions();
         courtController.execute(game, gui);
         scoreBoardController.execute(game,gui);
     }
 
+
     @Override
-    public void onBallHitLeftSide() {
-        model.restartCourtModel();
-        createControllers();
+    public void executeCommands() {
+        System.out.println(commandList.size());
+        while(!commandList.isEmpty()){
+            System.out.println("removing...");
+            try {
+                commandList.get(0).execute();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            } catch (FontFormatException e) {
+                throw new RuntimeException(e);
+            }
+            commandList.remove(0);
+        }
     }
 
     @Override
-    public void onBallHitRightSide() {
-        model.restartCourtModel();
-        createControllers();
-    }
-
-    @Override
-    public void onBallHitPaddle(BallModel ball, PaddleModel paddle) {
-        courtController.createRandomElements();
-    }
-
-    @Override
-    public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox, BallModel ball) {
-    }
-
-    @Override
-    public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox) {
-
+    public void addCommand(Command command) {
+        commandList.add(command);
     }
 }

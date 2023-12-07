@@ -1,13 +1,7 @@
 package Pong.controller.menu;
 
 import Pong.Game;
-import Pong.controller.menu.InstructionController;
-import Pong.controller.menu.MainMenuController;
-import Pong.controller.menu.MenuController;
-import Pong.controller.menu.WinnerController;
-import Pong.model.command.Command;
-import Pong.model.command.InstructionsCommand;
-import Pong.model.command.PlayAgainCommand;
+import Pong.model.command.menu.InstructionsCommand;
 import Pong.model.menu.InstructionModel;
 import Pong.model.menu.MainMenuModel;
 import Pong.model.menu.WinnerModel;
@@ -54,7 +48,7 @@ import static org.mockito.Mockito.*;
             when(mainMenuModel.getCurrentOption()).thenReturn(1);
             mainMenuController.enterCase();
             verify(mainMenuModel,Mockito.times(1)).getOption(mainMenuModel.getCurrentOption());
-            assertTrue(mainMenuController.selectedCommand instanceof InstructionsCommand);
+            assertTrue(mainMenuController.selectedMenuCommand instanceof InstructionsCommand);
         }
 
 

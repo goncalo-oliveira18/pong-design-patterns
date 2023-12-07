@@ -2,7 +2,7 @@ package Pong.model.command;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.menu.InstructionModel;
+import Pong.model.command.menu.InstructionsCommand;
 import Pong.state.menu.InstructionState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

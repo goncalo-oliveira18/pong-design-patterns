@@ -1,11 +1,10 @@
 package Pong.model.menu;
 
 import Pong.Game;
-import Pong.model.command.Command;
-import Pong.model.command.ExitCommand;
-import Pong.model.command.InstructionsCommand;
-import Pong.model.command.StartCommand;
-import Pong.model.menu.MainMenuModel;
+import Pong.model.command.menu.MenuCommand;
+import Pong.model.command.menu.ExitCommand;
+import Pong.model.command.menu.InstructionsCommand;
+import Pong.model.command.menu.StartCommand;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -45,7 +44,7 @@ public class MenuModelTest {
     }
     @Test
     public void getOptionTest(){
-        Command option = menuModel.getOption(0);
+        MenuCommand option = menuModel.getOption(0);
         assertEquals("Start",option.getText());
         assertTrue(option instanceof StartCommand);
         option = menuModel.getOption(1);

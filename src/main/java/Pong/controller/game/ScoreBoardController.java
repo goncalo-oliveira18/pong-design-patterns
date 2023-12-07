@@ -6,9 +6,8 @@ import Pong.controller.Controller;
 import Pong.model.game.ScoreBoardModel;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
-import Pong.model.menu.WinnerModel;
-import Pong.model.command.Command;
-import Pong.model.command.WinnerCommand;
+import Pong.model.command.menu.MenuCommand;
+import Pong.model.command.menu.WinnerCommand;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
@@ -24,7 +23,7 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
     public void execute(Game game, GUI gui) {
         if (model.getScore1()== Game.ENDING_RESULT || model.getScore2() == Game.ENDING_RESULT) {
             int winner = model.getScore1() == Game.ENDING_RESULT ? 1 : 2;
-            Command winnerCommand = new WinnerCommand(game, winner);
+            MenuCommand winnerCommand = new WinnerCommand(game, winner);
             try {
                 winnerCommand.execute();
             } catch (IOException e) {

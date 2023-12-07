@@ -1,4 +1,4 @@
-package Pong.model.command;
+package Pong.model.command.menu;
 
 import Pong.Game;
 import Pong.model.menu.InstructionModel;
@@ -7,7 +7,7 @@ import Pong.state.menu.InstructionState;
 import java.awt.*;
 import java.io.IOException;
 
-public class InstructionsCommand extends Command{
+public class InstructionsCommand extends MenuCommand {
     private Game game;
     public InstructionsCommand(Game game) {
         this.game = game;

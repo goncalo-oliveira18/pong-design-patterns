@@ -1,11 +1,11 @@
-package Pong.model.command;
+package Pong.model.command.menu;
 
 import Pong.Game;
 
 import java.awt.*;
 import java.io.IOException;
 
-public class ExitCommand extends Command{
+public class ExitCommand extends MenuCommand {
     private Game game;
     public ExitCommand(Game game) {
         this.game = game;

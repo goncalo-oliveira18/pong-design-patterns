@@ -1,4 +1,4 @@
-package Pong.model.command;
+package Pong.model.command.menu;
 
 import Pong.Game;
 import Pong.model.creator.factory.PlayFactory;
@@ -7,7 +7,7 @@ import Pong.state.game.GameState;
 import java.awt.*;
 import java.io.IOException;
 
-public class StartCommand extends Command{
+public class StartCommand extends MenuCommand {
     private Game game;
 
     public StartCommand(Game game) {

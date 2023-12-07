@@ -1,4 +1,4 @@
-package Pong.model.command;
+package Pong.model.command.menu;
 
 import Pong.Game;
 import Pong.model.menu.WinnerModel;
@@ -7,7 +7,7 @@ import Pong.state.menu.WinnerState;
 import java.awt.*;
 import java.io.IOException;
 
-public class WinnerCommand extends Command{
+public class WinnerCommand extends MenuCommand {
     private Game game;
     private int winner;
     public WinnerCommand(Game game, int winner) {

@@ -1,13 +1,11 @@
 package Pong.model.menu;
 
 import Pong.Game;
-import Pong.model.menu.MenuModel;
-import Pong.model.command.ExitCommand;
-import Pong.model.command.InstructionsCommand;
-import Pong.model.command.StartCommand;
+import Pong.model.command.menu.ExitCommand;
+import Pong.model.command.menu.InstructionsCommand;
+import Pong.model.command.menu.StartCommand;
 
 import java.util.Arrays;
-import java.util.List;
 
 public class MainMenuModel extends MenuModel {
     public MainMenuModel(Game game){

@@ -2,7 +2,7 @@ package Pong.model.command;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.state.menu.InstructionState;
+import Pong.model.command.menu.ReturnMenuCommand;
 import Pong.state.menu.MenuState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,7 +13,6 @@ import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 
 public class ReturnMenuCommandTest {

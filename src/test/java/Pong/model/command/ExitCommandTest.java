@@ -1,7 +1,7 @@
 package Pong.model.command;
 
 import Pong.Game;
-import Pong.model.menu.InstructionModel;
+import Pong.model.command.menu.ExitCommand;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

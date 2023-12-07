@@ -1,13 +1,8 @@
 package Pong.model.command;
 
-import Pong.Game;
-import Pong.model.menu.InstructionModel;
+import Pong.model.command.menu.NullCommand;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-
-import java.awt.*;
-import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;

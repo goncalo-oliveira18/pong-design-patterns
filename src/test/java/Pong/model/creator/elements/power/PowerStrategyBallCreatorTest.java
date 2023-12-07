@@ -1,7 +1,5 @@
 package Pong.model.creator.elements.power;
 
-import Pong.model.creator.elements.power.PowerStrategyBallCreator;
-import Pong.model.creator.elements.power.PowerStrategyPaddleCreator;
 import Pong.model.game.elements.power.PowerStrategy;
 import Pong.model.game.elements.power.ReflectionPower;
 import Pong.model.game.elements.power.SpeedPower;
@@ -11,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.times;
 
-public class PowerStrategyCreatorTest {
+public class PowerStrategyBallCreatorTest {
     private PowerStrategyBallCreator creator1;
     private PowerStrategyPaddleCreator creator2;
     @BeforeEach

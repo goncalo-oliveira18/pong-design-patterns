@@ -67,6 +67,7 @@ public class PlayController extends Controller<PlayModel> implements CollisionOb
     private PowerBoxController createPowerBoxController(){
         return new PowerBoxController(model.getCourtModel(), model.getCourtModel().getPowerBoxesBall(), model.getCourtModel().getPowerBoxesPaddle());
     }
+    public CourtController getCourtController(){return courtController;}
     @Override
     public void execute(Game game, GUI gui) {
         collisionDetector.checkBallColisions();

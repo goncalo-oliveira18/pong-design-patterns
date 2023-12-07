@@ -1,11 +1,9 @@
 package Pong.controller;
 
-import Pong.controller.game.CollisionObserver;
 import Pong.model.game.CourtModel;
 import Pong.controller.game.CollisionDetector;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
-import Pong.model.game.elements.Position;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 import org.junit.jupiter.api.BeforeEach;

@@ -2,7 +2,6 @@ package Pong.controller.game.elements;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.controller.game.CollisionObserver;
 import Pong.model.command.Command;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.BallModel;

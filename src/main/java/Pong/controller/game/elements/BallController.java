@@ -2,18 +2,11 @@ package Pong.controller.game.elements;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.controller.game.CollisionObserver;
 import Pong.model.command.Command;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.Position;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
-import Pong.model.game.elements.power.PowerBoxBallModel;
-import Pong.model.game.elements.power.PowerBoxPaddleModel;
-
-import java.awt.*;
-import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class BallController extends CmdControlledElement{
@@ -46,16 +39,14 @@ public class BallController extends CmdControlledElement{
             }
         }
     }
-    public void addCommand(Command command){
-        commandList.add(command);}
-    private void handleCollisionWithPaddle(BallModel ball, PaddleModel paddle) {
+    public void handleCollisionWithPaddle(BallModel ball, PaddleModel paddle) {
         int penetrationDepth = calculatePenetrationDepth(ball, paddle);
         if (penetrationDepth >= 0) {
             ball.setPosition(new Position(ball.getPosition().getX() - ball.getXDirection() * penetrationDepth, ball.getPosition().getY()));
         }
     }
 
-    private int calculatePenetrationDepth(BallModel ball, PaddleModel paddle) {
+    protected int calculatePenetrationDepth(BallModel ball, PaddleModel paddle) {
         int ballRight = ball.getPosition().getX() + CourtModel.getBallDiameter();
         int ballBottom =  ball.getPosition().getY() + CourtModel.getBallDiameter();
         int paddleRight = paddle.getPosition().getX() + paddle.getWidth();

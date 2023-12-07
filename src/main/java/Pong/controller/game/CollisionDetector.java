@@ -13,17 +13,11 @@ import java.util.List;
 public class CollisionDetector {
     private CourtModel model;
     private CollisionHandler collisionHandler;
-    List<CollisionObserver> collisionObservers;
 
     public CollisionDetector(CourtModel model, CollisionHandler collisionHandler) {
         this.model = model;
         this.collisionHandler = collisionHandler;
-        collisionObservers = new ArrayList<>();
     }
-    public void addCollisionObserver(CollisionObserver collisionObserver){
-        collisionObservers.add(collisionObserver);
-    }
-    public List<CollisionObserver> getObservers(){return collisionObservers;}
     public void checkBallColisions() {
         for (BallModel ball : model.getBalls()) {
             checkPaddleCollisions(ball);
@@ -37,9 +31,6 @@ public class CollisionDetector {
         for (PaddleModel paddle : model.getPaddles()) {
             if (ball.collision(paddle)) {
                 collisionHandler.onBallHitPaddle(ball, paddle);
-                for(CollisionObserver collisionObserver : collisionObservers){
-                    collisionObserver.onBallHitPaddle(ball, paddle);
-                }
             }
         }
     }

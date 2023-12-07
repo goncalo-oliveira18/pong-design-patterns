@@ -1,7 +1,6 @@
 package Pong.controller;
 
 import Pong.controller.game.CollisionDetector;
-import Pong.controller.game.CollisionObserver;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.Position;

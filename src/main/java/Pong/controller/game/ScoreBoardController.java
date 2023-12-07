@@ -17,11 +17,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ScoreBoardController extends Controller<ScoreBoardModel> implements CmdControlledInterface{
-    protected List<Command> commandList;
+public class ScoreBoardController extends CmdControlled<ScoreBoardModel>{
     public ScoreBoardController(ScoreBoardModel scoreBoard) {
         super(scoreBoard);
-        commandList = new ArrayList<>();
     }
 
     @Override
@@ -36,29 +34,5 @@ public class ScoreBoardController extends Controller<ScoreBoardModel> implements
             } catch (FontFormatException e) {
             }
         }
-    }
-
-
-
-    @Override
-    public void executeCommands() {
-        System.out.println(commandList.size());
-        while(!commandList.isEmpty()){
-            System.out.println("removing...");
-            try {
-                commandList.get(0).execute();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            } catch (FontFormatException e) {
-                throw new RuntimeException(e);
-            }
-            commandList.remove(0);
-        }
-    }
-
-    @Override
-    public void addCommand(Command command) {
-        commandList.add(command);
-      //  System.out.println(commandList.size());
     }
 }

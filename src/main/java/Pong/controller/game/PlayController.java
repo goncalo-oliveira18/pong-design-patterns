@@ -20,17 +20,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayController extends Controller<PlayModel> implements CmdControlledInterface {
+public class PlayController extends CmdControlled<PlayModel>{
     private CourtController courtController;
     private ScoreBoardController scoreBoardController;
     List<ElementController> controllerList;
     private CollisionDetector collisionDetector;
     private CollisionHandler collisionHandler;
-    private List<Command> commandList;
     private GUI gui;
     public PlayController(PlayModel model, GUI gui) {
         super(model);
-        commandList = new ArrayList<>();
         controllerList = new ArrayList<>();
         scoreBoardController = createScoreBoardController();
         this.gui = gui;
@@ -73,30 +71,12 @@ public class PlayController extends Controller<PlayModel> implements CmdControll
     @Override
     public void execute(Game game, GUI gui) {
         executeCommands();
+        if(model.getRestartedFlag()){
+            createControllers();
+            model.setRestartedFlagFalse();
+        }
         collisionDetector.checkBallColisions();
         courtController.execute(game, gui);
         scoreBoardController.execute(game,gui);
-    }
-
-
-    @Override
-    public void executeCommands() {
-        System.out.println(commandList.size());
-        while(!commandList.isEmpty()){
-            System.out.println("removing...");
-            try {
-                commandList.get(0).execute();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            } catch (FontFormatException e) {
-                throw new RuntimeException(e);
-            }
-            commandList.remove(0);
-        }
-    }
-
-    @Override
-    public void addCommand(Command command) {
-        commandList.add(command);
     }
 }

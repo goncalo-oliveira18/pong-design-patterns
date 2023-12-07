@@ -23,15 +23,17 @@ public class CollisionHandler {
     }
 
     public void onBallHitLeftSide() {
-        Command command = new RightScoreCommand(scoreBoardController.getModel());
-        scoreBoardController.addCommand(command);
-        playController.createControllers();
+        Command commandScore = new RightScoreCommand(scoreBoardController.getModel());
+        Command commandPlay = new RestartCourtCommand(playController.getModel());
+        scoreBoardController.addCommand(commandScore);
+        playController.addCommand(commandPlay);
     }
 
     public void onBallHitRightSide() {
-        Command command = new LeftScoreCommand(scoreBoardController.getModel());
-        scoreBoardController.addCommand(command);
-        playController.createControllers();
+        Command commandScore = new LeftScoreCommand(scoreBoardController.getModel());
+        Command commandPlay = new RestartCourtCommand(playController.getModel());
+        scoreBoardController.addCommand(commandScore);
+        playController.addCommand(commandPlay);
     }
 
     public void onBallHitPaddle(BallModel ball, PaddleModel paddle) {
@@ -40,6 +42,7 @@ public class CollisionHandler {
         ballController.addCommand(commandBall);
         powerBoxController.addCommand(commandPlay);
         lastTouched = paddle;
+        ballController.handleCollisionWithPaddle(ball, paddle);
     }
 
     public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox, BallModel ball) {

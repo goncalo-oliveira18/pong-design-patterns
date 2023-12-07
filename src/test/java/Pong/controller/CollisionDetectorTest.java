@@ -1,5 +1,6 @@
 package Pong.controller;
 
+import Pong.controller.game.CollisionHandler;
 import Pong.model.game.CourtModel;
 import Pong.controller.game.CollisionDetector;
 import Pong.model.game.elements.BallModel;
@@ -19,22 +20,15 @@ class CollisionDetectorTest {
     private BallModel ballCollision;
     private BallModel ballNoCollision;
     private CourtModel model;
-    private CollisionObserver one;
-    private CollisionObserver two;
-    private CollisionObserver three;
+    private CollisionHandler collisionHandler;
 
     @BeforeEach
     void setUp(){
         model = mock(CourtModel.class);
-        collisionDetector = new CollisionDetector(model);
+        collisionHandler = mock(CollisionHandler.class);
+        collisionDetector = new CollisionDetector(model, collisionHandler);
         ballCollision = mock(BallModel.class);
         ballNoCollision = mock(BallModel.class);
-        one = mock(CollisionObserver.class);
-        two = mock(CollisionObserver.class);
-        three = mock(CollisionObserver.class);
-        collisionDetector.addCollisionObserver(one);
-        collisionDetector.addCollisionObserver(two);
-        collisionDetector.addCollisionObserver(three);
 
     }
     @Test
@@ -44,30 +38,23 @@ class CollisionDetectorTest {
         when(ballCollision.collision(paddle)).thenReturn(true);
         when(ballNoCollision.collision(paddle)).thenReturn(false);
         collisionDetector.checkPaddleCollisions(ballCollision);
-        verify(one, times(1)).onBallHitPaddle(ballCollision, paddle);
-        verify(two, times(1)).onBallHitPaddle(ballCollision, paddle);
-        verify(three, times(1)).onBallHitPaddle(ballCollision, paddle);
+        verify(collisionHandler, times(1)).onBallHitPaddle(ballCollision, paddle);
         collisionDetector.checkPaddleCollisions(ballNoCollision);
-        verify(one, times(0)).onBallHitPaddle(ballNoCollision, paddle);
-        verify(two, times(0)).onBallHitPaddle(ballNoCollision, paddle);
-        verify(three, times(0)).onBallHitPaddle(ballNoCollision, paddle);
+        verifyNoMoreInteractions(collisionHandler);
     }
 
     @Test
     void checkPowerBoxBallCollisionsTest(){
+
         PowerBoxBallModel powerBox = mock(PowerBoxBallModel.class);
         when(model.getPowerBoxesBall()).thenReturn(Arrays.asList(powerBox));
         when(ballCollision.collision(powerBox)).thenReturn(true);
         when(ballNoCollision.collision(powerBox)).thenReturn(false);
         collisionDetector.checkPowerBoxBallCollisions(ballCollision);
-        verify(one, times(1)).onBallHitPowerBoxBall(powerBox, ballCollision);
-        verify(two, times(1)).onBallHitPowerBoxBall(powerBox, ballCollision);
-        verify(three, times(1)).onBallHitPowerBoxBall(powerBox, ballCollision);
-        reset(one, two, three);
+        verify(collisionHandler, times(1)).onBallHitPowerBoxBall(powerBox, ballCollision);
         collisionDetector.checkPowerBoxBallCollisions(ballNoCollision);
-        verify(one, times(0)).onBallHitPowerBoxBall(any(), any());
-        verify(two, times(0)).onBallHitPowerBoxBall(any(), any());
-        verify(three, times(0)).onBallHitPowerBoxBall(any(), any());
+        verifyNoMoreInteractions(collisionHandler);
+
     }
     @Test
     void checkPowerBoxPaddleCollisionsTest(){
@@ -76,14 +63,30 @@ class CollisionDetectorTest {
         when(ballCollision.collision(powerBox)).thenReturn(true);
         when(ballNoCollision.collision(powerBox)).thenReturn(false);
         collisionDetector.checkPowerBoxPaddleCollisions(ballCollision);
-        verify(one, times(1)).onBallHitPowerBoxPaddle(powerBox);
-        verify(two, times(1)).onBallHitPowerBoxPaddle(powerBox);
-        verify(three, times(1)).onBallHitPowerBoxPaddle(powerBox);
-        reset(one, two, three);
+        verify(collisionHandler, times(1)).onBallHitPowerBoxPaddle(powerBox);
         collisionDetector.checkPowerBoxBallCollisions(ballNoCollision);
-        verify(one, times(0)).onBallHitPowerBoxPaddle(any());
-        verify(two, times(0)).onBallHitPowerBoxPaddle(any());
-        verify(three, times(0)).onBallHitPowerBoxPaddle(any());
+        verifyNoMoreInteractions(collisionHandler);
+    }
+
+    @Test
+    void checkPointOne(){
+        when(ballCollision.getXDirection()).thenReturn(0);
+        collisionDetector.checkPointOne(ballCollision);
+        verify(collisionHandler, times(1)).onBallHitRightSide();
+
+        when(ballNoCollision.getXDirection()).thenReturn(5);
+        collisionDetector.checkPointOne(ballCollision);
+        verify(collisionHandler, times(0)).onBallHitRightSide();
+
+        when(ballCollision.getXDirection()).thenReturn(-1);
+        collisionDetector.checkPointOne(ballCollision);
+        verify(collisionHandler, times(1)).onBallHitRightSide();
+
+        when(ballNoCollision.getXDirection()).thenReturn(1);
+        collisionDetector.checkPointOne(ballCollision);
+        verify(collisionHandler, times(0)).onBallHitRightSide();
+
+        verifyNoMoreInteractions(collisionHandler, ballCollision, ballNoCollision);
     }
 
 }

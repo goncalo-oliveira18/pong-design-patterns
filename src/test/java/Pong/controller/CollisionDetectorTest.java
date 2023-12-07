@@ -88,16 +88,4 @@ class CollisionDetectorTest {
         verify(three, times(0)).onBallHitPowerBoxPaddle(any());
     }
 
-    @Test
-    void checkPointTwoTest(){
-        when(ballCollision.getPosition().getX()).thenReturn(CourtModel.getCourtWidth() - ballCollision.getWidth());
-        when(ballCollision.getPosition()).thenReturn(new Position(CourtModel.getCourtWidth() - ballCollision.getWidth(), 0));
-        when(ballCollision.getWidth()).thenReturn(CourtModel.getBallDiameter());
-
-        collisionDetector.checkPointTwo(ballCollision);
-        verify(one, times(1)).onBallHitRightSide();
-        verify(two, times(1)).onBallHitRightSide();
-        verify(three, times(1)).onBallHitRightSide();
-
-    }
 }

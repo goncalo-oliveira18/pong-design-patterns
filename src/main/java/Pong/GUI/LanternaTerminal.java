@@ -47,7 +47,7 @@ public class LanternaTerminal {
         return terminal;
     }
 
-    private AWTTerminalFontConfiguration loadFont(int fontsize) throws FontFormatException, IOException {
+    protected AWTTerminalFontConfiguration loadFont(int fontsize) throws FontFormatException, IOException {
         File fontFile = new File("src/main/resources/PongFont.ttf");
         Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
 

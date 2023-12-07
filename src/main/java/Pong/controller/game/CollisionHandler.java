@@ -14,6 +14,7 @@ public class CollisionHandler {
     private PowerBoxController powerBoxController;
     private ScoreBoardController scoreBoardController;
     private PlayController playController;
+    private PaddleModel lastTouched;
     public CollisionHandler(BallController ballController, PowerBoxController powerBoxController, ScoreBoardController scoreBoardController, PlayController playController){
         this.ballController = ballController;
         this.powerBoxController = powerBoxController;
@@ -23,17 +24,19 @@ public class CollisionHandler {
 
     public void onBallHitLeftSide() {
         Command command = new RightScoreCommand(scoreBoardController.getModel());
+        scoreBoardController.addCommand(command);
     }
 
     public void onBallHitRightSide() {
         Command command = new LeftScoreCommand(scoreBoardController.getModel());
+        scoreBoardController.addCommand(command);
     }
 
     public void onBallHitPaddle(BallModel ball, PaddleModel paddle) {
         Command commandBall = new InvertBallDirCommand(ball);
         Command commandPlay = new CreatePowerBoxCommand(playController);
-        Command commandPaddle = new LastPaddleTouchCommand(powerBoxController, paddle);
         ballController.addCommand(commandBall);
+        lastTouched = paddle;
     }
 
     public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox, BallModel ball) {
@@ -42,8 +45,8 @@ public class CollisionHandler {
         powerBoxController.addPowerBoxBallRemoval(powerBox);
     }
 
-    public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox, PaddleModel paddle) {
-        Command command = new PowerBoxPaddleHitCommand(powerBox, paddle);
+    public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox) {
+        Command command = new PowerBoxPaddleHitCommand(powerBox, lastTouched);
         powerBoxController.addCommand(command);
         powerBoxController.addPowerBoxPaddleRemoval(powerBox);
 

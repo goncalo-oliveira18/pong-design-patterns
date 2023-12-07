@@ -12,9 +12,10 @@ import java.io.IOException;
 public class PowerBoxPaddleHitCommand extends Command {
     private PowerBoxPaddleModel powerBoxModel;
     private PaddleModel paddleModel;
-    public PowerBoxPaddleHitCommand(PowerBoxPaddleModel powerBoxModel){
+    public PowerBoxPaddleHitCommand(PowerBoxPaddleModel powerBoxModel, PaddleModel paddleModel){
         this.powerBoxModel = powerBoxModel;
-        
+        this.paddleModel = paddleModel;
+
     }
     @Override
     public void execute() throws IOException, FontFormatException {

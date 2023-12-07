@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PowerBoxController extends CmdControlledElement implements CollisionObserver {
+public class PowerBoxController extends CmdControlledElement{
     private List<PowerBoxBallModel> powerBoxBallList;
     private List<PowerBoxPaddleModel> powerBoxPaddleList;
     private List<PowerBoxBallModel> powerBoxesBallToRemove;
@@ -56,27 +56,4 @@ public class PowerBoxController extends CmdControlledElement implements Collisio
     }
 
     public void setLastPaddle(PaddleModel lastPaddle){this.lastPaddle = lastPaddle;}
-    @Override
-    public void onBallHitLeftSide() {
-    }
-    @Override
-    public void onBallHitRightSide() {
-    }
-    @Override
-    public void onBallHitPaddle(BallModel ball, PaddleModel paddle) {
-        lastPaddle = paddle;
-    }
-
-    @Override
-    public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox, BallModel ball) {
-        powerBox.applyPower(ball);
-        powerBoxesBallToRemove.add(powerBox);
-    }
-
-    @Override
-    public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox) {
-        powerBox.applyPower(lastPaddle);
-        powerBoxesPaddleToRemove.add(powerBox);
-    }
-
 }

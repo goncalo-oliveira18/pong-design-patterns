@@ -37,6 +37,9 @@ public class CollisionDetector {
         for (PaddleModel paddle : model.getPaddles()) {
             if (ball.collision(paddle)) {
                 collisionHandler.onBallHitPaddle(ball, paddle);
+                for(CollisionObserver collisionObserver : collisionObservers){
+                    collisionObserver.onBallHitPaddle(ball, paddle);
+                }
             }
         }
     }
@@ -56,14 +59,16 @@ public class CollisionDetector {
     }
     public void checkPointOne(BallModel ball) {
         if (ball.getPosition().getX() <= 0) {
+            collisionHandler.onBallHitLeftSide();
             for(CollisionObserver collisionObserver : collisionObservers){
-                collisionObserver.onBallHitLeftSide();
+                collisionObserver.onBallHitRightSide();
             }
         }
     }
     public void checkPointTwo(BallModel ball) {
         if (ball.getPosition().getX() >= CourtModel.getCourtWidth() - ball.getWidth())
         {
+            collisionHandler.onBallHitRightSide();
             for(CollisionObserver collisionObserver : collisionObservers){
                 collisionObserver.onBallHitRightSide();
             }

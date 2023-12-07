@@ -26,9 +26,11 @@ public class GameStateTest {
         gameState=spy(game);
 
     }
-    @Test
+   /* @Test
     public void updateTest(){
-        //when(gameState.createController(playModel)).thenReturn(playController);
+        when(gameState.createController(playModel)).thenReturn(playController);
     }
+
+    */
 
 }

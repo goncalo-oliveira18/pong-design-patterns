@@ -1,7 +1,9 @@
 package Pong.GUI;
 
 import Pong.controller.KeyObserver;
+import Pong.model.game.CourtModel;
 import Pong.model.game.elements.PaddleModel;
+import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TextColor;
@@ -77,24 +79,166 @@ public class LanternaGUITest {
     }
 
     @Test
-    public void testDrawPaddle() {
+    public void testDrawPaddleNoInversion() {
         TextGraphics textGraphics = mock(TextGraphics.class);
         Position position = new Position(5, 10);
-        TextColor color = TextColor.ANSI.BLUE;
+        TextColor backColor = TextColor.ANSI.BLUE;
+        TextColor FrontColor = TextColor.ANSI.BLACK;
         when(screen.newTextGraphics()).thenReturn(textGraphics);
         PaddleModel paddleModel = mock(PaddleModel.class);
         when(paddleModel.getWidth()).thenReturn(8);
         when(paddleModel.getHeight()).thenReturn(2);
-        when(paddleModel.getColor()).thenReturn(color);
+        when(paddleModel.getColor()).thenReturn(backColor);
         when(paddleModel.getPosition()).thenReturn(position);
+        when(paddleModel.getInversion()).thenReturn(false);
 
         gui.drawPaddle(paddleModel);
 
         verify(screen, times(1)).newTextGraphics();
-        verify(textGraphics, times(1)).setBackgroundColor(color);
+        verify(textGraphics, times(1)).setBackgroundColor(backColor);
+        verify(textGraphics, times(1)).setForegroundColor(FrontColor);
         TerminalPosition expectedTopLeftCorner = new TerminalPosition(position.getX(), position.getY());
         TerminalSize expectedPaddleSize = new TerminalSize(8, 2);
         verify(textGraphics).fillRectangle(expectedTopLeftCorner, expectedPaddleSize, ' ');
+
+        verifyNoMoreInteractions(textGraphics);
+        verifyNoMoreInteractions(screen);
     }
+
+    @Test
+    public void testDrawPaddleInversion() {
+        TextGraphics textGraphics = mock(TextGraphics.class);
+        Position position = new Position(7, 15);
+        TextColor backColor = TextColor.ANSI.RED;
+        TextColor FrontColor = TextColor.ANSI.BLACK;
+        when(screen.newTextGraphics()).thenReturn(textGraphics);
+        PaddleModel paddleModel = mock(PaddleModel.class);
+        when(paddleModel.getWidth()).thenReturn(5);
+        when(paddleModel.getHeight()).thenReturn(4);
+        when(paddleModel.getColor()).thenReturn(backColor);
+        when(paddleModel.getPosition()).thenReturn(position);
+        when(paddleModel.getInversion()).thenReturn(true);
+
+        gui.drawPaddle(paddleModel);
+
+        verify(screen, times(1)).newTextGraphics();
+        verify(textGraphics, times(1)).setBackgroundColor(backColor);
+        verify(textGraphics, times(1)).setForegroundColor(FrontColor);
+        TerminalPosition expectedTopLeftCorner = new TerminalPosition(position.getX(), position.getY());
+        TerminalSize expectedPaddleSize = new TerminalSize(5, 4);
+        verify(textGraphics).fillRectangle(expectedTopLeftCorner, expectedPaddleSize, ' ');
+        verify(textGraphics).fillRectangle(expectedTopLeftCorner, expectedPaddleSize, '!');
+
+        verifyNoMoreInteractions(textGraphics);
+        verifyNoMoreInteractions(screen);
+    }
+
+    @Test
+    public void testDrawPowerBox() {
+        TextGraphics textGraphics = mock(TextGraphics.class);
+        Position position = mock(Position.class);
+        when(position.getX()).thenReturn(5);
+        when(position.getY()).thenReturn(8);
+        TextColor color = TextColor.ANSI.YELLOW;
+        when(screen.newTextGraphics()).thenReturn(textGraphics);
+
+        gui.drawPowerBox(position, color);
+
+        verify(screen, times(1)).newTextGraphics();
+        verify(textGraphics, times(1)).setForegroundColor(color);
+
+        TerminalPosition baseTerminalPosition = new TerminalPosition(position.getX(), position.getY());
+        verify(textGraphics).setCharacter(baseTerminalPosition, '{');
+
+        TerminalPosition terminalPosition = new TerminalPosition(1, 0).plus(baseTerminalPosition);
+        verify(textGraphics).setCharacter(terminalPosition, '-');
+        terminalPosition = new TerminalPosition(2, 0).plus(baseTerminalPosition);
+        verify(textGraphics).setCharacter(terminalPosition, '}');
+        terminalPosition = new TerminalPosition(0, 1).plus(baseTerminalPosition);
+        verify(textGraphics).setCharacter(terminalPosition, '@');
+        terminalPosition = new TerminalPosition(0, 2).plus(baseTerminalPosition);
+        verify(textGraphics).setCharacter(terminalPosition, '[');
+
+        terminalPosition = new TerminalPosition(1, 2).plus(baseTerminalPosition);
+        verify(textGraphics).setCharacter(terminalPosition, '_');
+        terminalPosition = new TerminalPosition(2, 1).plus(baseTerminalPosition);
+        verify(textGraphics).setCharacter(terminalPosition, '^');
+        terminalPosition = new TerminalPosition(2, 2).plus(baseTerminalPosition);
+        verify(textGraphics).setCharacter(terminalPosition, ']');
+
+        verify(textGraphics, times(1)).setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
+        terminalPosition = new TerminalPosition(1, 1).plus(baseTerminalPosition);
+        verify(textGraphics).setCharacter(terminalPosition, '?');
+
+        verifyNoMoreInteractions(textGraphics);
+        verifyNoMoreInteractions(screen);
+
+    }
+
+    @Test
+    public void testDrawText() {
+        TextGraphics textGraphics = mock(TextGraphics.class);
+        Position position = mock(Position.class);
+        when(position.getX()).thenReturn(5);
+        when(position.getX()).thenReturn(10);
+        String text = " ";
+        String color = "#FFFFFF";
+        when(screen.newTextGraphics()).thenReturn(textGraphics);
+        gui.drawText(position, text, color);
+
+        verify(screen, times(1)).newTextGraphics();
+        verify(textGraphics, times(1)).setForegroundColor(TextColor.Factory.fromString(color));
+        verify(textGraphics, times(1)).putString(position.getX(), position.getY(), text);
+
+        verifyNoMoreInteractions(textGraphics, screen);
+    }
+
+    @Test
+    public void testDrawCourt() {
+        TextGraphics textGraphics = mock(TextGraphics.class);
+        TextColor color = TextColor.ANSI.WHITE;
+        when(screen.newTextGraphics()).thenReturn(textGraphics);
+        gui.drawCourt();
+
+        verify(screen, times(1)).newTextGraphics();
+        verify(textGraphics, times(1)).setForegroundColor(color);
+        verify(textGraphics, times(CourtModel.getCourtHeight())).setCharacter(any(TerminalPosition.class), eq('|'));
+
+        verifyNoMoreInteractions(textGraphics, screen);
+    }
+
+    @Test
+    public void testDrawScoreBoard() {
+        TextGraphics textGraphics = mock(TextGraphics.class);
+        TextColor color = TextColor.ANSI.WHITE;
+        when(screen.newTextGraphics()).thenReturn(textGraphics);
+        gui.drawScoreBoard(4, 0);
+
+        verify(screen, times(1)).newTextGraphics();
+        verify(textGraphics, times(1)).setForegroundColor(color);
+        verify(textGraphics, times(1)).putString((CourtModel.getCourtWidth()/2)-7,2, 4 / 10 +String.valueOf(4%10));
+        verify(textGraphics, times(1)).putString((CourtModel.getCourtWidth()/2)+5,2, 0 +String.valueOf(0%10));
+
+        verifyNoMoreInteractions(textGraphics, screen);
+    }
+
+    @Test
+    public void testDrawBall() {
+        TextGraphics textGraphics = mock(TextGraphics.class);
+        when(screen.newTextGraphics()).thenReturn(textGraphics);
+        String color = "#FFFFFF";
+        Position position = mock(Position.class);
+        when(position.getX()).thenReturn(2);
+        when(position.getX()).thenReturn(3);
+        TerminalPosition baseTerminalPosition = new TerminalPosition(position.getX(), position.getY());
+        gui.drawBall(position);
+
+        verify(screen, times(1)).newTextGraphics();
+        verify(textGraphics, times(1)).setForegroundColor(TextColor.Factory.fromString(color));
+        verify(textGraphics, times(1)).setCharacter(baseTerminalPosition, '`');
+        verify(textGraphics, times(1)).enableModifiers(SGR.BOLD);
+        verifyNoMoreInteractions(textGraphics, screen);
+    }
+
 
 }

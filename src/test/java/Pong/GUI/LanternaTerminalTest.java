@@ -58,7 +58,7 @@ class LanternaTerminalTest {
 
         fontConfig = lanternaTerminal.loadFont(1);
         assertEquals(fontConfig.getFontHeight(), 1);
-        
+
     }
 
 }

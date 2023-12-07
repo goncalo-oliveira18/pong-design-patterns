@@ -8,6 +8,6 @@ public class PowerBoxPaddleView implements ElementView<PowerBoxPaddleModel>{
 
     @Override
     public void draw(PowerBoxPaddleModel model, GUI gui) {
-        gui.drawPowerbox(model.getPosition(), model.getColor());
+        gui.drawPowerBox(model.getPosition(), model.getColor());
     }
 }

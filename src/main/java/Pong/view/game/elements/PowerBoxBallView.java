@@ -7,6 +7,6 @@ public class PowerBoxBallView implements ElementView<PowerBoxBallModel>{
     public PowerBoxBallView(){}
     @Override
     public void draw(PowerBoxBallModel model, GUI gui) {
-        gui.drawPowerbox(model.getPosition(), model.getColor());
+        gui.drawPowerBox(model.getPosition(), model.getColor());
     }
 }

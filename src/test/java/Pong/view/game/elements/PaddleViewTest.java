@@ -1,4 +1,4 @@
-package Pong.view.elements;
+package Pong.view.game.elements;
 
 public class PaddleViewTest {
 }

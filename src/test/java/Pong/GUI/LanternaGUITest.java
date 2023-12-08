@@ -18,8 +18,7 @@ import Pong.model.game.elements.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 public class LanternaGUITest {
@@ -239,6 +238,16 @@ public class LanternaGUITest {
         verify(textGraphics, times(1)).enableModifiers(SGR.BOLD);
         verifyNoMoreInteractions(textGraphics, screen);
     }
+    @Test
+    public void refreshTest() throws IOException {
+        gui.refresh();
+        verify(screen, times(1)).refresh();
+        verifyNoMoreInteractions(screen);
+    }
 
+    @Test
+    public void getObserversTest() throws IOException {
+        assertEquals(gui.keyObservers, gui.getObservers());
+    }
 
 }

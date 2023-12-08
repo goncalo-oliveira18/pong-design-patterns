@@ -19,7 +19,7 @@ import java.util.List;
 
 public class LanternaGUI implements GUI{
     private final Screen screen;
-    private List<KeyObserver> keyObservers;
+    List<KeyObserver> keyObservers;
     public LanternaGUI(Screen screen) {
         this.screen = screen;
         keyObservers = new ArrayList<>();

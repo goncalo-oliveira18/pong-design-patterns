@@ -115,10 +115,31 @@ public class BallModelTest {
         PaddleModel paddleOtherCollision2 = new PaddleModel(8, 13, 4, 3, paddleStrategy);
         PaddleModel paddleOtherNoCollision1 = new PaddleModel(0, 0, 2, 1, paddleStrategy);
         PaddleModel paddleOtherNoCollision2 = new PaddleModel(23, 27, 1, 2, paddleStrategy);
-        assertTrue(ball.collision(paddleUpCollision));
-        assertTrue(ball.collision(paddleDownCollision));
-        assertFalse(ball.collision(paddleUpNoCollision));
-        assertFalse(ball.collision(paddleDownNoCollision));
+        assertTrue(ball.collision(paddleOtherCollision1));
+        assertTrue(ball.collision(paddleOtherCollision2));
+        assertFalse(ball.collision(paddleOtherNoCollision1));
+        assertFalse(ball.collision(paddleOtherNoCollision2));
 
+    }
+
+    @Test
+    public void getHeightTest(){
+        assertEquals(ball.height, ball.getHeight());
+    }
+
+    @Test
+    public void setHeightTest(){
+        ball.setHeight(10);
+        assertEquals(10, ball.height);
+        ball.setHeight(2);
+        assertEquals(2, ball.height);
+    }
+
+    @Test
+    public void setWidthTest(){
+        ball.setWidth(3);
+        assertEquals(3, ball.width);
+        ball.setWidth(37);
+        assertEquals(37, ball.width);
     }
 }

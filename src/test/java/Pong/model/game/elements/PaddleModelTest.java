@@ -5,8 +5,7 @@ import com.googlecode.lanterna.TextColor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
@@ -87,5 +86,18 @@ public class PaddleModelTest {
         assertEquals(TextColor.ANSI.RED,paddleTwo.getColor());
     }
 
+    @Test
+    public void getInversionTest(){
+        assertEquals(paddleOne.inversion, paddleOne.getInversion());
+        assertEquals(paddleTwo.inversion, paddleTwo.getInversion());
+    }
 
+    @Test
+    public void invertTest(){
+        assertFalse(paddleOne.inversion);
+        paddleOne.invert();
+        assertTrue(paddleOne.inversion);
+        paddleOne.invert();
+        assertFalse(paddleOne.inversion);
+    }
 }

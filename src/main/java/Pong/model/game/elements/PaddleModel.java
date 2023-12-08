@@ -4,7 +4,7 @@ import com.googlecode.lanterna.TextColor;
 
 public class PaddleModel extends ElementModel {
     private PaddleStrategy paddleStrategy;
-    private boolean inversion;
+    boolean inversion;
 
 
     public PaddleModel(int x, int y, int paddleWidth, int paddleHeight, PaddleStrategy paddleStrategy){

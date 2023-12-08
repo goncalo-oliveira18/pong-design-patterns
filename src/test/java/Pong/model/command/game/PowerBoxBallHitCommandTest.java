@@ -1,6 +1,5 @@
 package Pong.model.command.game;
 
-import Pong.model.game.ScoreBoardModel;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,7 +10,7 @@ import java.io.IOException;
 
 import static org.mockito.Mockito.*;
 
-public class PowerBallHitCommandTest {
+public class PowerBoxBallHitCommandTest {
     private PowerBoxBallHitCommand command;
     private BallModel ballModel;
     private PowerBoxBallModel powerBoxBallModel;

@@ -12,9 +12,9 @@ import java.awt.*;
 import java.io.IOException;
 
 public class Game {
-    private State state;
+    State state;
    // private Stack<State> statesStack;
-    private GUI gui;
+    GUI gui;
     public static final TerminalSize DEFAULT_TERMINAL_SIZE = new TerminalSize(30, 18);
     public static final int DEFAULT_FONT_SIZE = 40;
     public static int ENDING_RESULT = 10;
@@ -48,14 +48,14 @@ public class Game {
     public void changeTerminalProperty() throws IOException, FontFormatException {
         changeGui(new LanternaGUI(new LanternaTerminal().getScreen()));
     }
-    private void changeGui (LanternaGUI newGUI) throws IOException {
+    void changeGui (GUI newGUI) throws IOException {
         if (gui != null) {
             gui.close();
         }
         this.gui = newGUI;
     }
     public void run() throws IOException {
-        int FPS = 40;
+        int FPS = 45;
         int frameTime = 1000 / FPS;
 
         boolean running = true;

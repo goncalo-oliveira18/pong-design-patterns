@@ -1,4 +1,4 @@
-package Pong.controller.elements;
+package Pong.controller.game.elements;
 
 import Pong.controller.game.elements.BallController;
 import Pong.model.game.CourtModel;

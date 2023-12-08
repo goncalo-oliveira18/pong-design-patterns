@@ -14,7 +14,7 @@ public class CollisionHandler {
     private PowerBoxController powerBoxController;
     private ScoreBoardController scoreBoardController;
     private PlayController playController;
-    private PaddleModel lastTouched;
+    PaddleModel lastTouched;
     public CollisionHandler(BallController ballController, PowerBoxController powerBoxController, ScoreBoardController scoreBoardController, PlayController playController){
         this.ballController = ballController;
         this.powerBoxController = powerBoxController;
@@ -40,7 +40,7 @@ public class CollisionHandler {
         Command commandBall = new InvertBallDirCommand(ball);
         Command commandPlay = new CreatePowerBoxCommand(playController);
         ballController.addCommand(commandBall);
-        powerBoxController.addCommand(commandPlay);
+        playController.addCommand(commandPlay);
         lastTouched = paddle;
         ballController.handleCollisionWithPaddle(ball, paddle);
     }

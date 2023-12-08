@@ -11,7 +11,7 @@ import java.util.List;
 
 public abstract class CmdControlledElement extends ElementController implements CmdControlledInterface {
    protected List<Command> commandList;
-   CmdControlledElement(CourtModel model){
+   public CmdControlledElement(CourtModel model){
       super(model);
       commandList = new ArrayList<>();
    }

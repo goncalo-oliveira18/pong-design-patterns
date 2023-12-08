@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import org.mockito.Mockito;
 public class SpeedPowerModelTest {
-    SpeedPower speedPower;
+    private SpeedPower speedPower;
     @BeforeEach
     public void setup(){
         speedPower = new SpeedPower();

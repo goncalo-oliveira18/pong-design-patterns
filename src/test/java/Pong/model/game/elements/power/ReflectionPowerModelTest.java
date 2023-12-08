@@ -8,7 +8,7 @@ import static org.mockito.Mockito.*;
 import org.mockito.Mockito;
 public class ReflectionPowerModelTest {
 
-    ReflectionPower reflectionPower;
+    private ReflectionPower reflectionPower;
     @BeforeEach
     public void setup(){
         reflectionPower = new ReflectionPower();

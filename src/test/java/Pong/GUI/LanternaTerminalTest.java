@@ -40,13 +40,13 @@ class LanternaTerminalTest {
     }
 
     @Test
-    void createTerminalTest() throws IOException {
-        AWTTerminalFontConfiguration fontConfig = mock(AWTTerminalFontConfiguration.class);
+    void createTerminalTest() throws IOException, FontFormatException {
+        AWTTerminalFontConfiguration fontConfig = lanternaTerminal.loadFont(1);
         Terminal terminal = lanternaTerminal.createTerminal(10, 11, fontConfig);
         assertEquals(terminal.getTerminalSize().getColumns(), 10);
         assertEquals(terminal.getTerminalSize().getRows(), 11);
 
-       terminal = lanternaTerminal.createTerminal(15, 2, fontConfig);
+        terminal = lanternaTerminal.createTerminal(15, 2, fontConfig);
         assertEquals(terminal.getTerminalSize().getColumns(), 15);
         assertEquals(terminal.getTerminalSize().getRows(), 2);
     }

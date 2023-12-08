@@ -20,6 +20,6 @@ public class PositionJqwik {
         Position position2 = new Position(x2, y2);
         assertEquals(position1.equals(position2), x1==x2 && y1==y2);
     }
-    
+
 
 }

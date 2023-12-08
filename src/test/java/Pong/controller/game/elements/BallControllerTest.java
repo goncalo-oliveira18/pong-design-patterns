@@ -36,7 +36,7 @@ public class BallControllerTest {
         BallController ballControllerSpy = spy(ballController);
         Position position = new Position(1, 1);
         when(ball.move()).thenReturn(position);
-        doNothing().when(ballControllerSpy).checkBallColisions();
+        doNothing().when(ballControllerSpy).checkBallColisions(any());
         ballControllerSpy.moveBall();
         verify(ball, times(1)).move();
         verify(ball, times(1)).setPosition(position);

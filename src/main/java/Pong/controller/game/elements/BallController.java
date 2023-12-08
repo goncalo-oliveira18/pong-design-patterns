@@ -25,18 +25,16 @@ public class BallController extends CmdControlledElement{
 
     public void moveBall(){
         for(BallModel ball : ballModelList) {
-            checkBallColisions();
+            checkBallColisions(ball);
             ball.setPosition(ball.move());
         }
     }
-    public void checkBallColisions(){
-        for (BallModel ball:ballModelList){
-            if (ball.getPosition().getY()<=0){
-                ball.setYDirection(-ball.getYDirection());
-            }
-            if (ball.getPosition().getY()>= CourtModel.getCourtHeight()-ball.getHeight()){
-                ball.setYDirection(-ball.getYDirection());
-            }
+    public void checkBallColisions(BallModel ball){
+        if (ball.getPosition().getY()<=0){
+            ball.setYDirection(-ball.getYDirection());
+        }
+        if (ball.getPosition().getY()>= CourtModel.getCourtHeight()-ball.getHeight()){
+            ball.setYDirection(-ball.getYDirection());
         }
     }
     public void handleCollisionWithPaddle(BallModel ball, PaddleModel paddle) {

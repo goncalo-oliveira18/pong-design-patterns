@@ -1,4 +1,4 @@
-package Pong.model.command;
+package Pong.model.command.menu;
 
 import Pong.Game;
 import Pong.model.command.menu.ExitCommand;

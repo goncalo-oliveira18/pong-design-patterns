@@ -1,4 +1,4 @@
-package Pong.model.command;
+package Pong.model.command.menu;
 
 import Pong.GUI.GUI;
 import Pong.Game;

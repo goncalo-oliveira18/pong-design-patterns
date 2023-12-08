@@ -1,8 +1,8 @@
-package Pong.model.command;
+package Pong.model.command.menu;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.command.menu.StartCommand;
+import Pong.model.command.menu.PlayAgainCommand;
 import Pong.state.game.GameState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,24 +15,24 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 
-public class StartCommandTest {
-    private StartCommand startCommand;
+public class PlayAgainCommandTest {
+    private PlayAgainCommand playAgainCommand;
     private GUI gui;
     private Game game;
     @BeforeEach
     public void setUp(){
         game= mock(Game.class);
-        startCommand=new StartCommand(game);
+        playAgainCommand=new PlayAgainCommand(game);
         gui=mock(GUI.class);
     }
     @Test
     public void getTextTest(){
-        assertEquals("Start",startCommand.getText());
+        assertEquals("Play Again",playAgainCommand.getText());
     }
     @Test
     public void executeTest() throws IOException, FontFormatException {
         Mockito.when(game.getGUI()).thenReturn(gui);
-        startCommand.execute();
+        playAgainCommand.execute();
         Mockito.verify(game,Mockito.times(1)).changeTerminalProperty();
         Mockito.verify(game,Mockito.times(1)).setState(any(GameState.class));
     }

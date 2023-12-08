@@ -1,9 +1,9 @@
-package Pong.model.command;
+package Pong.model.command.menu;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.command.menu.InstructionsCommand;
-import Pong.state.menu.InstructionState;
+import Pong.model.command.menu.ReturnMenuCommand;
+import Pong.state.menu.MenuState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -13,27 +13,27 @@ import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
 
-public class InstructionsCommandTest {
-    private InstructionsCommand instructionsCommand;
+public class ReturnMenuCommandTest {
+    private ReturnMenuCommand returnMenuCommand;
     private GUI gui;
     private Game game;
     @BeforeEach
     public void setUp(){
         game= mock(Game.class);
-        instructionsCommand=new InstructionsCommand(game);
+        returnMenuCommand=new ReturnMenuCommand(game);
         gui=mock(GUI.class);
     }
     @Test
     public void getTextTest(){
-        assertEquals("Instructions",instructionsCommand.getText());
+        assertEquals("Return to Menu",returnMenuCommand.getText());
     }
     @Test
     public void executeTest() throws IOException, FontFormatException {
         Mockito.when(game.getGUI()).thenReturn(gui);
-        instructionsCommand.execute();
-        Mockito.verify(game,Mockito.times(1)).changeTerminalProperty();
-        Mockito.verify(game,Mockito.times(1)).setState(any(InstructionState.class));
+        returnMenuCommand.execute();
+        Mockito.verify(game,Mockito.times(1)).changeTerminalProperty(Game.DEFAULT_TERMINAL_SIZE,Game.DEFAULT_FONT_SIZE);
+        Mockito.verify(game,Mockito.times(1)).setState(any(MenuState.class));
     }
 }

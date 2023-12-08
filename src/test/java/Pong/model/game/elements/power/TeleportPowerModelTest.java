@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
 
@@ -24,7 +25,6 @@ public class TeleportPowerModelTest {
     public void setUp(){
         teleportPower=new TeleportPower();
         ballModel1=new BallModel(3,3,3);
-        Position position1 = ballModel1.getPosition();
         ballModel2=new BallModel(7,8,4);
         ballModel3=new BallModel(5,3,2);
         ballModelList.add(ballModel1);

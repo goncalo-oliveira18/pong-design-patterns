@@ -13,5 +13,5 @@ public class MainMenuModel extends MenuModel {
         this.options= Arrays.asList(new StartCommand(game), new InstructionsCommand(game), new ExitCommand(game));
         numOption = options.size();
     }
-    public boolean selectedInstructions(){return currentOption==1;}
+
 }

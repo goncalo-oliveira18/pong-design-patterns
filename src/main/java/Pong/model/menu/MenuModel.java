@@ -20,12 +20,6 @@ public abstract class MenuModel extends Model {
     public MenuCommand getOption(int i) {
         return options.get(i);
     }
-    public boolean selectedStart() {
-        return currentOption==0;
-    }
-    public boolean selectedExit() {
-        return currentOption == numOption - 1;
-    }
     public int getCurrentOption(){
         return currentOption;
     }

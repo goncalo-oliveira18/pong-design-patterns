@@ -10,9 +10,8 @@ import Pong.model.creator.factory.CourtRandomFactory;
 import java.util.List;
 
 public class CourtController extends Controller<CourtModel> {
-    //private Gui gui;
-    private List<ElementController> elementControllerList;
-    private CourtRandomFactory randomCourtFactory;
+    List<ElementController> elementControllerList;
+    CourtRandomFactory randomCourtFactory;
     public CourtController(CourtModel model, List<ElementController> elementControllerList) {
         super(model);
         randomCourtFactory = new CourtRandomFactory(model);

@@ -1,4 +1,4 @@
-package Pong.controller;
+package Pong.controller.game;
 
 import Pong.controller.game.CollisionHandler;
 import Pong.model.game.CourtModel;

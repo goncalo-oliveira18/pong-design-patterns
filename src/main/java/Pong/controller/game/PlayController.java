@@ -12,11 +12,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlayController extends CmdControlled<PlayModel>{
-    private CourtController courtController;
-    private ScoreBoardController scoreBoardController;
+    CourtController courtController;
+    ScoreBoardController scoreBoardController;
     List<ElementController> controllerList;
-    private CollisionDetector collisionDetector;
-    private CollisionHandler collisionHandler;
+    CollisionDetector collisionDetector;
+    CollisionHandler collisionHandler;
     private GUI gui;
     public PlayController(PlayModel model, GUI gui) {
         super(model);

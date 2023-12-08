@@ -13,7 +13,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 
-public class PaddleController extends ElementController implements KeyObserverChar {
+public class  PaddleController extends ElementController implements KeyObserverChar {
     private List<PaddleModel> paddleModelList;
     private boolean exit = false;
 

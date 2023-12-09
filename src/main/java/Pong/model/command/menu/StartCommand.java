@@ -26,8 +26,6 @@ public class StartCommand extends MenuCommand {
 
     @Override
     public void execute() throws IOException, FontFormatException {
-        //game.changeTerminalProperty();
-      //  game.setState(new GameState(new PlayFactory().createModel(), game.getGUI()));
         game.setState(new GameLengthState(new GameLengthMenuModel(game), game.getGUI()));
     }
 }

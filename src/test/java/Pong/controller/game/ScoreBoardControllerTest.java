@@ -60,6 +60,7 @@ public class ScoreBoardControllerTest {
     @Test
     public void executeTest() throws IOException, FontFormatException {
         Game game = mock(Game.class);
+        when(game.getEndingResult()).thenReturn(5);
         GUI gui = mock(GUI.class);
         when(game.getGUI()).thenReturn(gui);
         doNothing().when(game).changeTerminalProperty(any(TerminalSize.class),anyInt());
@@ -73,7 +74,7 @@ public class ScoreBoardControllerTest {
         verifyNoMoreInteractions(scoreBoardModel);
 
         reset(scoreBoardModel);
-        when(scoreBoardModel.getScore1()).thenReturn(Game.ENDING_RESULT);
+        when(scoreBoardModel.getScore1()).thenReturn(5);
         when(scoreBoardModel.getScore2()).thenReturn(0);
         scoreBoardController.execute(game, gui);
         verify(scoreBoardModel, times(2)).getScore1();
@@ -82,7 +83,7 @@ public class ScoreBoardControllerTest {
 
         reset(scoreBoardModel);
         when(scoreBoardModel.getScore1()).thenReturn(1);
-        when(scoreBoardModel.getScore2()).thenReturn(Game.ENDING_RESULT);
+        when(scoreBoardModel.getScore2()).thenReturn(5);
         scoreBoardController.execute(game, gui);
         verify(scoreBoardModel, times(2)).getScore1();
         verify(scoreBoardModel, times(1)).getScore2();

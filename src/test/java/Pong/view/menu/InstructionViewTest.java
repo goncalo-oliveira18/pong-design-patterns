@@ -36,7 +36,7 @@ public class InstructionViewTest {
         verify(gui,times(1)).clear();
         verify(gui,times(1)).refresh();
         verify(gui,times(1)).drawText(any(Position.class),eq("Exit"),eq("#FFD700"));
-        verify(gui,times(20)).drawText(any(Position.class),any(String.class),any(String.class));
+        verify(gui,times(16)).drawText(any(Position.class),any(String.class),any(String.class));
 
     }
 }

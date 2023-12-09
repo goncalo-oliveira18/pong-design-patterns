@@ -13,35 +13,22 @@ import java.io.IOException;
 
 public class Game {
     State state;
-   // private Stack<State> statesStack;
     GUI gui;
     public static final TerminalSize DEFAULT_TERMINAL_SIZE = new TerminalSize(30, 18);
     public static final int DEFAULT_FONT_SIZE = 40;
-    public static int ENDING_RESULT = 10;
+    int endingResult;
+    public void setEndingResult(int endingResult){
+        this.endingResult = endingResult;
+    }
+    public int getEndingResult(){return endingResult;}
     public Game() throws IOException, FontFormatException {
-     //   statesStack = new Stack<>();
         changeTerminalProperty(DEFAULT_TERMINAL_SIZE, DEFAULT_FONT_SIZE);
         setState(new MenuState(new MainMenuModel(this), gui));
     }
 
     public void setState(State state) {
-      //  statesStack.push(state);
         this.state = state;
     }
-    /*
-    public void popState(){
-        if(statesStack.size() <= 1){
-            state = null;
-        }
-        else {
-            System.out.println(statesStack.size());
-            statesStack.pop();
-            state = statesStack.peek();
-        System.out.println(statesStack.size());
-        }
-    }
-
-     */
     public void changeTerminalProperty(TerminalSize size, int fontSize) throws IOException, FontFormatException {
         changeGui(new LanternaGUI(new LanternaTerminal(size.getColumns(), size.getRows(), fontSize).getScreen()));
     }

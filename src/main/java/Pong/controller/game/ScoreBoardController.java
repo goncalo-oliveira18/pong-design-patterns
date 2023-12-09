@@ -25,8 +25,8 @@ public class ScoreBoardController extends CmdControlled<ScoreBoardModel>{
     @Override
     public void execute(Game game, GUI gui) {
         executeCommands();
-        if (model.getScore1()== Game.ENDING_RESULT || model.getScore2() == Game.ENDING_RESULT) {
-            int winner = model.getScore1() == Game.ENDING_RESULT ? 1 : 2;
+        if (model.getScore1()== game.getEndingResult() || model.getScore2() == game.getEndingResult()) {
+            int winner = model.getScore1() == game.getEndingResult() ? 1 : 2;
             MenuCommand winnerCommand = new WinnerCommand(game, winner);
             try {
                 winnerCommand.execute();

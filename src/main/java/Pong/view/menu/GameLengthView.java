@@ -4,11 +4,10 @@ import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.game.elements.Position;
 import Pong.model.menu.GameLengthMenuModel;
-import Pong.model.menu.MainMenuModel;
 import Pong.view.View;
 
-public class GameLenghtView extends View<GameLengthMenuModel> {
-        public GameLenghtView(GameLengthMenuModel model) {
+public class GameLengthView extends View<GameLengthMenuModel> {
+        public GameLengthView(GameLengthMenuModel model) {
         super(model);
     }
 

@@ -2,12 +2,9 @@ package Pong.state.menu;
 
 import Pong.GUI.GUI;
 import Pong.controller.menu.GameLengthMenuController;
-import Pong.controller.menu.MainMenuController;
 import Pong.model.menu.GameLengthMenuModel;
-import Pong.model.menu.MainMenuModel;
 import Pong.state.State;
-import Pong.view.menu.GameLenghtView;
-import Pong.view.menu.MenuView;
+import Pong.view.menu.GameLengthView;
 
 public class GameLengthState extends State<GameLengthMenuModel> {
     public GameLengthState(GameLengthMenuModel model, GUI gui) { //Vai receber Gui do Game
@@ -23,6 +20,6 @@ public class GameLengthState extends State<GameLengthMenuModel> {
 
     @Override
     public void createView(GameLengthMenuModel model) {
-        view = new GameLenghtView(model);
+        view = new GameLengthView(model);
     }
 }

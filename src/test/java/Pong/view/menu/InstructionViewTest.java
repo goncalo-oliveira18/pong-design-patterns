@@ -6,6 +6,7 @@ import Pong.model.command.menu.*;
 import Pong.model.game.elements.Position;
 import Pong.model.menu.InstructionModel;
 
+import com.googlecode.lanterna.TextColor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -35,8 +36,10 @@ public class InstructionViewTest {
         instructionView.draw(gui);
         verify(gui,times(1)).clear();
         verify(gui,times(1)).refresh();
+        verify(gui, times(2)).drawPowerBox(any(Position.class), any(TextColor.class));
+        verify(gui, times(1)).drawSpike(any(Position.class));
         verify(gui,times(1)).drawText(any(Position.class),eq("Exit"),eq("#FFD700"));
-        verify(gui,times(16)).drawText(any(Position.class),any(String.class),any(String.class));
+        verify(gui,times(17)).drawText(any(Position.class),any(String.class),any(String.class));
 
     }
 }

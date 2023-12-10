@@ -25,7 +25,9 @@ public class InstructionView extends View<InstructionModel> {
         gui.drawPowerBox(new Position(2,32),TextColor.Factory.fromString("#8A2BE2"));
         gui.drawText(new Position(5,37),"   The yellow powerboxes affect the ball;","#FFFFFF");
         gui.drawPowerBox(new Position(2,36), TextColor.Factory.fromString("#CCCC00"));
-        gui.drawText(new Position(5,41),"   Use the ENTER key to leave the game;","#FFFFFF");
+        gui.drawText(new Position(5,41),"   Be careful with the spike moving in the middle of the court;","#FFFFFF");
+        gui.drawSpike(new Position(3, 41));
+        gui.drawText(new Position(5,45),"   Use the ENTER key to leave the game;","#FFFFFF");
 
        // gui.drawText(new Position(3, 45), "$","#FFEA00");
 

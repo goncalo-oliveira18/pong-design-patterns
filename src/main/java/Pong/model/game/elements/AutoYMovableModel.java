@@ -2,10 +2,10 @@ package Pong.model.game.elements;
 
 import java.util.Random;
 
-public abstract class AutoYMovableElement extends ElementModel{
+public abstract class AutoYMovableModel extends ElementModel{
     int speed = 1;
     int y_direction;
-    public AutoYMovableElement(int x, int y, int width, int height){
+    public AutoYMovableModel(int x, int y, int width, int height){
         super(x, y, width, height);
         Random random = new Random();
         y_direction = random.nextBoolean() ? 1 : -1;

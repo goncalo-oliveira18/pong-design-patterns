@@ -2,7 +2,7 @@ package Pong.model.game.elements;
 
 import java.util.Random;
 
-public class BallModel extends AutoYMovableElement {
+public class BallModel extends AutoYMovableModel {
     private int x_direction;
     public BallModel(int x, int y, int width, int height){
         super(x, y, width, height);

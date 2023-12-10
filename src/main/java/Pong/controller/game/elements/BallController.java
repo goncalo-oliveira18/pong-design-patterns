@@ -2,16 +2,14 @@ package Pong.controller.game.elements;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.command.Command;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.Position;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
 import java.util.List;
 
-public class BallController extends CmdControlledElement{
+public class BallController extends CmdControlledElement implements AutoYMovableController<BallModel>{
     List<BallModel> ballModelList;
-    PaddleModel lastPaddle;
     public BallController(CourtModel model, List<BallModel> ballModelList){
         super(model);
         this.ballModelList = ballModelList;
@@ -20,16 +18,18 @@ public class BallController extends CmdControlledElement{
     @Override
     public void execute(Game game, GUI gui) {
        executeCommands();
-        moveBall();
+        move();
     }
 
-    public void moveBall(){
+    @Override
+    public void move(){
         for(BallModel ball : ballModelList) {
-            checkBallColisions(ball);
+            checkYColisions(ball);
             ball.setPosition(ball.move());
         }
     }
-    public void checkBallColisions(BallModel ball){
+    @Override
+    public void checkYColisions(BallModel ball){
         if (ball.getPosition().getY()<=0){
             ball.setYDirection(-ball.getYDirection());
         }

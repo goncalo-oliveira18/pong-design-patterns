@@ -1,8 +1,6 @@
 package Pong.model.game.elements;
 
-import java.util.Random;
-
-public class SpikeModel extends AutoYMovableElement {
+public class SpikeModel extends AutoYMovableModel {
 
     public SpikeModel(int x, int y, int width, int height) {
         super(x, y, width, height);

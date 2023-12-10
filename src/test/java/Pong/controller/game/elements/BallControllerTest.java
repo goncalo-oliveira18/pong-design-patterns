@@ -1,6 +1,5 @@
 package Pong.controller.game.elements;
 
-import Pong.controller.game.elements.BallController;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.Position;
 import Pong.model.game.elements.BallModel;
@@ -36,8 +35,8 @@ public class BallControllerTest {
         BallController ballControllerSpy = spy(ballController);
         Position position = new Position(1, 1);
         when(ball.move()).thenReturn(position);
-        doNothing().when(ballControllerSpy).checkBallColisions(any());
-        ballControllerSpy.moveBall();
+        doNothing().when(ballControllerSpy).checkYColisions(any());
+        ballControllerSpy.move();
         verify(ball, times(1)).move();
         verify(ball, times(1)).setPosition(position);
         verifyNoMoreInteractions(ball);

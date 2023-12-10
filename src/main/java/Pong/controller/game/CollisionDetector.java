@@ -36,7 +36,6 @@ public class CollisionDetector {
     public void checkSpikeCollisions(BallModel ball){
         for (SpikeModel spike : model.getSpikes()) {
             if (ball.collision(spike)) {
-                System.out.println("aaaaaaaaaa");
                 collisionHandler.onBallHitSpike();
             }
         }

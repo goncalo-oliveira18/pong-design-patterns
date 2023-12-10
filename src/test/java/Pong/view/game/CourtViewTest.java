@@ -32,6 +32,8 @@ public class CourtViewTest {
         courtModel.getPaddles().add(new PaddleModel(4,3,3,10,new PaddleOneStrategy()));
         courtModel.getPaddles().add(new PaddleModel(20,30,3,10,new PaddleTwoStrategy()));
         courtModel.getPaddles().add(new PaddleModel(20,33,3,10,new PaddleTwoStrategy()));
+        courtModel.getSpikes().add(new SpikeModel(17,1,3, 3));
+        courtModel.getSpikes().add(new SpikeModel(18,2,3, 3));
         courtModel.getPowerBoxesBall().add(new PowerBoxBallModel(1,2,2,2,powerBallStrategy));
         courtModel.getPowerBoxesBall().add(new PowerBoxBallModel(15,13,2,2,powerBallStrategy));
         courtModel.getPowerBoxesPaddle().add(new PowerBoxPaddleModel(26,3,2,2,powerPaddleStrategy));
@@ -54,6 +56,18 @@ public class CourtViewTest {
         verify(gui,times(1)).drawBall(new Position(10,10));
         verify(gui,times(1)).drawBall(new Position(10,20));
         verify(gui,times(2)).drawBall(any(Position.class));
+
+
+
+    }
+    @Test
+    public void drawSpikes() throws IOException {
+        courtView.draw(gui);
+        verify(gui,times(1)).clear();
+        verify(gui,times(1)).refresh();
+        verify(gui,times(1)).drawSpike(new Position(17,1));
+        verify(gui,times(1)).drawSpike(new Position(18,2));
+
 
 
 

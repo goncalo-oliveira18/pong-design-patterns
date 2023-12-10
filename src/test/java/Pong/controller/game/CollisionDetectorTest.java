@@ -5,6 +5,7 @@ import Pong.model.game.CourtModel;
 import Pong.controller.game.CollisionDetector;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.SpikeModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 import org.junit.jupiter.api.BeforeEach;
@@ -67,7 +68,23 @@ class CollisionDetectorTest {
         collisionDetector.checkPowerBoxBallCollisions(ballNoCollision);
         verifyNoMoreInteractions(collisionHandler);
     }
+    @Test
+    void checkSpikeCollisionTest(){
+        SpikeModel spike1 = mock(SpikeModel.class);
+        SpikeModel spike2 = mock(SpikeModel.class);
+        when(model.getSpikes()).thenReturn(Arrays.asList(spike1, spike2));
+        when(ballCollision.collision(spike1)).thenReturn(true);
+        when(ballCollision.collision(spike2)).thenReturn(true);
+        when(ballNoCollision.collision(spike1)).thenReturn(false);
+        when(ballNoCollision.collision(spike2)).thenReturn(false);
+        collisionDetector.checkSpikeCollisions(ballCollision);
+        verify(collisionHandler, times(2)).onBallHitSpike();
+        reset(collisionHandler);
+        collisionDetector.checkSpikeCollisions(ballNoCollision);
+        verify(collisionHandler, times(0)).onBallHitSpike();
+        verifyNoMoreInteractions(collisionHandler);
 
+    }
     @Test
     void checkBallCollisions(){
         when(model.getBalls()).thenReturn(Arrays.asList(ballCollision, ballNoCollision));
@@ -77,12 +94,14 @@ class CollisionDetectorTest {
         doNothing().when(collisionDetectorSpy).checkPowerBoxPaddleCollisions(ballCollision);
         doNothing().when(collisionDetectorSpy).checkPointOne(ballCollision);
         doNothing().when(collisionDetectorSpy).checkPointTwo(ballCollision);
+        doNothing().when(collisionDetectorSpy).checkSpikeCollisions(ballCollision);
 
         doNothing().when(collisionDetectorSpy).checkPaddleCollisions(ballNoCollision);
         doNothing().when(collisionDetectorSpy).checkPowerBoxBallCollisions(ballNoCollision);
         doNothing().when(collisionDetectorSpy).checkPowerBoxPaddleCollisions(ballNoCollision);
         doNothing().when(collisionDetectorSpy).checkPointOne(ballNoCollision);
         doNothing().when(collisionDetectorSpy).checkPointTwo(ballNoCollision);
+        doNothing().when(collisionDetectorSpy).checkSpikeCollisions(ballNoCollision);
 
         collisionDetectorSpy.checkBallCollisions();
         verify(collisionDetectorSpy, times(1)).checkBallCollisions();
@@ -92,12 +111,14 @@ class CollisionDetectorTest {
         verify(collisionDetectorSpy,times(1)).checkPowerBoxPaddleCollisions(ballCollision);
         verify(collisionDetectorSpy,times(1)).checkPointOne(ballCollision);
         verify(collisionDetectorSpy,times(1)).checkPointTwo(ballCollision);
+        verify(collisionDetectorSpy,times(1)).checkSpikeCollisions(ballCollision);
 
         verify(collisionDetectorSpy,times(1)).checkPaddleCollisions(ballNoCollision);
         verify(collisionDetectorSpy,times(1)).checkPowerBoxBallCollisions(ballNoCollision);
         verify(collisionDetectorSpy,times(1)).checkPowerBoxPaddleCollisions(ballNoCollision);
         verify(collisionDetectorSpy,times(1)).checkPointOne(ballNoCollision);
         verify(collisionDetectorSpy,times(1)).checkPointTwo(ballNoCollision);
+        verify(collisionDetectorSpy,times(1)).checkSpikeCollisions(ballNoCollision);
 
         verifyNoMoreInteractions(collisionDetectorSpy);
     }

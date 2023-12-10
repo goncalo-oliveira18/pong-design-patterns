@@ -47,7 +47,7 @@ public class Game {
         this.gui = newGUI;
     }
     public void run() throws IOException {
-        int FPS = 45;
+        int FPS = 50;
         int frameTime = 1000 / FPS;
 
         boolean running = true;

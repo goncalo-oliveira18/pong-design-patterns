@@ -3,6 +3,7 @@ package Pong.controller.game;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.SpikeModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
@@ -22,12 +23,21 @@ public class CollisionDetector {
             checkPowerBoxPaddleCollisions(ball);
             checkPointOne(ball);
             checkPointTwo(ball);
+            checkSpikeCollisions(ball);
         }
     }
    public void checkPaddleCollisions(BallModel ball){
         for (PaddleModel paddle : model.getPaddles()) {
             if (ball.collision(paddle)) {
                 collisionHandler.onBallHitPaddle(ball, paddle);
+            }
+        }
+    }
+    public void checkSpikeCollisions(BallModel ball){
+        for (SpikeModel spike : model.getSpikes()) {
+            if (ball.collision(spike)) {
+                System.out.println("aaaaaaaaaa");
+                collisionHandler.onBallHitSpike();
             }
         }
     }

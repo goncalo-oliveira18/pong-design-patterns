@@ -22,6 +22,8 @@ public class CourtModel extends Model {
     static int BALL_DIAMETER=1;
     static int POWERBOX_HEIGHT=3;
     static int POWERBOX_WIDTH=3;
+    static int SPIKE_WIDTH = 2;
+    static int SPIKE_HEIGHT = 2;
     static int COURT_HEIGHT=68;
     static int COURT_WIDTH=110;
     static int MAX_NUM_POWERBOXES = 5;
@@ -38,6 +40,8 @@ public class CourtModel extends Model {
     public static int getPaddleHeight(){return PADDLE_HEIGHT;}
     public static int getCourtHeight(){return COURT_HEIGHT;}
     public static int getPowerBoxHeight(){return POWERBOX_HEIGHT;}
+    public static int getSpikeWidth(){return SPIKE_WIDTH;}
+    public static int getSpikeHeight(){return SPIKE_HEIGHT;}
     public static int getPaddleWidth(){return PADDLE_WIDTH;}
     public static int getCourtWidth(){return COURT_WIDTH;}
     public static int getPowerBoxWidth(){return POWERBOX_WIDTH;}

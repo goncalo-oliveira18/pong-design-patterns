@@ -8,6 +8,7 @@ import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
+import com.googlecode.lanterna.TextColor;
 
 public class CollisionHandler {
     private BallController ballController;
@@ -24,6 +25,19 @@ public class CollisionHandler {
 
     public void onBallHitLeftSide() {
         Command commandScore = new RightScoreCommand(scoreBoardController.getModel());
+        Command commandPlay = new RestartCourtCommand(playController.getModel());
+        scoreBoardController.addCommand(commandScore);
+        playController.addCommand(commandPlay);
+    }
+
+    public void onBallHitSpike() {
+        Command commandScore;
+        if(lastTouched.getColor() == TextColor.ANSI.BLUE){
+            commandScore = new RightScoreCommand(scoreBoardController.getModel());
+        }
+        else {
+            commandScore = new LeftScoreCommand(scoreBoardController.getModel());
+        }
         Command commandPlay = new RestartCourtCommand(playController.getModel());
         scoreBoardController.addCommand(commandScore);
         playController.addCommand(commandPlay);

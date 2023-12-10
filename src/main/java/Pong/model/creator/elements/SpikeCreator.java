@@ -12,7 +12,7 @@ public class SpikeCreator extends ElementCreator<SpikeModel> {
     @Override
     public void create(List<SpikeModel> elementModelList) {
         for(int i = 1; i <= numberOfSpikes; i++){
-            elementModelList.add(new SpikeModel(CourtModel.getCourtWidth()/2,1,1, 1));
+            elementModelList.add(new SpikeModel(CourtModel.getCourtWidth()/2 - 1,1,CourtModel.getSpikeWidth(), CourtModel.getSpikeHeight()));
         }
     }
 }

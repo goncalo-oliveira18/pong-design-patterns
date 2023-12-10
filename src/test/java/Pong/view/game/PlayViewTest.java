@@ -37,7 +37,7 @@ public class PlayViewTest {
         playView.draw(gui);
         verify(gui,times(1)).clear();
         verify(gui,times(1)).refresh();
-        verify(gui,times(1)).drawScoreBoard(scoreBoardModel.getScore1(), scoreBoardModel.getScore2());
+        verify(gui,times(1)).drawScoreBoard(0, 1);
     }
     @Test
     public void drawCourtTest() throws IOException {

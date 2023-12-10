@@ -22,6 +22,8 @@ public interface KeyObserverChar extends KeyObserver{
             case Enter:
                 enterCase();
                 break;
+            default:
+                break;
         }
     }
     void moveUpOne(); //For Key W

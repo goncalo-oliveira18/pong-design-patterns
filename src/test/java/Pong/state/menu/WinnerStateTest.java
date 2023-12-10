@@ -28,6 +28,6 @@ public class WinnerStateTest {
         reset(gui);
         winnerState.createController(model);
         verify(gui, times(1)).clear();
-        verify(gui, times(1)).addObserver((any(WinnerController.class)));
+        verify(gui, times(1)).addObserver(any(WinnerController.class));
     }
 }

@@ -38,7 +38,7 @@ public class TeleportPowerModelTest {
         for (BallModel ballModel:ballModelList){
             Position position = ballModel.getPosition();
             teleportPower.applyPower(ballModel);
-            assert (ballModel.getPosition()!=position);
+            assert !ballModel.getPosition().equals(position);
             assert(ballModel.getPosition().getX() >= 15 && ballModel.getPosition().getX() < CourtModel.getCourtWidth() - 15);
             assert(ballModel.getPosition().getY() >= 7 && ballModel.getPosition().getY() < CourtModel.getCourtHeight() - 7);
         }

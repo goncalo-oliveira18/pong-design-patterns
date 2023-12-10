@@ -39,7 +39,7 @@ public class BallController extends CmdControlledElement{
     }
     public void handleCollisionWithPaddle(BallModel ball, PaddleModel paddle) {
         int penetrationDepth = calculatePenetrationDepth(ball, paddle);
-        if (penetrationDepth >= 0) {
+        if (penetrationDepth > 0) {
             ball.setPosition(new Position(ball.getPosition().getX() - ball.getXDirection() * penetrationDepth, ball.getPosition().getY()));
         }
     }

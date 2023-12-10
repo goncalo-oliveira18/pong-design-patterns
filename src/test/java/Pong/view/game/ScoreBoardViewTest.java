@@ -27,7 +27,7 @@ public class ScoreBoardViewTest {
         scoreBoardView.draw(gui);
         verify(gui,times(1)).clear();
         verify(gui,times(1)).refresh();
-        verify(gui,times(1)).drawScoreBoard(scoreBoardModel.getScore1(), scoreBoardModel.getScore2());
+        verify(gui,times(1)).drawScoreBoard(0, 1);
 
         reset(scoreBoardModel,gui);
         when(scoreBoardModel.getScore1()).thenReturn(10);
@@ -35,7 +35,7 @@ public class ScoreBoardViewTest {
         scoreBoardView.draw(gui);
         verify(gui,times(1)).clear();
         verify(gui,times(1)).refresh();
-        verify(gui,times(1)).drawScoreBoard(scoreBoardModel.getScore1(), scoreBoardModel.getScore2());
+        verify(gui,times(1)).drawScoreBoard(10, 15);
 
     }
 }

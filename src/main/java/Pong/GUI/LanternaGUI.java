@@ -24,11 +24,12 @@ public class LanternaGUI implements GUI{
         this.screen = screen;
         keyObservers = new ArrayList<>();
     }
+    @Override
 
     public boolean getNextAction() throws IOException {
         KeyStroke keyStroke = screen.pollInput();
         if (keyStroke == null) return true;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q' || keyStroke.getKeyType() == KeyType.EOF){
+        if ((keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q') || keyStroke.getKeyType() == KeyType.EOF){
             return false;
         }
        notifyObservers(keyStroke);
@@ -40,10 +41,11 @@ public class LanternaGUI implements GUI{
             keyObserver.keyPressed(keyStroke);
         }
     }
-
+    @Override
     public void addObserver(KeyObserver observer){
         keyObservers.add(observer);
     }
+    @Override
     public List<KeyObserver> getObservers(){
         return keyObservers;
     }

@@ -52,7 +52,7 @@ public class CourtRandomFactoryTest {
         verify(powerBox, times(1)).collision(powerBoxPaddle1);
         verify(powerBox, times(1)).collision(powerBoxPaddle2);
         boolean result = courtRandomFactory.isAvailable(powerBox, powerBoxBallList, powerBoxPaddleList);
-        assert(result);
+        assert result;
     }
     @Test
     public void isAvailableTestFalseFull(){
@@ -73,7 +73,7 @@ public class CourtRandomFactoryTest {
         verify(powerBox, times(0)).collision(powerBoxPaddle2);
         verify(powerBox, times(0)).collision(powerBoxPaddle3);
         boolean result = courtRandomFactory.isAvailable(powerBox, powerBoxBallList, powerBoxPaddleList);
-        assert(!result);
+        assert !result;
     }
 
     @Test
@@ -91,6 +91,6 @@ public class CourtRandomFactoryTest {
         verify(powerBox, times(0)).collision(powerBoxPaddle1);
         verify(powerBox, times(0)).collision(powerBoxPaddle2);
         boolean result = courtRandomFactory.isAvailable(powerBox, powerBoxBallList, powerBoxPaddleList);
-        assert(!result);
+        assert !result;
     }
 }

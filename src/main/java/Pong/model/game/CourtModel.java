@@ -15,7 +15,6 @@ public class CourtModel extends Model {
     private List<BallModel> ballList;
     private List<PowerBoxBallModel> powerBoxBallList;
     private List<PowerBoxPaddleModel> powerBoxPaddleList;
-    private RandomFactory courtFactory;
     static int PADDLE_HEIGHT=8;
     static int PADDLE_WIDTH=2;
     static int BALL_DIAMETER=1;
@@ -41,16 +40,6 @@ public class CourtModel extends Model {
     public static int getPowerBoxWidth(){return POWERBOX_WIDTH;}
     public static int getBallDiameter(){return BALL_DIAMETER;}
     public static int getMaxNumberOfPowerBoxes(){return MAX_NUM_POWERBOXES;}
-    public void setCourtFactory(RandomFactory courtFactory){
-        this.courtFactory = courtFactory;
-    }
-    public void createElements(){
-       /*
-        courtFactory.createElements();
-
-        setCourtFactory(new RandomCourtFactory(this));
-        */
-    }
     public List<PaddleModel> getPaddles(){
         return paddleList;
     }

@@ -33,7 +33,7 @@ public class BallModelTest {
 
     @Test
     public void testSetDirection() {
-        BallModel mock_ball = mock(BallModel.class);
+        BallModel mock_ball = spy(ball);
         mock_ball.setXDirection(5);
         mock_ball.setXDirection(5);
         mock_ball.setXDirection(10);

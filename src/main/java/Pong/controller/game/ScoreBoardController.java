@@ -16,6 +16,10 @@ import java.awt.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
+
+import static Pong.Game.logger;
+import static java.util.logging.Level.INFO;
 
 public class ScoreBoardController extends CmdControlled<ScoreBoardModel>{
     public ScoreBoardController(ScoreBoardModel scoreBoard) {
@@ -30,8 +34,8 @@ public class ScoreBoardController extends CmdControlled<ScoreBoardModel>{
             MenuCommand winnerCommand = new WinnerCommand(game, winner);
             try {
                 winnerCommand.execute();
-            } catch (IOException e) {
-            } catch (FontFormatException e) {
+            } catch (IOException | FontFormatException e) {
+                logger.log(INFO, "something has gone terribly wrong", e);
             }
         }
     }

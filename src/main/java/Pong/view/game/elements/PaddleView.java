@@ -7,6 +7,7 @@ public class PaddleView implements ElementView<PaddleModel>{
     public PaddleView() {
 
     }
+    @Override
     public void draw(PaddleModel model, GUI gui){
         gui.drawPaddle(model);
     }

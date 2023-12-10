@@ -5,6 +5,7 @@ import Pong.model.game.ScoreBoardModel;
 
 public class PlayFactory extends Factory<PlayModel> {
     public PlayFactory(){}
+    @Override
     public PlayModel createModel(){
         PlayModel playModel = new PlayModel(new CourtFactory());
         playModel.setScoreBoardModel(new ScoreBoardModel());

@@ -18,6 +18,8 @@ public interface KeyObserver {
             case Enter:
                 enterCase();
                 break;
+            default:
+                break;
         }
     }
     void moveUpTwo(); // For Key Arrow Up

@@ -146,7 +146,7 @@ public class LanternaGUITest {
         verify(screen, times(1)).newTextGraphics();
         verify(textGraphics, times(1)).setForegroundColor(color);
 
-        TerminalPosition baseTerminalPosition = new TerminalPosition(position.getX(), position.getY());
+        TerminalPosition baseTerminalPosition = new TerminalPosition(5, 8);
         verify(textGraphics).setCharacter(baseTerminalPosition, '{');
 
         TerminalPosition terminalPosition = new TerminalPosition(1, 0).plus(baseTerminalPosition);
@@ -179,7 +179,7 @@ public class LanternaGUITest {
         TextGraphics textGraphics = mock(TextGraphics.class);
         Position position = mock(Position.class);
         when(position.getX()).thenReturn(5);
-        when(position.getX()).thenReturn(10);
+        when(position.getY()).thenReturn(10);
         String text = " ";
         String color = "#FFFFFF";
         when(screen.newTextGraphics()).thenReturn(textGraphics);
@@ -187,7 +187,7 @@ public class LanternaGUITest {
 
         verify(screen, times(1)).newTextGraphics();
         verify(textGraphics, times(1)).setForegroundColor(TextColor.Factory.fromString(color));
-        verify(textGraphics, times(1)).putString(position.getX(), position.getY(), text);
+        verify(textGraphics, times(1)).putString(5, 10, text);
 
         verifyNoMoreInteractions(textGraphics, screen);
     }
@@ -228,8 +228,8 @@ public class LanternaGUITest {
         String color = "#FFFFFF";
         Position position = mock(Position.class);
         when(position.getX()).thenReturn(2);
-        when(position.getX()).thenReturn(3);
-        TerminalPosition baseTerminalPosition = new TerminalPosition(position.getX(), position.getY());
+        when(position.getY()).thenReturn(3);
+        TerminalPosition baseTerminalPosition = new TerminalPosition(2, 3);
         gui.drawBall(position);
 
         verify(screen, times(1)).newTextGraphics();

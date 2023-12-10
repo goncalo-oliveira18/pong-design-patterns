@@ -27,6 +27,6 @@ public class InstructionStateTest {
     public void createControllerTest(){
         reset(gui);
         instructionState.createController(model);
-        verify(gui, times(1)).addObserver((any(InstructionController.class)));
+        verify(gui, times(1)).addObserver(any(InstructionController.class));
     }
 }

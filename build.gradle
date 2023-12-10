@@ -2,6 +2,7 @@ plugins {
     id("java")
     id 'application'
     id 'info.solidsoft.pitest' version '1.7.4'
+    id("net.ltgt.errorprone") version "3.0.1"
 }
 
 group = "Pong"
@@ -31,7 +32,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation ("org.mockito:mockito-core:3.7.7")
     implementation group: 'com.googlecode.lanterna', name: 'lanterna', version: '3.1.1'
-
+    errorprone("com.google.errorprone:error_prone_core:latest.release")
 }
 
 
@@ -43,4 +44,11 @@ test {
 
 pitest {
     junit5PluginVersion = '0.12'
+}
+
+
+tasks {
+    compileTestJava {
+        options.errorprone.enabled = false
+    }
 }

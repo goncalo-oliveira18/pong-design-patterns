@@ -14,12 +14,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import static Pong.Game.logger;
+import static java.util.logging.Level.INFO;
+
 public class PowerBoxController extends CmdControlledElement{
     private List<PowerBoxBallModel> powerBoxBallList;
     private List<PowerBoxPaddleModel> powerBoxPaddleList;
     private List<PowerBoxBallModel> powerBoxesBallToRemove;
     private List<PowerBoxPaddleModel> powerBoxesPaddleToRemove;
-    private PaddleModel lastPaddle;
     public PowerBoxController(CourtModel model, List<PowerBoxBallModel> powerBoxModelList, List<PowerBoxPaddleModel> powerBoxPaddleList) {
         super(model);
         this.powerBoxBallList = powerBoxModelList;
@@ -39,10 +41,8 @@ public class PowerBoxController extends CmdControlledElement{
         while(!commandList.isEmpty()){
             try {
                 commandList.get(0).execute();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            } catch (FontFormatException e) {
-                throw new RuntimeException(e);
+            } catch (IOException | FontFormatException e) {
+                logger.log(INFO, "something has gone terribly wrong", e);
             }
             commandList.remove(0);
         }
@@ -54,5 +54,4 @@ public class PowerBoxController extends CmdControlledElement{
         }
     }
 
-    public void setLastPaddle(PaddleModel lastPaddle){this.lastPaddle = lastPaddle;}
 }

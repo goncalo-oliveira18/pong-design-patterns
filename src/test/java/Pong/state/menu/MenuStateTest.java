@@ -30,6 +30,6 @@ public class MenuStateTest {
         reset(gui);
         menuState.createController(model);
         verify(gui, times(1)).clear();
-        verify(gui, times(1)).addObserver((any(MainMenuController.class)));
+        verify(gui, times(1)).addObserver(any(MainMenuController.class));
     }
 }

@@ -10,8 +10,12 @@ import com.googlecode.lanterna.TerminalSize;
 
 import java.awt.*;
 import java.io.IOException;
+import java.util.logging.Logger;
+
+import static java.util.logging.Level.INFO;
 
 public class Game {
+    public static Logger logger = Logger.getLogger(Game.class.getName());
     State state;
     GUI gui;
     public static final TerminalSize DEFAULT_TERMINAL_SIZE = new TerminalSize(30, 18);
@@ -57,6 +61,7 @@ public class Game {
             try {
                 if (sleepTime > 0) Thread.sleep(sleepTime);
             } catch (InterruptedException e) {
+                logger.log(INFO, "something has gone terribly wrong", e);
             }
             gui.refresh();
         }

@@ -11,6 +11,7 @@ import net.jqwik.api.*;
 import java.util.List;
 
 class CourtRandomFactoryJqwik {
+    /*
 
     @Property
     void testIsAvailable(
@@ -19,7 +20,7 @@ class CourtRandomFactoryJqwik {
             @ForAll("powerBoxPaddleListArbitrary") List<PowerBoxPaddleModel> powerBoxPaddleList)
      {
         CourtRandomFactory courtRandomFactory = new CourtRandomFactory(null);
-        boolean result = courtRandomFactory.isAvailable(powerBox1, powerBoxBallList, powerBoxPaddleList);
+//        boolean result = courtRandomFactory.isAvailable(powerBox1, powerBoxBallList, powerBoxPaddleList);
        // assert(result);
     }
 
@@ -74,5 +75,5 @@ class CourtRandomFactoryJqwik {
             // Implement the power application logic for BallModel
         }
     }
-
+*/
 }

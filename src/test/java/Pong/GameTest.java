@@ -18,7 +18,7 @@ public class GameTest {
     private Game game;
     private GUI gui;
     private State state;
-    class ModelStub extends Model {
+    static class ModelStub extends Model {
         public ModelStub(){}
     }
     @BeforeEach

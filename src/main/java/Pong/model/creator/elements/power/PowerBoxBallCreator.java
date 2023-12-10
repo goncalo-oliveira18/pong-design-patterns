@@ -20,7 +20,7 @@ public class PowerBoxBallCreator extends ElementCreator<PowerBoxBallModel> {
         powerStrategyCreator = new PowerStrategyBallCreator();
     }
 
-
+    @Override
     public void create(List<PowerBoxBallModel> powerBoxBallList) {
         for (int i = 1; i <= numberOfPowerBoxes; i++) {
             int randomX = random.nextInt(0, CourtModel.getCourtWidth());

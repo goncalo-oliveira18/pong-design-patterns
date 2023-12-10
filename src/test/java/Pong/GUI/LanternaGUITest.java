@@ -206,6 +206,22 @@ public class LanternaGUITest {
 
         verifyNoMoreInteractions(textGraphics, screen);
     }
+    @Test
+    public void testDrawSpike() {
+        TextGraphics textGraphics = mock(TextGraphics.class);
+        TextColor color = TextColor.Factory.fromString("#FFD700");
+        when(screen.newTextGraphics()).thenReturn(textGraphics);
+        gui.drawSpike(new Position(5, 7));
+
+        verify(screen, times(1)).newTextGraphics();
+        verify(textGraphics, times(1)).setForegroundColor(color);
+        verify(textGraphics, times(1)).setCharacter(new TerminalPosition(5, 7), '#');
+        verify(textGraphics, times(1)).setCharacter(new TerminalPosition(5, 6), '%');
+        verify(textGraphics, times(1)).setCharacter(new TerminalPosition(6, 7), '&');
+        verify(textGraphics, times(1)).setCharacter(new TerminalPosition(6, 6), '<');
+        verify(textGraphics, times(1)).enableModifiers(SGR.BOLD);
+        verifyNoMoreInteractions(textGraphics, screen);
+    }
 
     @Test
     public void testDrawScoreBoard() {

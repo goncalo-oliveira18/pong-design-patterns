@@ -63,6 +63,17 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
+    public void drawSpike(Position position) {
+        TextGraphics graphics = screen.newTextGraphics();
+
+        graphics.setForegroundColor(TextColor.Factory.fromString("#36454F"));
+
+        graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), '#');
+        graphics.enableModifiers(SGR.BOLD);
+
+    }
+
+    @Override
     public void drawPaddle(PaddleModel paddle) {
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setBackgroundColor(paddle.getColor());

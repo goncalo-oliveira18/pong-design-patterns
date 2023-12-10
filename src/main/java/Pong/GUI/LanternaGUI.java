@@ -66,7 +66,7 @@ public class LanternaGUI implements GUI{
     public void drawSpike(Position position) {
         TextGraphics graphics = screen.newTextGraphics();
 
-        graphics.setForegroundColor(TextColor.Factory.fromString("#36454F"));
+        graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
 
         graphics.setCharacter(new TerminalPosition(position.getX(), position.getY()), '#');
         graphics.enableModifiers(SGR.BOLD);

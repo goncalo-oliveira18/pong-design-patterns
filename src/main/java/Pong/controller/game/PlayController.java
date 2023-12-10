@@ -2,10 +2,7 @@ package Pong.controller.game;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.controller.game.elements.BallController;
-import Pong.controller.game.elements.ElementController;
-import Pong.controller.game.elements.PaddleController;
-import Pong.controller.game.elements.PowerBoxController;
+import Pong.controller.game.elements.*;
 import Pong.model.game.PlayModel;
 
 import java.util.ArrayList;
@@ -30,10 +27,11 @@ public class PlayController extends CmdControlled<PlayModel>{
         PaddleController paddleController = createPaddleController();
         PowerBoxController powerBoxController = createPowerBoxController();
         BallController ballController = createBallController();
-
+        SpikeController spikeController = createSpikeController();
         controllerList.add(paddleController);
         controllerList.add(powerBoxController);
         controllerList.add(ballController);
+        controllerList.add(spikeController);
         courtController = createCourtController();
 
         collisionHandler = new CollisionHandler(ballController, powerBoxController, scoreBoardController, this);
@@ -56,6 +54,9 @@ public class PlayController extends CmdControlled<PlayModel>{
     }
     private PowerBoxController createPowerBoxController(){
         return new PowerBoxController(model.getCourtModel(), model.getCourtModel().getPowerBoxesBall(), model.getCourtModel().getPowerBoxesPaddle());
+    }
+    private SpikeController createSpikeController(){
+        return new SpikeController(model.getCourtModel(), model.getCourtModel().getSpikes());
     }
     public CourtController getCourtController(){return courtController;}
     public ScoreBoardController getScoreBoardController(){return scoreBoardController;}

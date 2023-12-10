@@ -4,11 +4,7 @@ import Pong.model.game.CourtModel;
 import Pong.model.game.elements.Position;
 import Pong.model.game.elements.ElementModel;
 import Pong.view.View;
-import Pong.view.game.elements.BallView;
-import Pong.view.game.elements.ElementView;
-import Pong.view.game.elements.PaddleView;
-import Pong.view.game.elements.PowerBoxPaddleView;
-import Pong.view.game.elements.PowerBoxBallView;
+import Pong.view.game.elements.*;
 
 import java.util.List;
 
@@ -21,6 +17,7 @@ public class CourtView extends View<CourtModel> {
         gui.drawCourt();
         drawElements(gui, model.getPowerBoxesBall(), new PowerBoxBallView());
         drawElements(gui, model.getPowerBoxesPaddle(), new PowerBoxPaddleView());
+        drawElements(gui, model.getSpikes(), new SpikeView());
         gui.drawText(new Position(3, 65 ),"EXIT" , "#FFD700" );
     }
 

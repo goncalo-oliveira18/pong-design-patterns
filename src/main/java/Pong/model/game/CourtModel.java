@@ -4,6 +4,7 @@ import Pong.model.Model;
 import Pong.model.creator.factory.RandomFactory;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.SpikeModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
@@ -15,6 +16,7 @@ public class CourtModel extends Model {
     private List<BallModel> ballList;
     private List<PowerBoxBallModel> powerBoxBallList;
     private List<PowerBoxPaddleModel> powerBoxPaddleList;
+    private List<SpikeModel> spikeList;
     static int PADDLE_HEIGHT=8;
     static int PADDLE_WIDTH=2;
     static int BALL_DIAMETER=1;
@@ -30,6 +32,7 @@ public class CourtModel extends Model {
         paddleList = new ArrayList<>();
         powerBoxBallList = new ArrayList<>();
         powerBoxPaddleList = new ArrayList<>();
+        spikeList = new ArrayList<>();
     }
 
     public static int getPaddleHeight(){return PADDLE_HEIGHT;}
@@ -46,6 +49,6 @@ public class CourtModel extends Model {
     public List<BallModel> getBalls(){return ballList;}
     public List<PowerBoxBallModel> getPowerBoxesBall(){return powerBoxBallList;}
     public List<PowerBoxPaddleModel> getPowerBoxesPaddle(){return powerBoxPaddleList;}
-
+    public List<SpikeModel> getSpikes(){return spikeList;}
 
 }

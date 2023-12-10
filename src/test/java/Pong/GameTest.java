@@ -15,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 public class GameTest {
+
     private Game game;
     private GUI gui;
     private State state;
@@ -23,11 +24,10 @@ public class GameTest {
     }
     @BeforeEach
     public void setUp() throws IOException, FontFormatException {
-        game = new Game();
         state = mock(State.class);
         gui = mock(GUI.class);
+        game = new Game(gui);
         game.setState(state);
-        game.changeGui(gui);
 
     }
     @Test
@@ -41,6 +41,7 @@ public class GameTest {
 
     @Test
     public void changeGuiTest() throws IOException {
+        reset(gui);
         GUI gui2 = mock(GUI.class);
         GUI gui3 = mock(GUI.class);
         game.changeGui(gui2);
@@ -75,6 +76,7 @@ public class GameTest {
 
     @Test
     public void runTestQStoppage() throws IOException {
+        reset(gui);
         when(gui.getNextAction()).thenReturn(false);
         doNothing().when(state).update(game, gui);
         game.run();
@@ -88,6 +90,7 @@ public class GameTest {
 
     @Test
     public void runTestNullStateStoppage() throws IOException {
+        reset(gui);
         when(gui.getNextAction()).thenReturn(true);
         class StateStub extends State<ModelStub>{
             public StateStub(ModelStub model, GUI gui) {
@@ -122,4 +125,6 @@ public class GameTest {
     public void getGUITest(){
         assertEquals(gui, game.getGUI());
     }
+
+
 }

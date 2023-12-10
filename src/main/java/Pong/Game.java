@@ -25,8 +25,9 @@ public class Game {
         this.endingResult = endingResult;
     }
     public int getEndingResult(){return endingResult;}
-    public Game() throws IOException, FontFormatException {
-        changeTerminalProperty(DEFAULT_TERMINAL_SIZE, DEFAULT_FONT_SIZE);
+    public Game(GUI gui) throws IOException, FontFormatException {
+       // changeTerminalProperty(DEFAULT_TERMINAL_SIZE, DEFAULT_FONT_SIZE);
+        this.gui = gui;
         setState(new MenuState(new MainMenuModel(this), gui));
     }
 

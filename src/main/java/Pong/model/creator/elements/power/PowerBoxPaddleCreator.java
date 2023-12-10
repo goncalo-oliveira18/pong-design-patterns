@@ -25,6 +25,7 @@ public class PowerBoxPaddleCreator extends ElementCreator<PowerBoxPaddleModel> {
         for (int i = 1; i <= numberOfPowerBoxes; i++) {
             int randomX = random.nextInt(0, CourtModel.getCourtWidth());
             if (randomX < 15 || randomX > CourtModel.getCourtWidth() - 15) continue;
+            if(randomX >= CourtModel.getCourtWidth()/ 2 - 4 && randomX <= CourtModel.getCourtWidth()/ 2 + 2) continue;
             int randomY = random.nextInt(0, CourtModel.getCourtHeight());
             if (randomY < 5 || randomY > CourtModel.getCourtHeight() - 5) continue;
             int option = random.nextInt(0, 2);

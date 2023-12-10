@@ -22,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 public class LanternaGUITest {
+
     private LanternaGUI gui;
     private KeyObserver keyObserver1;
     private KeyObserver keyObserver2;

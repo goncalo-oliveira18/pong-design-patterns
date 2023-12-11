@@ -32,9 +32,9 @@ public class InstructionView extends View<InstructionModel> {
        // gui.drawText(new Position(3, 45), "$","#FFEA00");
 
       //  gui.drawText(new Position(5,45),"   The first player to reach ","#FFFFFF");  gui.drawText(new Position(34,45), String.valueOf(Game.ENDING_RESULT),"#FFFFFF");  gui.drawText(new Position(36,45)," points wins;","#FFFFFF");
-        gui.drawText(new Position(5,48),"INSIDE THE MENU:","#FFFFFF");
-        gui.drawText(new Position(5,52),"   To navigate within the menu use the ARROWUP and ARROWDOWN key;","#FFFFFF");
-        gui.drawText(new Position(5,56),"   Use the ENTER key to select the option;","#FFFFFF");
+        gui.drawText(new Position(5,52),"INSIDE THE MENU:","#FFFFFF");
+        gui.drawText(new Position(5,56),"   To navigate within the menu use the ARROWUP and ARROWDOWN key;","#FFFFFF");
+        gui.drawText(new Position(5,60),"   Use the ENTER key to select the option;","#FFFFFF");
 
 
         for (int i = 0; i < model.getNumOptions(); i++) {

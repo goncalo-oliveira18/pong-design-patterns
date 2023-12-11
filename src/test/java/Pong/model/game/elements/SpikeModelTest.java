@@ -29,11 +29,11 @@ public class SpikeModelTest {
     public void testSetDirection() {
         SpikeModel spikeSpy = spy(spike);
         spikeSpy.setYDirection(2);
-        assertEquals(2, spike.y_direction);
+        assertEquals(2, spikeSpy.y_direction);
         spikeSpy.setYDirection(3);
-        assertEquals(3, spike.y_direction);
+        assertEquals(3, spikeSpy.y_direction);
         spikeSpy.setYDirection(2);
-        assertEquals(2, spike.y_direction);
+        assertEquals(2, spikeSpy.y_direction);
         verify(spikeSpy, times(2)).setYDirection(2);
         verify(spikeSpy, times(1)).setYDirection(3);
     }

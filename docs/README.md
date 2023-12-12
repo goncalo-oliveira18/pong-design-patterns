@@ -1,9 +1,32 @@
 ## LDTS_0602 - Pong Game
 
-In this exciting multiplayer game, the goal is to defeat your opponent by collecting the most points. The game mainly features two paddles, one on each side, and a ball bouncing between those paddles.
-Along the game, different Power Boxes spawn randomly within the court, influencing the ball. Each player gets a point once the opponent misses the ball.
+# Table of Contents
+- [**LDTS_0602 : Pong Game**](#ldts0602---pong-game)
+- [Table of Contents](#table-of-contents)
+- [Introduction](#introduction)
+- [Authors](#authors)
+- [Implemented Features](#implemented-features)
+- [Design](#design)
+    - [State Pattern Design](#state-pattern-design)
+    - [MVC Pattern Implementation Design](#mvc-pattern-implementation-design)
+    - [Composite Design Pattern](#composite-design-pattern)
+    - [Power-Up Strategy Design Pattern](#power-up-strategy-design-pattern)
+    - [Keyboard Input Handling with Observer Design Pattern](#keyboard-input-handling-with-observer-design-pattern)
+    - [PaddleModel Strategy Design Pattern](#paddlemodel-strategy-design-pattern)
+    - [Dynamic Element Creation with Factory Method Pattern and Abstract Factory](#dynamic-element-creation-with-factory-method-pattern-and-abstract-factory)
+    - [Command Design Pattern for Menus](#command-design-pattern-for-menus)
+    - [Command Design Pattern for In_Game Actions](#command-design-pattern-for-in-game-actions)
+- [Code Smells](#code-smells)
+- [Testing](#testing)
 
-This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás Silva] (up202005846@fe.up.pt) and [Tomás Vinhas] (up202208437@fe.up.pt) for LDTS 2023⁄24.
+
+### INTRODUCTION
+
+In this exciting multiplayer game, the goal is to defeat your opponent by collecting the most points. The game mainly features two paddles, one on each side, and a ball bouncing between those paddles.
+Along the game, different Power Boxes spawn randomly within the court, influencing the ball or the paddles. Each player gets a point once the opponent misses the ball. There's also a spike moving up and down in the middle of the court with the ability to destroy the ball when both collide.
+
+### AUTHORS
+This project was developed by [Pedro Gonçalo Oliveira] (up202208345@fe.up.pt), [Tomás Silva] (up202005846@fe.up.pt) and [Tomás Vinhas] (up202208437@fe.up.pt) for LDTS 2023⁄24.
 
 ### IMPLEMENTED FEATURES
 
@@ -193,12 +216,12 @@ Model classes:
 
 - [ElementModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/ElementModel.java)
 - [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PaddleModel.java)
-- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PowerBoxModel.java)
-- [PowerBoxBallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PowerBoxBallModel.java)
-- [PowerBoxPaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PowerBoxPaddleModel.java)
 - [AutoYMovableModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/AutoYMovableModel.java)
 - [BallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/BallModel.java)
 - [SpikeModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/SpikeModel.java)
+- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/PowerBoxModel.java)
+- [PowerBoxBallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/PowerBoxBallModel.java)
+- [PowerBoxPaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/PowerBoxPaddleModel.java)
 
 View classes:
 - [View](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/View.java)
@@ -281,7 +304,7 @@ The use of the Composite Pattern in the current design allows the following bene
 
 ------
 
-#### Power-Up Strategy Design Pattern Implementation Design
+#### Power-Up Strategy Design Pattern
 
 **Problem in Context**
 
@@ -290,7 +313,7 @@ In the Pong Game project, the implementation of various power-up effects for the
 
 **The Pattern**
 
-The **Strategy** design pattern was selected to address the challenges associated with the power-up effects in the Pong Game. Each Strategy Class implements the PowerStrategy interface and defines a type of power-up, encapsulating each algorithm, and making them interchangeable. This allows the client, PowerBoxModel, to choose the appropriate algorithm at runtime.
+The **Strategy** design pattern was selected to address the challenges associated with the power-up effects in the Pong Game. Each Strategy Class implements the PowerStrategy interface and defines a type of power-up, encapsulating each algorithm, and making them interchangeable. This allows the client, PowerBoxModel, to choose the appropriate algorithm at runtime. There exist two types of PowerStrategy: PowerStrategies that affect the ball (used by the PowerBoxBallModel) and PowerStrategies that affect a paddle (used by PowerBoxPaddleModel).
 
 **Implementation**
 
@@ -306,10 +329,15 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 
 These classes can be found in the following files:
 
-- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerBoxModel.java)
-- [PowerStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerStrategy.java)
-- [ReflectionPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/ReflectionPower.java)
-- [SpeedPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/SpeedPower.java)
+- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/PowerBoxModel.java)
+- [PowerBoxBallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/PowerBoxBallModel.java)
+- [PowerBoxPaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/PowerBoxPaddleModel.java)
+- [PowerStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/PowerStrategy.java)
+- [ReflectionPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/ReflectionPower.java)
+- [SpeedPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/SpeedPower.java)
+- [TeleportPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/TeleportPower.java)
+- [EnlargePower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/EnlargePower.java)
+- [InvertPower](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/InvertPower.java)
 
 **Consequences**
 
@@ -321,7 +349,7 @@ The use of the Strategy Pattern in the current design allows the following benef
 
 ------
 
-#### Keyboard Input Handling with Observer Pattern
+#### Keyboard Input Handling with Observer Design Pattern
 
 **Problem in Context**
 
@@ -336,9 +364,9 @@ The Observer pattern defines a one-to-many dependency between objects so that wh
 **Implementation**
 
 - **Subject-Observer Relationship**: The LanternaGUI class, implementing the GUI interface, acts as the subject that notifies its observers (KeyObserver instances) about keyboard input events.
-- **Observer Interface**: The KeyObserver interface defines the keyPressed method, which is implemented by concrete observers (MenuController and PaddleController). This method allows each observer to independently respond to keyboard input based on its specific responsibilities.
+- **Observer Interface**: The KeyObserver interface defines the keyPressed method, which is implemented by concrete observers. This method allows each observer to independently respond to keyboard input based on its specific responsibilities.
 - **Dynamic Notification**: When there is a keyboard input event, the LanternaGUI notifies its observers by calling their keyPressed methods. Each observer then interprets the input and performs the necessary actions, such as controlling the menu or moving paddles.
-
+- **Liskov Substitution Principle accordance**: Some observers don't depend on keyboard keys such as 'w' or 's'. Therefore, KeyObserver interface only declares functions regarding arrow keys input. Actually, the KeyObserverChar extends KeyObserver, declaring also functions regarding those keyboard keys inputs.
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
 <p align="center" justify="center">
@@ -354,8 +382,14 @@ These classes can be found in the following files:
 - [GUI](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/GUI/GUI.java)
 - [LanternaGUI](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/GUI/LanternaGUI.java)
 - [KeyObserver](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/KeyObserver.java)
-- [MenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/MenuController.java)
-- [PaddleController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/PaddleController.java)
+- [KeyObserverChar](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/KeyObserverChar.java)
+- [MenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/MenuController.java)
+- [MainMenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/MainMenuController.java)
+- [InstructionController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/InstructionController.java)
+- [GameLengthMenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/GameLengthMenuController.java)
+- [WinnerController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/WinnerController.java)
+- [PaddleController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/elements/PaddleController.java)
+
 
 **Consequences**
 
@@ -368,7 +402,7 @@ The use of the Observer Pattern in the current design allows the following benef
 - Reusability: The KeyObserver interface allows for the reuse of observer logic across different game components.
 
 ------
-#### PaddleModel Strategy Design Pattern Implementation Design
+#### PaddleModel Strategy Design Pattern
 
 **Problem in Context**
 
@@ -417,7 +451,7 @@ The use of the Strategy Pattern in the current design allows the following benef
 
 **Problem in Context**
 
-In the Pong game, there is a need to create various game elements such as paddles, balls, and power boxes at different timings. Each of these elements requires specific instantiation logic, and the game may evolve to introduce new types of elements with different creation processes.
+In the Pong game, there is a need to create various game elements such as paddles, balls, spikes, and power boxes at different timings. Each of these elements requires specific instantiation logic, and the game may evolve to introduce new types of elements with different creation processes.
 Therefore, there was the need for flexibility, extensibility, and easy substitution of different types of elements.
 
 **The Pattern**
@@ -426,9 +460,9 @@ The **Factory Method** design pattern The Factory Method Pattern is a creational
 
 **Implementation**
 
-- **Abstract Factory**: The CourtFactory abstract class defines a set of factory methods, each responsible for creating a specific type of game element (createPaddle, createBall, createPowerBox, etc.).
-- **Concrete Factories**: The DefaultCourtFactory and RandomCourtFactory classes extend CourtFactory and provide concrete implementations for the creation of elements. The RandomCourtFactory introduces a new PowerBoxCreator for random power box generation.
-- **Element Creators**: Element creators (PaddleCreator, BallCreator, PowerBoxCreator) encapsulate the logic for creating instances of respective models. These creators are responsible for adding the created models to a list, enabling the dynamic addition of elements.
+- **Abstract Factory**: The Factory and RandomFactory abstract classes define a set of factory methods, responsible for creating specific types of game elements. 
+- **Concrete Factories**: The PlayFactory and CourtFactory, which extend CourtFactory, and CourtRandomFactory, which extends RandomFactory, provide concrete implementations for the creation of elements. The PlayFactory is responsible for creating a PlayModel and a ScoreBoardModel, while the CourtFactory is responsible for creating the CourtModel and its initial elements. The RandomCourtFactory introduces a new PowerBoxCreator for random power box generation.
+- **Element Creators**: Element creators (PaddleCreator, BallCreator, SpikeCreator, PowerBoxCreator) encapsulate the logic for creating instances of respective models. These creators are responsible for adding the created models to a list, enabling the dynamic addition of elements.
 
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
@@ -441,15 +475,22 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <br/>
 The classes related to Abstract Factory can be found in the following files:
 
+- [Factory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/Factory.java)
+- [PlayFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/PlayFactory.java)
 - [CourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/CourtFactory.java)
-- [DefaultCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/DefaultCourtFactory.java)
-- [RandomCourtFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/RandomCourtFactory.java)
+- [RandomFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/RandomFactory.java)
+- [CourtRandomFactory](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/factory/CourtRandomFactory.java)
 
 The classes related to Factory Method can be found in the following files:
 - [ElementCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/ElementCreator.java)
 - [PaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PaddleCreator.java)
-- [PowerBoxCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerBoxCreator.java)
+- [BallCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/BallCreator.java)
+- [SpikeCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/SpikeCreator.java)
+- [PowerBoxBallCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerBoxBallCreator.java)
+- [PowerBoxPaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerBoxPaddleCreator.java)
 - [PowerStrategyCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerStrategyCreator.java)
+- [PowerStrategyBallCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerStrategyBallCreator.java)
+- [PowerStrategyPaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerStrategyPaddleCreator.java)
 
 **Consequences**
 
@@ -462,8 +503,113 @@ The use of the Factory Method Pattern in the current design allows the following
 >**Note**: At the moment, we are considering a change regarding the Abstract Factory classes: a CourtFactory, could possibly also create a CourtModel. The only problem is that, currently, RandomCourtFactory isn't a usual Factory Class, as it only adds PowerBoxes randomly throughout the game. In fact, it doesn't create the initial state of it.
 Not only that, but we are also studying the possibility of implementing Creator classes for View and Controller classes, in order to allow a separation of concerns, scalability and extensibility. It hasn't yet been implemented due to concerns regarding its complexity, which is a big liability, and a tight deadline.
 
+------
+#### Command Design Pattern for Menus
+
+**Problem in Context**
+
+In the Pong game, there are several menus such as MainMenuModel, InstructionModel, GameLengthMenuModel, and WinnerModel. Each menu offers different options like start, exit, play again, etc. Initially, the implementation used direct calls to perform actions associated with menu choices. This approach led to a lack of flexibility, making it challenging to introduce new menu options or modify existing ones without modifying the existing code extensively.
+
+**The Pattern**
+
+The **Command Design Pattern** was chosen to address the issues related to the inflexibility of the initial menu implementation. The Command Pattern encapsulates a request as an object, thereby allowing parameterization of clients with different requests, queuing of requests, and logging of the requests.
+
+**Implementation**
+
+- **Command class**: The Command abstract class has an execute method, representing a generic command.
+- **MenuCommand class**: The MenuCommand abstract class extends Command, adding a getText method, in order to allow the command to be seen when displayed.
+- **Concrete MenuCommand classes**: Each MenuCommand class represents a specific menu option, encapsulating its functionality.
+
+The following figure shows how the pattern’s roles were mapped to the application classes.
+
+<p align="center" justify="center">
+  <img src="image/UML/PaddleStrategy.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 14. PaddleStrategy classes UML Diagram</i></b>
+</p>
+<br/>
+
+These classes can be found in the following files:
+
+- [Command](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/Command.java)
+- [MenuCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/MenuCommand.java)
+- [StartCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/StartCommand.java)
+- [InstructionsCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/InstructionsCommand.java)
+- [ExitCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/ExitCommand.java)
+- [ShortGameCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/ShortGameCommand.java)
+- [MediumGameCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/MediumGameCommand.java)
+- [LongGameCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/LongGameCommand.java)
+- [WinnerCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/WinnerCommand.java)
+- [PlayAgainCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/PlayAgainCommand.java)
+- [ReturnMenuCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/ReturnMenuCommand.java)
+- [NullCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/NullCommand.java)
+
+**Consequences**
+
+The use of the Strategy Pattern in the current design allows the following benefits:
+
+- Flexibility: The Command Pattern allows for the decoupling of senders (menu items) and receivers (menu actions), providing flexibility to add or modify menu options without altering existing code extensively.
+- Simplified Extension: The pattern makes it easier to introduce new menu items by extending the ConcreteMenuItem and ConcreteMenuCommand classes.
+
+However, its implementation also came with a liability:
+- Increased Number of Classes: The pattern introduces additional classes, potentially leading to a larger codebase.
 
 ------
+
+#### Command Design Pattern for In-Game Actions
+
+**Problem in Context**
+
+In the Pong game, managing in-game actions and collisions required a flexible and extensible solution. The initial approach directly handled collisions within the BallController class, leading to a lack of flexibility and making it challenging to introduce new game actions or modify existing ones.
+**The Pattern**
+
+The **Command Design Pattern** was chosen to address the inflexibility and enhance the modularity of in-game actions. The Command Pattern encapsulates requests as objects, allowing the decoupling of senders (collision events) and receivers (game actions), facilitating the addition of new actions without altering existing code.
+
+**Implementation**
+
+- **Command class**: The Command abstract class has an execute method, representing a generic command.
+- **CollisionHandler**: Class responsible for handling collisions and producing a list of commands.
+- **CmdControlledInterface**: Interface implemented by controllers that can receive and execute commands, defining operations to execute and add commands. two abstract classes implement it: CmdControlledElement, for element controllers that rely on commands, and CmdControlled, for non element controllers.
+- **Concrete Command classes**: Each command is responsible for in-game actions.
+
+The following figure shows how the pattern’s roles were mapped to the application classes.
+
+<p align="center" justify="center">
+  <img src="image/UML/PaddleStrategy.drawio.png"/>
+</p>
+<p align="center">
+  <b><i>Image 14. PaddleStrategy classes UML Diagram</i></b>
+</p>
+<br/>
+
+These classes can be found in the following files:
+
+- [Command](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/Command.java)
+- [CreatePowerBoxCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/CreatePowerBoxCommand.java)
+- [InvertBallDirCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/InvertBallDirCommand.java)
+- [LeftScoreCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/LeftScoreCommand.java)
+- [RightScoreCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/RightScoreCommand.java)
+- [PowerBoxBallHitCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/PowerBoxBallHitCommand.java)
+- [PowerBoxPaddleHitCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/PowerBoxBallPaddleCommand.java)
+- [RestartCourtCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/RestartCourtCommand.java)
+
+**Consequences**
+
+The use of the Strategy Pattern in the current design allows the following benefits:
+
+- Flexibility: The Command Pattern decouples collision detection and in-game actions, providing flexibility to add or modify actions without altering existing code.
+- Modularity: The pattern encapsulates individual actions in separate command classes, improving modularity and code organization.
+
+However, its implementation also came with a liability:
+- Complexity: The introduction of commands may add some complexity to the codebase.
+
+
+------
+
+## Code Smells
+
+We have fixed all the errors reported by error-prone. No other major code smells identified.
 
 ### TESTING
 

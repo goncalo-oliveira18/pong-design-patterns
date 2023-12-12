@@ -9,72 +9,61 @@ This project was developed by [Pedro Oliveira] (up202208345@fe.up.pt), [Tomás S
 
 - **Read from keyboard** - Each keyboard key pressed will be processed by the LanternaGUI class.
 - **Collision detection between two objects** - The game analyzes if two objects collide. It will be important for allowing the ball to bounce.
-- **Applying power to the ball when it collides with a Power Box** - When the ball hits a Power Box, its characteristic will change, according to the type of the Power Box.
-- **Random Ball direction** - The initial direction of the ball is randomly chosen.
-- **Ball movement** - The ball is able to move according to its direction and speed.
-- **Random PowerBox Power** - When a PowerBox is created, a random PowerStrategy will be selected.
 - **Paddle Movement** - Each player will control a paddle, moving it up or down. Player One will use the keys 'W' or 'S', while Player Two will use 'Arrow Up' or 'Arrow Down'.
-- **Paddle and Ball drawings** - The Paddles and the Ball are visible in the Game Screen.
-
-The following figure shows how the **Collision detection between two objects** feature was implemented:
-<p align="center" justify="center">
-  <img src="image/Features/Collision.png"/>
-</p>
-<p align="center">
-  <b><i>Image 1. Collision feature</i></b>
-</p>
-<br/>
-
-The following figure shows how the **Applying power to the ball when it collides with a Power Box** feature was implemented:
-
-<p align="center" justify="center">
-  <img src="image/Features/applyPower.png"/>
-</p>
-<p align="center">
-  <b><i>Image 2. Applying power to the ball feature</i></b>
-</p>
-<br/>
-
-The following figure shows the **Paddle and Ball drawings** feature:
-
-<p align="center" justify="center">
-  <img src="image/Features/GameScreen.gif"/>
-</p>
-<p align="center">
-  <b><i>Image 3. Paddle and Ball drawings feature</i></b>
-</p>
-<br>
-
-
-### PLANNED FEATURES
-
-- **Menu** - When the game is initialized, a Menu is displayed.
-- **Game Screen with a ScoreBoard** - After selecting the option to start the game in the Menu, there will be a Game Screen. During the game, each point will update the scoreboard, which will show the current score.
-- **Instructions** - The Instructions Menu option will show the controls for the game.
+- **Random Ball and Spike direction** - The initial direction of the ball and of the spike is randomly chosen.
+- **Ball movement** - The ball is able to move according to its direction and speed.
 - **Bouncing Ball** - The ball should bounce and change its direction when it hits a paddle, a Power Box or the upper and lower walls.
-- **Randomly Spawned Power Boxes** - Along the game, Power Boxes will spawn randomly within the court, with a random Power type.
+- **Randomly Spawned Power Boxes** - Along the game, Power Boxes will spawn randomly within the court, with a random Power type, after a paddle touches the ball.
+- **Random PowerBox Power** - When a PowerBox is created, a random PowerStrategy will be selected.
+- **Applying power to the ball when it collides with a Power Box** - When the ball hits a Power Box, its characteristic will change, according to the type of the Power Box.
+- **Spike moving vertically** -Along the game, a spike moves up and down in the middle of the court. If a ball touches it, the player who last touched it loses the point. 
+- **Game Screen with a ScoreBoard** - After selecting the option to start the game in the Menu, there will be a Game Screen. During the game, each point will update the scoreboard, which will show the current score.
+- **Menu** - When the game is initialized, a Menu is displayed.
+- **Instructions** - The Instructions Menu option will show the controls for the game.
+- **Game's length choice** - Before the game starts, the players have to choose between three game lengths (until one player reaches 3, 5, or 10 points).
+- **Winner Menu** - After the game ends, a menu indicating which player won is displayed. It has the options to restart the game or return to the menu.
 
-
-The following figure shows a Mockup of how the Menu feature will be displayed:
+The following figure shows the **Menu** feature:
 
 <p align="center" justify="center">
-  <img src="image/Mockups/MenuMockup.png"/>
+  <img src="image/Features/Menu.png"/>
 </p>
 <p align="center">
-  <b><i>Image 4. Menu feature</i></b>
+  <b><i>Image 1. Menu feature</i></b>
 </p>
 <br>
 <br/>
 
-The following figure shows a Mockup of how the Game Screen feature will be displayed:
+The following figure shows the **Instructions** feature:
 
 <p align="center" justify="center">
-  <img src="image/Mockups/GameScreenMockup.png"/>
+  <img src="image/Features/Instructions.png"/>
 </p>
 <p align="center">
-  <b><i>Image 5. GameScreen feature</i></b>
+  <b><i>Image 2. Instructions feature</i></b>
 </p>
 <br/>
+
+The following figure shows the **Game's length choice** feature:
+
+<p align="center" justify="center">
+  <img src="image/Features/GameLength.png"/>
+</p>
+<p align="center">
+  <b><i>Image 3. Game's length choice feature</i></b>
+</p>
+<br/>
+
+The following figure shows the presence of the **Ball, Paddles, Spike and randomly spawned PowerBoxes** feature:
+
+<p align="center" justify="center">
+  <img src="image/Features/Court.gif"/>
+</p>
+<p align="center">
+  <b><i>Image 4. Court's elements draw</i></b>
+</p>
+<br>
+
 
 ### DESIGN
 

@@ -5,6 +5,7 @@
 - [Table of Contents](#table-of-contents)
 - [Introduction](#introduction)
 - [Authors](#authors)
+- [How to Play](#how-to-play)
 - [Implemented Features](#implemented-features)
 - [Design](#design)
     - [State Pattern Design](#state-pattern-design)
@@ -28,6 +29,30 @@ Along the game, different Power Boxes spawn randomly within the court, influenci
 ### AUTHORS
 This project was developed by [Pedro Gonçalo Oliveira] (up202208345@fe.up.pt), [Tomás Silva] (up202005846@fe.up.pt) and [Tomás Vinhas] (up202208437@fe.up.pt) for LDTS 2023⁄24.
 
+### HOW TO PLAY
+- `Q`: Close Game Window
+
+###### INSIDE THE MENU
+- **KeyBoard Arrows**:
+    - `ARROW UP` to return to the previous option
+    - `ARROW DOWN` to go to the next option
+    - `ENTER` to select the current option
+###### INSIDE THE GAME
+    
+- `ENTER` to return to the menu
+
+
+- **KeyBoard Arrows for Right Player**:
+    - `ARROW UP` to move the paddle up
+    - `ARROW DOWN` to move the paddle down
+
+
+- **KeyBoard Keys for Left Player**:
+    - `W` to move the paddle up
+    - `S` to move the paddle down
+
+
+
 ### IMPLEMENTED FEATURES
 
 - **Read from keyboard** - Each keyboard key pressed will be processed by the LanternaGUI class.
@@ -46,6 +71,7 @@ This project was developed by [Pedro Gonçalo Oliveira] (up202208345@fe.up.pt), 
 - **Game's length choice** - Before the game starts, the players have to choose between three game lengths (until one player reaches 3, 5, or 10 points).
 - **Winner Menu** - After the game ends, a menu indicating which player won is displayed. It has the options to restart the game or return to the menu.
 
+<br>
 The following figure shows the **Menu** feature:
 
 <p align="center" justify="center">

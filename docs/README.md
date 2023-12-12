@@ -67,16 +67,16 @@ The following figure shows the presence of the **Ball, Paddles, Spike and random
 
 ### DESIGN
 
-#### GameState and MenuState (State Pattern) Design
+#### State Pattern Design
 
 **Problem in Context**
 
-In the Pong Game project, there is the need for managing different screens and options based on the player's input, such as gameplay and menu navigation. We found the State Pattern to be the most suitable for the intended functionality, due to its ability to represent various states independently and enable the easy addition of new states without modifying existing code
+In the Pong Game project, there is the need for managing different screens and options based on the player's input, such as gameplay and menu navigation. We found the State Pattern to be the most suitable for the intended functionality, due to its ability to represent various states independently and enable the easy addition of new states without modifying existing code.
 
 **The Pattern**
 
 The **State** pattern was chosen to allow the navigation stated above. This pattern allows an object (Game) to alter its behavior when its internal state changes, encapsulating each state into a separate class.
-The implemented states are the "MenuState", which corresponds to the initial environment of our game, and the "GameState", applied after the Pong Game starts.
+The implemented states are the "MenuState", which corresponds to the initial environment of our game, "InstructionState", which is applied when a user opts for the instructions button in the menu, "GameLengthState", which is applied right before the game starts in order for the user to choose the game's length, "GameState", applied after the Pong Game starts, and "WinnerState", displayed after there is a winner.
 
 **Implementation**
 
@@ -94,8 +94,11 @@ These classes can be found in the following files:
 
 - [Game](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/Game.java)
 - [State](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/State.java)
-- [MenuState](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/MenuState.java)
-- [GameState](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/GameState.java)
+- [MenuState](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/menu/MenuState.java)
+- [InstructionState](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/menu/InstructionState.java)
+- [GameLengthState](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/menu/GameLengthState.java)
+- [GameState](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/game/GameState.java)
+- [WinnerState](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/state/menu/WinnerState.java)
 
 **Consequences**
 
@@ -158,32 +161,62 @@ These classes can be found in the following files:
 
 Controller classes:
 - [Controller](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/Controller.java)
-- [MenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/MenuController.java)
-- [CourtController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/CourtController.java)
-- [ScoreBoardController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/ScoreBoardController.java)
-- [ElementController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/ElementController.java)
-- [BallController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/BallController.java)
-- [PaddleController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/PaddleController.java)
-- [PowerBoxController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/elements/PowerBoxController.java)
+
+- [MenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/MenuController.java)
+- [MainMenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/MainMenuController.java)
+- [InstructionController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/InstructionController.java)
+- [GameLengthMenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/GameLengthMenuController.java)
+- [WinnerController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/WinnerController.java)
+- 
+- [CmdControlled](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/CmdControlled.java)
+- [PlayController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/PlayController.java)
+- [CourtController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/CourtController.java)
+- [ScoreBoardController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/ScoreBoardController.java)
+
+- [ElementController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/elements/ElementController.java)
+- [PaddleController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/elements/PaddleController.java)
+- [SpikeController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/elements/SpikeController.java)
+- [CmdControlledElement](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/elements/CmdControlledElement.java)
+- [BallController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/elements/BallController.java)
+- [PowerBoxController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/elements/PowerBoxController.java)
 
 Model classes:
-- [MenuModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/MenuModel.java)
-- [CourtModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/CourtModel.java)
-- [ScoreBoardModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/ScoreBoardModel.java)
-- [ElementModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/ElementModel.java)
-- [BallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/BallModel.java)
-- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleModel.java)
-- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerBoxModel.java)
+- [MenuModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/menu/MenuModel.java)
+- [MainMenuModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/menu/MainMenuModel.java)
+- [InstructionModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/menu/InstructionModel.java)
+- [GameLengthMenuModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/menu/GameLengthMenuModel.java)
+- [WinnerModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/menu/WinnerModel.java)
+
+- [PlayModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/PlayModel.java)
+- [CourtModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/CourtModel.java)
+- [ScoreBoardModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/ScoreBoardModel.java)
+
+- [ElementModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/ElementModel.java)
+- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PaddleModel.java)
+- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PowerBoxModel.java)
+- [PowerBoxBallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PowerBoxBallModel.java)
+- [PowerBoxPaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PowerBoxPaddleModel.java)
+- [AutoYMovableModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/AutoYMovableModel.java)
+- [BallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/BallModel.java)
+- [SpikeModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/SpikeModel.java)
 
 View classes:
 - [View](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/View.java)
-- [MenuView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/MenuView.java)
-- [CourtView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/CourtView.java)
-- [ScoreBoardView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/ScoreBoardView.java)
-- [ElementView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/elements/ElementView.java)
-- [BallView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/elements/BallView.java)
-- [PaddleView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/elements/PaddleView.java)
-- [PowerBoxView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/elements/PowerBoxView.java)
+- [MenuView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/menu/MenuView.java)
+- [InstructionView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/menu/InstructionView.java)
+- [WinnerView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/menu/WinnerView.java)
+- [GameLengthView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/menu/GameLengthView.java)
+
+- [PlayView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/game/PlayView.java)
+- [CourtView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/game/CourtView.java)
+- [ScoreBoardView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/game/ScoreBoardView.java)
+
+- [ElementView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/game/elements/ElementView.java)
+- [BallView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/game/elements/BallView.java)
+- [PaddleView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/game/elements/PaddleView.java)
+- [SpikeView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/game/elements/SpikeView.java)
+- [PowerBoxBallView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/game/elements/PowerBoxBallView.java)
+- [PowerBoxPaddleView](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/view/game/elements/PowerBoxPaddleView.java)
 
 
 **Consequences**

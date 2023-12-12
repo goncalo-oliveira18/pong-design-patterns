@@ -216,7 +216,7 @@ Controller classes:
 - [InstructionController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/InstructionController.java)
 - [GameLengthMenuController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/GameLengthMenuController.java)
 - [WinnerController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/menu/WinnerController.java)
-- 
+
 - [CmdControlled](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/CmdControlled.java)
 - [PlayController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/PlayController.java)
 - [CourtController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/CourtController.java)
@@ -458,10 +458,10 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 
 These classes can be found in the following files:
 
-- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleModel.java)
-- [PaddleStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleStrategy.java)
-- [PaddleOneStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleOneStrategy.java)
-- [PaddleTwoStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleTwoStrategy.java)
+- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PaddleModel.java)
+- [PaddleStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PaddleStrategy.java)
+- [PaddleOneStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PaddleOneStrategy.java)
+- [PaddleTwoStrategy](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PaddleTwoStrategy.java)
 
 **Consequences**
 
@@ -512,11 +512,11 @@ The classes related to Factory Method can be found in the following files:
 - [PaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PaddleCreator.java)
 - [BallCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/BallCreator.java)
 - [SpikeCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/SpikeCreator.java)
-- [PowerBoxBallCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerBoxBallCreator.java)
-- [PowerBoxPaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerBoxPaddleCreator.java)
-- [PowerStrategyCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerStrategyCreator.java)
-- [PowerStrategyBallCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerStrategyBallCreator.java)
-- [PowerStrategyPaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/PowerStrategyPaddleCreator.java)
+- [PowerBoxBallCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/power/PowerBoxBallCreator.java)
+- [PowerBoxPaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/power/PowerBoxPaddleCreator.java)
+- [PowerStrategyCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/power/PowerStrategyCreator.java)
+- [PowerStrategyBallCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/power/PowerStrategyBallCreator.java)
+- [PowerStrategyPaddleCreator](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/creator/elements/power/PowerStrategyPaddleCreator.java)
 
 **Consequences**
 
@@ -612,13 +612,13 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 These classes can be found in the following files:
 
 - [Command](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/Command.java)
-- [CreatePowerBoxCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/CreatePowerBoxCommand.java)
-- [InvertBallDirCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/InvertBallDirCommand.java)
-- [LeftScoreCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/LeftScoreCommand.java)
-- [RightScoreCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/RightScoreCommand.java)
-- [PowerBoxBallHitCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/PowerBoxBallHitCommand.java)
-- [PowerBoxPaddleHitCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/PowerBoxBallPaddleCommand.java)
-- [RestartCourtCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/RestartCourtCommand.java)
+- [CreatePowerBoxCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/CreatePowerBoxCommand.java)
+- [InvertBallDirCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/InvertBallDirCommand.java)
+- [LeftScoreCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/LeftScoreCommand.java)
+- [RightScoreCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/RightScoreCommand.java)
+- [PowerBoxBallHitCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/PowerBoxBallHitCommand.java)
+- [PowerBoxPaddleHitCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/PowerBoxBallPaddleCommand.java)
+- [RestartCourtCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/RestartCourtCommand.java)
 
 **Consequences**
 

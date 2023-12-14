@@ -53,13 +53,22 @@ public class BallControllerJqwik {
         assertEquals(1, ball.getYDirection());
     }
     @Property
-    void checkBallLowerCollisions2(@ForAll("NoCollisionBalls") BallModel ball){
+    void checkBallLowerCollisions2(@ForAll("LowerCollisionBalls") BallModel ball){
+        int dirX = ball.getXDirection();
+        ball.setYDirection(1);
+        ballController.checkYColisions(ball);
+        assertEquals(dirX, ball.getXDirection());
+        assertEquals(-1, ball.getYDirection());
+    }
+    @Property
+    void checkBallNoCollisions(@ForAll("NoCollisionBalls") BallModel ball){
         int dirX = ball.getXDirection();
         int dirY = ball.getYDirection();
         ballController.checkYColisions(ball);
         assertEquals(dirX, ball.getXDirection());
         assertEquals(dirY, ball.getYDirection());
     }
+
 
 
     @Provide

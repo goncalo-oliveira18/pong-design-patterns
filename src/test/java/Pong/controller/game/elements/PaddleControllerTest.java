@@ -135,5 +135,17 @@ public class PaddleControllerTest {
         verify(paddleControllerspy,times(0)).enterCase();
 
     }
+    @Test
+    public void moveUp_DownTest(){
+        PaddleModel paddleModel1= mock(PaddleModel.class);
+        PaddleModel paddleModel2= mock(PaddleModel.class);
+        PaddleModel paddleModel3= mock(PaddleModel.class);
+        paddleModelList.add(paddleModel1);
+        paddleModelList.add(paddleModel2);
+        paddleModelList.add(paddleModel3);
+        Position position1 = new Position(0, -1);
+        Position position2 = new Position(0, -100);
+        Position position3 = new Position(30, 0);
+    }
 }
 

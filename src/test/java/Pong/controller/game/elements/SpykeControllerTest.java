@@ -1,5 +1,7 @@
 package Pong.controller.game.elements;
 
+import Pong.GUI.GUI;
+import Pong.Game;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.Position;
@@ -18,12 +20,16 @@ public class SpykeControllerTest {
         private SpikeController spikeController;
         private SpikeModel spikemodel;
         private CourtModel model;
+        private Game game;
+        private GUI gui;
         @BeforeEach
         public void setUp(){
             model = mock(CourtModel.class);
             spikemodel = mock(SpikeModel.class);
             List<SpikeModel> spikeModelList = Arrays.asList(spikemodel);
             spikeController = new SpikeController(model, spikeModelList);
+            game=mock(Game.class);
+            gui=mock(GUI.class);
 
         }
         @Test
@@ -42,7 +48,13 @@ public class SpykeControllerTest {
             verify(spikemodel, times(1)).setPosition(position);
             verifyNoMoreInteractions(spikemodel);
         }
-
+        @Test
+        public void execute(){
+            SpikeController spikeControllerSpy = spy(spikeController);
+            doNothing().when(spikeControllerSpy).move();
+            spikeControllerSpy.execute(game,gui);
+            verify(spikeControllerSpy,times(1)).move();
+        }
 
 
 

@@ -4,9 +4,12 @@ import Pong.controller.game.elements.PaddleController;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.Position;
 import Pong.model.game.elements.PaddleModel;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+
 
 import java.util.Arrays;
 import java.util.List;
@@ -19,6 +22,7 @@ public class PaddleControllerTest {
     private PaddleController paddleController1;
     private List<PaddleModel> paddleModelList;
     private PaddleModel paddleModel;
+    private KeyStroke key;
 
     @BeforeEach
     public void setUp(){
@@ -26,6 +30,7 @@ public class PaddleControllerTest {
         paddleModelList = Arrays.asList(paddleModel);
         CourtModel model = Mockito.mock(CourtModel.class);
         paddleController1=new PaddleController(model, paddleModelList);
+        key=mock(KeyStroke.class);
     }
     @Test
     public void canPaddleMoveTest() {
@@ -65,6 +70,70 @@ public class PaddleControllerTest {
         verify(paddleControllerSpy, times(1)).movePaddle(invalidPosition, paddleModelList.get(0));
         verify(paddleControllerSpy, times(1)).canPaddleMove(invalidPosition, invalidHeight);
         verify(paddleModel, times(0)).setPosition(invalidPosition);
+    }
+    @Test
+    public void keyPressedTest(){
+        PaddleController paddleControllerspy=spy(paddleController1);
+        when(key.getKeyType()).thenReturn(KeyType.Character);
+        when(key.getCharacter()).thenReturn('s');
+        doNothing().when(paddleControllerspy).moveDownOne();
+        paddleControllerspy.keyPressed(key);
+        verify(paddleControllerspy,times(1)).moveDownOne();
+        verify(paddleControllerspy,times(0)).moveUpOne();
+        verify(paddleControllerspy,times(0)).moveUpTwo();
+        verify(paddleControllerspy,times(0)).moveDownTwo();
+        verify(paddleControllerspy,times(0)).enterCase();
+
+        reset(paddleControllerspy);
+        when(key.getKeyType()).thenReturn(KeyType.Character);
+        when(key.getCharacter()).thenReturn('w');
+        doNothing().when(paddleControllerspy).moveUpOne();
+        paddleControllerspy.keyPressed(key);
+        verify(paddleControllerspy,times(0)).moveDownOne();
+        verify(paddleControllerspy,times(1)).moveUpOne();
+        verify(paddleControllerspy,times(0)).moveUpTwo();
+        verify(paddleControllerspy,times(0)).moveDownTwo();
+        verify(paddleControllerspy,times(0)).enterCase();
+
+
+        reset(paddleControllerspy);
+        when(key.getKeyType()).thenReturn(KeyType.ArrowUp);
+        doNothing().when(paddleControllerspy).moveUpTwo();
+        paddleControllerspy.keyPressed(key);
+        verify(paddleControllerspy,times(0)).moveDownOne();
+        verify(paddleControllerspy,times(0)).moveUpOne();
+        verify(paddleControllerspy,times(1)).moveUpTwo();
+        verify(paddleControllerspy,times(0)).moveDownTwo();
+        verify(paddleControllerspy,times(0)).enterCase();
+
+        reset(paddleControllerspy);
+        when(key.getKeyType()).thenReturn(KeyType.ArrowDown);
+        doNothing().when(paddleControllerspy).moveDownTwo();
+        paddleControllerspy.keyPressed(key);
+        verify(paddleControllerspy,times(0)).moveDownOne();
+        verify(paddleControllerspy,times(0)).moveUpOne();
+        verify(paddleControllerspy,times(0)).moveUpTwo();
+        verify(paddleControllerspy,times(1)).moveDownTwo();
+        verify(paddleControllerspy,times(0)).enterCase();
+
+        reset(paddleControllerspy);
+        when(key.getKeyType()).thenReturn(KeyType.Enter);
+        doNothing().when(paddleControllerspy).enterCase();
+        paddleControllerspy.keyPressed(key);
+        verify(paddleControllerspy,times(0)).moveDownOne();
+        verify(paddleControllerspy,times(0)).moveUpOne();
+        verify(paddleControllerspy,times(0)).moveUpTwo();
+        verify(paddleControllerspy,times(0)).moveDownTwo();
+        verify(paddleControllerspy,times(1)).enterCase();
+
+        reset(paddleControllerspy);
+        when(key.getKeyType()).thenReturn(KeyType.Backspace);
+        verify(paddleControllerspy,times(0)).moveDownOne();
+        verify(paddleControllerspy,times(0)).moveUpOne();
+        verify(paddleControllerspy,times(0)).moveUpTwo();
+        verify(paddleControllerspy,times(0)).moveDownTwo();
+        verify(paddleControllerspy,times(0)).enterCase();
+
     }
 }
 

@@ -16,13 +16,13 @@ import static org.mockito.Mockito.*;
 
 public class SpykeControllerTest {
         private SpikeController spikeController;
-        private SpikeModel spike;
+        private SpikeModel spikemodel;
         private CourtModel model;
         @BeforeEach
         public void setUp(){
             model = mock(CourtModel.class);
-            spike = mock(SpikeModel.class);
-            List<SpikeModel> spikeModelList = Arrays.asList(spike);
+            spikemodel = mock(SpikeModel.class);
+            List<SpikeModel> spikeModelList = Arrays.asList(spikemodel);
             spikeController = new SpikeController(model, spikeModelList);
 
         }
@@ -35,13 +35,15 @@ public class SpykeControllerTest {
         public void moveSpikeTest(){
             SpikeController spikeControllerSpy = spy(spikeController);
             Position position = new Position(1, 1);
-            when(spike.move()).thenReturn(position);
+            when(spikemodel.move()).thenReturn(position);
             doNothing().when(spikeControllerSpy).checkYColisions(any());
             spikeControllerSpy.move();
-            verify(spike, times(1)).move();
-            verify(spike, times(1)).setPosition(position);
-            verifyNoMoreInteractions(spike);
+            verify(spikemodel, times(1)).move();
+            verify(spikemodel, times(1)).setPosition(position);
+            verifyNoMoreInteractions(spikemodel);
         }
+
+
 
 
 }

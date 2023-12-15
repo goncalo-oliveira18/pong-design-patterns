@@ -6,7 +6,6 @@ import com.googlecode.lanterna.input.KeyType;
 
 public interface KeyObserver {
 
-    //Temporary implementation!!
     default void keyPressed(KeyStroke key){
         switch(key.getKeyType()) {
             case ArrowUp:

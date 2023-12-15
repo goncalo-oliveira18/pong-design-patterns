@@ -1,11 +1,14 @@
 package Pong.controller.menu;
 
 import Pong.Game;
+import Pong.controller.game.elements.PaddleController;
 import Pong.model.command.menu.*;
 import Pong.model.menu.GameLengthMenuModel;
 import Pong.model.menu.InstructionModel;
 import Pong.model.menu.MainMenuModel;
 import Pong.model.menu.WinnerModel;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -23,6 +26,7 @@ import static org.mockito.Mockito.*;
         private GameLengthMenuController gameLengthMenuController;
         private GameLengthMenuModel gameLengthMenuModel;
         private Game game;
+        private KeyStroke key;
 
         @BeforeEach
         public void setUp(){
@@ -35,6 +39,7 @@ import static org.mockito.Mockito.*;
             winnerController=new WinnerController(winnerModel);
             gameLengthMenuModel=spy(new GameLengthMenuModel(game));
             gameLengthMenuController=new GameLengthMenuController(gameLengthMenuModel);
+            key=mock(KeyStroke.class);
 
 
 
@@ -90,6 +95,39 @@ import static org.mockito.Mockito.*;
 
 
 
+
+        }
+        @Test
+        public void keyPressedTest(){
+            MenuController mainMenuControllerSpy=spy(mainMenuController);
+            when(key.getKeyType()).thenReturn(KeyType.ArrowUp);
+            doNothing().when(mainMenuControllerSpy).moveUpTwo();
+            mainMenuControllerSpy.keyPressed(key);
+            verify(mainMenuControllerSpy,times(1)).moveUpTwo();
+            verify(mainMenuControllerSpy,times(0)).moveDownTwo();
+            verify(mainMenuControllerSpy,times(0)).enterCase();
+
+            reset(mainMenuControllerSpy);
+            when(key.getKeyType()).thenReturn(KeyType.ArrowDown);
+            doNothing().when(mainMenuControllerSpy).moveDownTwo();
+            mainMenuControllerSpy.keyPressed(key);
+            verify(mainMenuControllerSpy,times(0)).moveUpTwo();
+            verify(mainMenuControllerSpy,times(1)).moveDownTwo();
+            verify(mainMenuControllerSpy,times(0)).enterCase();
+
+            reset(mainMenuControllerSpy);
+            when(key.getKeyType()).thenReturn(KeyType.Enter);
+            doNothing().when(mainMenuControllerSpy).enterCase();
+            mainMenuControllerSpy.keyPressed(key);
+            verify(mainMenuControllerSpy,times(0)).moveUpTwo();
+            verify(mainMenuControllerSpy,times(0)).moveDownTwo();
+            verify(mainMenuControllerSpy,times(1)).enterCase();
+
+            reset(mainMenuControllerSpy);
+            when(key.getKeyType()).thenReturn(KeyType.Backspace);
+            verify(mainMenuControllerSpy,times(0)).moveUpTwo();
+            verify(mainMenuControllerSpy,times(0)).moveDownTwo();
+            verify(mainMenuControllerSpy,times(0)).enterCase();
 
         }
 

@@ -2,6 +2,7 @@ package Pong.controller.menu;
 
 import Pong.Game;
 import Pong.model.command.menu.*;
+import Pong.model.menu.GameLengthMenuModel;
 import Pong.model.menu.InstructionModel;
 import Pong.model.menu.MainMenuModel;
 import Pong.model.menu.WinnerModel;
@@ -19,6 +20,8 @@ import static org.mockito.Mockito.*;
         private InstructionModel instructionModel;
         private MenuController winnerController;
         private WinnerModel winnerModel;
+        private GameLengthMenuController gameLengthMenuController;
+        private GameLengthMenuModel gameLengthMenuModel;
         private Game game;
 
         @BeforeEach
@@ -30,6 +33,9 @@ import static org.mockito.Mockito.*;
             instructionController=new InstructionController(instructionModel);
             winnerModel=spy(new WinnerModel(game));
             winnerController=new WinnerController(winnerModel);
+            gameLengthMenuModel=spy(new GameLengthMenuModel(game));
+            gameLengthMenuController=new GameLengthMenuController(gameLengthMenuModel);
+
 
 
         }
@@ -56,6 +62,7 @@ import static org.mockito.Mockito.*;
             reset(mainMenuModel);
             when(mainMenuModel.getCurrentOption()).thenReturn(2);
             mainMenuController.enterCase();
+
             assertTrue(mainMenuController.selectedMenuCommand instanceof ExitCommand);
             when(winnerModel.getCurrentOption()).thenReturn(0);
             winnerController.enterCase();
@@ -65,6 +72,22 @@ import static org.mockito.Mockito.*;
             when(winnerModel.getCurrentOption()).thenReturn(1);
             winnerController.enterCase();
             assertTrue(winnerController.selectedMenuCommand instanceof ReturnMenuCommand);
+
+
+            when(gameLengthMenuModel.getCurrentOption()).thenReturn(1);
+            gameLengthMenuController.enterCase();
+            verify(gameLengthMenuModel,Mockito.times(1)).getOption(gameLengthMenuModel.getCurrentOption());
+            assertTrue(gameLengthMenuController.selectedMenuCommand instanceof MediumGameCommand);
+            reset(gameLengthMenuModel);
+            when(gameLengthMenuModel.getCurrentOption()).thenReturn(0);
+            gameLengthMenuController.enterCase();
+            verify(gameLengthMenuModel,Mockito.times(1)).getOption(gameLengthMenuModel.getCurrentOption());
+            assertTrue(gameLengthMenuController.selectedMenuCommand instanceof ShortGameCommand);
+            reset(gameLengthMenuModel);
+            when(gameLengthMenuModel.getCurrentOption()).thenReturn(2);
+            gameLengthMenuController.enterCase();
+            assertTrue(gameLengthMenuController.selectedMenuCommand instanceof LongGameCommand);
+
 
 
 

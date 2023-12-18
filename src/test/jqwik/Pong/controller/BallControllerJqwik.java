@@ -11,6 +11,7 @@ import org.mockito.MockitoAnnotations;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
 
 public class BallControllerJqwik {
     private BallController ballController;
@@ -25,7 +26,8 @@ public class BallControllerJqwik {
     @BeforeProperty
     void setup() {
         MockitoAnnotations.openMocks(this);
-        ballController = new BallController(model, Arrays.asList(ballModel3, ballModel2, ballModel1));
+        when(model.getBalls()).thenReturn(Arrays.asList(ballModel3, ballModel2, ballModel1));
+        ballController = new BallController(model);
     }
 
     @Property

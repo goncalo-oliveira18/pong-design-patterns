@@ -3,17 +3,15 @@ package Pong.controller.game.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.KeyObserverChar;
-import Pong.controller.game.ScoreBoardController;
 import Pong.model.command.menu.MenuCommand;
 import Pong.model.command.menu.ReturnMenuCommand;
 import Pong.model.game.CourtModel;
-import Pong.model.game.elements.Position;
 import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.Position;
 
 import java.awt.*;
 import java.io.IOException;
 import java.util.List;
-import java.util.logging.Logger;
 
 import static Pong.Game.logger;
 import static java.util.logging.Level.INFO;
@@ -22,9 +20,9 @@ public class  PaddleController extends ElementController implements KeyObserverC
     private List<PaddleModel> paddleModelList;
     private boolean exit = false;
 
-    public PaddleController(CourtModel model, List<PaddleModel> paddleModelList) {
+    public PaddleController(CourtModel model) {
         super(model);
-        this.paddleModelList = paddleModelList;
+        this.paddleModelList = model.getPaddles();
     }
 
     @Override

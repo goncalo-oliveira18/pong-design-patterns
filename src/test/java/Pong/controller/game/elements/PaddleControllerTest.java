@@ -1,9 +1,8 @@
 package Pong.controller.game.elements;
 
-import Pong.controller.game.elements.PaddleController;
 import Pong.model.game.CourtModel;
-import Pong.model.game.elements.Position;
 import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -25,7 +24,8 @@ public class PaddleControllerTest {
         paddleModel = Mockito.mock(PaddleModel.class);
         paddleModelList = Arrays.asList(paddleModel);
         CourtModel model = Mockito.mock(CourtModel.class);
-        paddleController1=new PaddleController(model, paddleModelList);
+        when(model.getPaddles()).thenReturn(paddleModelList);
+        paddleController1 = new PaddleController(model);
     }
     @Test
     public void canPaddleMoveTest() {

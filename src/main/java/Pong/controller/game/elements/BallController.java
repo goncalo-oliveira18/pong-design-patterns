@@ -10,9 +10,9 @@ import java.util.List;
 
 public class BallController extends CmdControlledElement implements AutoYMovableController<BallModel>{
     List<BallModel> ballModelList;
-    public BallController(CourtModel model, List<BallModel> ballModelList){
+    public BallController(CourtModel model){
         super(model);
-        this.ballModelList = ballModelList;
+        this.ballModelList = model.getBalls();
     }
 
     @Override

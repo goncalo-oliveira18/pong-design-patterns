@@ -1,15 +1,14 @@
 package Pong.controller.game.elements;
 
 import Pong.model.game.CourtModel;
-import Pong.model.game.elements.Position;
 import Pong.model.game.elements.BallModel;
+import Pong.model.game.elements.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
@@ -22,7 +21,8 @@ public class BallControllerTest {
         model = mock(CourtModel.class);
         ball = mock(BallModel.class);
         List<BallModel> ballModelList = Arrays.asList(ball);
-        ballController = new BallController(model, ballModelList);
+        when(model.getBalls()).thenReturn(ballModelList);
+        ballController = new BallController(model);
 
     }
     @Test

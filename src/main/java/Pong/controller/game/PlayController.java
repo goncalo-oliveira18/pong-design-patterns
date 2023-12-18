@@ -47,16 +47,16 @@ public class PlayController extends CmdControlled<PlayModel>{
         return new ScoreBoardController(model.getScoreBoardModel());
     }
     private PaddleController createPaddleController(){
-        return new PaddleController(model.getCourtModel(), model.getCourtModel().getPaddles());
+        return new PaddleController(model.getCourtModel());
     }
     private BallController createBallController(){
-        return new BallController(model.getCourtModel(), model.getCourtModel().getBalls());
+        return new BallController(model.getCourtModel());
     }
     private PowerBoxController createPowerBoxController(){
-        return new PowerBoxController(model.getCourtModel(), model.getCourtModel().getPowerBoxesBall(), model.getCourtModel().getPowerBoxesPaddle());
+        return new PowerBoxController(model.getCourtModel());
     }
     private SpikeController createSpikeController(){
-        return new SpikeController(model.getCourtModel(), model.getCourtModel().getSpikes());
+        return new SpikeController(model.getCourtModel());
     }
     public CourtController getCourtController(){return courtController;}
     public ScoreBoardController getScoreBoardController(){return scoreBoardController;}

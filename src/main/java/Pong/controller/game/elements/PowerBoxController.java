@@ -2,10 +2,7 @@ package Pong.controller.game.elements;
 
 import Pong.GUI.GUI;
 import Pong.Game;
-import Pong.model.command.Command;
 import Pong.model.game.CourtModel;
-import Pong.model.game.elements.BallModel;
-import Pong.model.game.elements.PaddleModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 
@@ -22,10 +19,10 @@ public class PowerBoxController extends CmdControlledElement{
     private List<PowerBoxPaddleModel> powerBoxPaddleList;
     private List<PowerBoxBallModel> powerBoxesBallToRemove;
     private List<PowerBoxPaddleModel> powerBoxesPaddleToRemove;
-    public PowerBoxController(CourtModel model, List<PowerBoxBallModel> powerBoxModelList, List<PowerBoxPaddleModel> powerBoxPaddleList) {
+    public PowerBoxController(CourtModel model) {
         super(model);
-        this.powerBoxBallList = powerBoxModelList;
-        this.powerBoxPaddleList = powerBoxPaddleList;
+        this.powerBoxBallList = model.getPowerBoxesBall();
+        this.powerBoxPaddleList = model.getPowerBoxesPaddle();
         powerBoxesBallToRemove = new ArrayList<>();
         powerBoxesPaddleToRemove = new ArrayList<>();
     }

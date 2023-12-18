@@ -3,16 +3,15 @@ package Pong.controller.game.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.game.CourtModel;
-import Pong.model.game.elements.AutoYMovableModel;
 import Pong.model.game.elements.SpikeModel;
 
 import java.util.List;
 
 public class SpikeController extends ElementController implements AutoYMovableController<SpikeModel> {
     List<SpikeModel> spikeModelList;
-    public SpikeController(CourtModel model, List<SpikeModel> spikeModelList) {
+    public SpikeController(CourtModel model) {
         super(model);
-        this.spikeModelList = spikeModelList;
+        this.spikeModelList = model.getSpikes();
     }
 
     @Override

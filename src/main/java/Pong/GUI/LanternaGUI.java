@@ -12,7 +12,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import Pong.model.game.elements.Position;
-
+import Pong.GUI.GUI;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;

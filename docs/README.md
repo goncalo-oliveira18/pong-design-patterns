@@ -288,13 +288,12 @@ However, its implementation also came with a liability:
 
 **Problem in Context**
 
-When we started developing the model for the Pong Game, the need arose to implement a robust collision detection mechanism to handle interactions between various game elements such as the ball, paddles, and power boxes.
-The challenge was to design a flexible and scalable collision detection system, which would allow the ball to bounce.
+The Pong game involves multiple game elements such as balls, paddles, power boxes, and spikes. Each of these elements shares common characteristics like position, width, and height, being able to collide with each other. However, each element type also has its own specific behavior.
 
 **The Pattern**
 
-The **Composite Pattern** is employed to create a unified structure for game elements by introducing an abstract class, ElementModel, and its concrete inheritors (BallModel, PaddleModel, PowerBoxModel).
-This pattern allows treating individual objects and compositions of objects uniformly. It simplifies the collision detection process by providing a common interface for interacting with different types of game elements.
+The **Composite Pattern** is employed to create a unified structure for game elements by introducing an abstract class, ElementModel, and its concrete inheritors (BallModel, PaddleModel, PowerBoxBallModel, PowerBoxPaddleModel, SpikeModel).
+This pattern allows treating individual objects and compositions of objects uniformly, each with its own position, width and height, which in turn helps to simplify the collision detection process.
 
 **Implementation**
 
@@ -312,22 +311,21 @@ The following figures show how the pattern’s roles were mapped to the applicat
 These classes can be found in the following files:
 
 Model classes:
-- [ElementModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/ElementModel.java)
-- [BallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/BallModel.java)
-- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PaddleModel.java)
-- [PowerBoxModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/elements/PowerBoxModel.java)
+- [ElementModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/ElementModel.java)
+- [BallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/BallModel.java)
+- [PaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/PaddleModel.java)
+- [SpikeModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/SpikeModel.java)
+- [PowerBoxBallModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/PowerBoxBallModel.java)
+- [PowerBoxPaddleModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/game/elements/power/PowerBoxPaddleModel.java)
 
 
 **Consequences**
 
 The use of the Composite Pattern in the current design allows the following benefits:
 
-- Unified Collision Detection: The Composite Pattern provides a unified structure for collision detection, treating individual elements and compositions uniformly. This simplifies the overall collision handling process.
-
-- Scalability: As new game elements are introduced, extending the system is straightforward. Concrete components encapsulate their collision detection logic, promoting a scalable and modular design.
-
-- Flexibility: The pattern allows for handling complex collisions involving multiple elements, contributing to the adaptability and extensibility of the collision detection system.
-
+- Uniform Interface: All concrete element classes share a common interface, allowing them to be treated uniformly.
+- Code Reusability: Common functionality, such as collision detection, is implemented in the base class, promoting code reusability.
+- Flexibility: New element types can be easily added by extending the ElementModel base class.
 ------
 
 #### Power-Up Strategy Design Pattern
@@ -571,6 +569,8 @@ These classes can be found in the following files:
 - [ReturnMenuCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/ReturnMenuCommand.java)
 - [NullCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/menu/NullCommand.java)
 
+
+
 **Consequences**
 
 The use of the Strategy Pattern in the current design allows the following benefits:
@@ -588,6 +588,7 @@ However, its implementation also came with a liability:
 **Problem in Context**
 
 In the Pong game, managing in-game actions and collisions required a flexible and extensible solution. The initial approach directly handled collisions within the BallController class, leading to a lack of flexibility and making it challenging to introduce new game actions or modify existing ones.
+
 **The Pattern**
 
 The **Command Design Pattern** was chosen to address the inflexibility and enhance the modularity of in-game actions. The Command Pattern encapsulates requests as objects, allowing the decoupling of senders (collision events) and receivers (game actions), facilitating the addition of new actions without altering existing code.
@@ -619,6 +620,11 @@ These classes can be found in the following files:
 - [PowerBoxBallHitCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/PowerBoxBallHitCommand.java)
 - [PowerBoxPaddleHitCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/PowerBoxBallPaddleCommand.java)
 - [RestartCourtCommand](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/command/game/RestartCourtCommand.java)
+
+
+- [CmdControlledInterface](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/CmdControlledInterface.java)
+- [CmdControlled](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/CmdControlled.java)
+- [CmdControlledElement](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/elements/CmdControlledElement.java)
 
 **Consequences**
 

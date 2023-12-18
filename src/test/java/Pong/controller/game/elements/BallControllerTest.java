@@ -23,7 +23,8 @@ public class BallControllerTest {
         model = mock(CourtModel.class);
         ball = mock(BallModel.class);
         List<BallModel> ballModelList = Arrays.asList(ball);
-        ballController = new BallController(model, ballModelList);
+        when(model.getBalls()).thenReturn(ballModelList);
+        ballController = new BallController(model);
         paddle=mock(PaddleModel.class);
 
     }

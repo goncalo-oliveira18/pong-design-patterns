@@ -1,9 +1,7 @@
 package Pong.controller;
 
-import Pong.controller.game.elements.BallController;
 import Pong.controller.game.elements.SpikeController;
 import Pong.model.game.CourtModel;
-import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.SpikeModel;
 import net.jqwik.api.*;
 import net.jqwik.api.lifecycle.BeforeProperty;
@@ -13,6 +11,7 @@ import org.mockito.MockitoAnnotations;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
 
 public class SpikeControllerjqwik {
     private SpikeController spikeController;
@@ -27,7 +26,8 @@ public class SpikeControllerjqwik {
     @BeforeProperty
     void setup() {
         MockitoAnnotations.openMocks(this);
-        spikeController = new SpikeController(model, Arrays.asList(spikeModel1, spikeModel2, spikeModel3));
+        when(model.getSpikes()).thenReturn(Arrays.asList(spikeModel1, spikeModel2, spikeModel3));
+        spikeController = new SpikeController(model);
     }
 
     @Property

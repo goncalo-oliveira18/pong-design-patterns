@@ -1,15 +1,13 @@
 package Pong.controller.game.elements;
 
-import Pong.controller.game.elements.PaddleController;
 import Pong.model.game.CourtModel;
-import Pong.model.game.elements.Position;
 import Pong.model.game.elements.PaddleModel;
+import Pong.model.game.elements.Position;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-
 
 import java.util.Arrays;
 import java.util.List;
@@ -29,7 +27,8 @@ public class PaddleControllerTest {
         paddleModel = Mockito.mock(PaddleModel.class);
         paddleModelList = Arrays.asList(paddleModel);
         CourtModel model = Mockito.mock(CourtModel.class);
-        paddleController1=new PaddleController(model, paddleModelList);
+        when(model.getPaddles()).thenReturn(paddleModelList);
+        paddleController1=new PaddleController(model);
         key=mock(KeyStroke.class);
     }
     @Test
@@ -134,6 +133,19 @@ public class PaddleControllerTest {
         verify(paddleControllerspy,times(0)).moveDownTwo();
         verify(paddleControllerspy,times(0)).enterCase();
 
+    }
+    @Test
+    public void moveUp_DownTest(){
+        /*
+        PaddleModel paddleModel1= mock(PaddleModel.class);
+        PaddleModel paddleModel2= mock(PaddleModel.class);
+        PaddleModel paddleModel3= mock(PaddleModel.class);
+        paddleModelList.add(paddleModel1);
+        paddleModelList.add(paddleModel2);
+        paddleModelList.add(paddleModel3);
+        Position position1 = new Position(0, -1);
+        Position position2 = new Position(0, -100);
+        Position position3 = new Position(30, 0);*/
     }
 }
 

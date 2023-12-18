@@ -1,12 +1,13 @@
 package Pong.model.creator.factory;
 
+import Pong.model.creator.elements.power.PowerBoxBallCreator;
+import Pong.model.creator.elements.power.PowerBoxPaddleCreator;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.power.PowerBoxBallModel;
 import Pong.model.game.elements.power.PowerBoxModel;
 import Pong.model.game.elements.power.PowerBoxPaddleModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -92,5 +93,21 @@ public class CourtRandomFactoryTest {
         verify(powerBox, times(0)).collision(powerBoxPaddle2);
         boolean result = courtRandomFactory.isAvailable(powerBox, powerBoxBallList, powerBoxPaddleList);
         assert !result;
+    }
+
+    @Test
+    public void createElementsTest(){
+        CourtRandomFactory courtRandomFactorySpy = spy(courtRandomFactory);
+        PowerBoxPaddleCreator powerBoxPaddleCreator = mock(PowerBoxPaddleCreator.class);
+        doNothing().when(powerBoxPaddleCreator).create(anyList());
+        courtRandomFactorySpy.powerBoxPaddleCreator = powerBoxPaddleCreator;
+        PowerBoxBallCreator powerBoxBallCreator = mock(PowerBoxBallCreator.class);
+        doNothing().when(powerBoxBallCreator).create(anyList());
+        courtRandomFactorySpy.powerBoxBallCreator = powerBoxBallCreator;
+
+        courtRandomFactorySpy.createElements();
+        verify(courtRandomFactorySpy, times(1)).createElements();
+        verify(powerBoxPaddleCreator, atMost(1)).create(anyList());
+        verify(powerBoxBallCreator, atMost(1)).create(anyList());
     }
 }

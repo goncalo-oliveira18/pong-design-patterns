@@ -3,7 +3,6 @@ package Pong.controller.game.elements;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.model.game.CourtModel;
-import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.Position;
 import Pong.model.game.elements.SpikeModel;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,7 +26,8 @@ public class SpykeControllerTest {
             model = mock(CourtModel.class);
             spikemodel = mock(SpikeModel.class);
             List<SpikeModel> spikeModelList = Arrays.asList(spikemodel);
-            spikeController = new SpikeController(model, spikeModelList);
+            when(model.getSpikes()).thenReturn(spikeModelList);
+            spikeController = new SpikeController(model);
             game=mock(Game.class);
             gui=mock(GUI.class);
 

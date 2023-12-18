@@ -12,8 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CourtRandomFactory extends RandomFactory {
-    private PowerBoxBallCreator powerBoxBallCreator;
-    private PowerBoxPaddleCreator powerBoxPaddleCreator;
+    PowerBoxBallCreator powerBoxBallCreator;
+    PowerBoxPaddleCreator powerBoxPaddleCreator;
     private CourtModel courtModel;
     private MyRandom random;
 

@@ -125,6 +125,24 @@ public class GameTest {
     public void getGUITest(){
         assertEquals(gui, game.getGUI());
     }
+    @Test
+    public void setEndingResultTest(){
+        game.endingResult = 5;
+        int endingResult1 = 10;
+        assertNotEquals(endingResult1, game.endingResult);
+        game.setEndingResult(endingResult1);
+        assertEquals(endingResult1, game.endingResult);
+        int endingResult2 = 3;
+        game.setEndingResult(endingResult2);
+        assertEquals(endingResult2, game.endingResult);
+    }
 
+    @Test
+    public void getEndingResultTest(){
+        game.endingResult = 5;
+        assertEquals(5, game.getEndingResult());
+        game.endingResult = 7;
+        assertEquals(7, game.getEndingResult());
+    }
 
 }

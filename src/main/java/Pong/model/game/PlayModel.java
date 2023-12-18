@@ -4,7 +4,7 @@ import Pong.model.Model;
 import Pong.model.creator.factory.CourtFactory;
 
 public class PlayModel extends Model {
-    private boolean restartedFlag;
+    boolean restartedFlag;
     private CourtFactory courtFactory;
     private CourtModel courtModel;
     private ScoreBoardModel scoreBoardModel;

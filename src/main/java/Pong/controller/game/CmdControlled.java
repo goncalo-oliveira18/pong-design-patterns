@@ -1,5 +1,7 @@
 package Pong.controller.game;
 
+import Pong.GUI.GUI;
+import Pong.Game;
 import Pong.controller.Controller;
 import Pong.model.command.Command;
 
@@ -27,6 +29,8 @@ public abstract class CmdControlled<T> extends Controller<T> implements CmdContr
             commandList.remove(0);
         }
     }
+    @Override
+    public abstract void execute(Game game, GUI gui);
 
     @Override
     public void addCommand(Command command) {

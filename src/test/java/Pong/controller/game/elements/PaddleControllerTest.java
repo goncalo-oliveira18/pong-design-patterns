@@ -9,7 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -25,7 +25,8 @@ public class PaddleControllerTest {
     @BeforeEach
     public void setUp(){
         paddleModel = Mockito.mock(PaddleModel.class);
-        paddleModelList = Arrays.asList(paddleModel);
+        paddleModelList = new ArrayList<>();
+        paddleModelList.add(paddleModel);
         CourtModel model = Mockito.mock(CourtModel.class);
         when(model.getPaddles()).thenReturn(paddleModelList);
         paddleController1=new PaddleController(model);
@@ -135,17 +136,77 @@ public class PaddleControllerTest {
 
     }
     @Test
-    public void moveUp_DownTest(){
-        /*
+    public void moveUpOneTest(){
         PaddleModel paddleModel1= mock(PaddleModel.class);
         PaddleModel paddleModel2= mock(PaddleModel.class);
         PaddleModel paddleModel3= mock(PaddleModel.class);
+        when(paddleModel.moveUpOne()).thenReturn(new Position(0, 0));
+        when(paddleModel1.moveUpOne()).thenReturn(new Position(0, 0));
+        when(paddleModel2.moveUpOne()).thenReturn(new Position(0, 0));
+        when(paddleModel3.moveUpOne()).thenReturn(new Position(0, 0));
         paddleModelList.add(paddleModel1);
         paddleModelList.add(paddleModel2);
         paddleModelList.add(paddleModel3);
-        Position position1 = new Position(0, -1);
-        Position position2 = new Position(0, -100);
-        Position position3 = new Position(30, 0);*/
+        paddleController1.moveUpOne();
+        verify(paddleModel, times(1)).moveUpOne();
+        verify(paddleModel1, times(1)).moveUpOne();
+        verify(paddleModel2, times(1)).moveUpOne();
+        verify(paddleModel3, times(1)).moveUpOne();
+    }
+    @Test
+    public void moveUpTwoTest(){
+        PaddleModel paddleModel1= mock(PaddleModel.class);
+        PaddleModel paddleModel2= mock(PaddleModel.class);
+        PaddleModel paddleModel3= mock(PaddleModel.class);
+        when(paddleModel.moveUpTwo()).thenReturn(new Position(0, 0));
+        when(paddleModel1.moveUpTwo()).thenReturn(new Position(0, 0));
+        when(paddleModel2.moveUpTwo()).thenReturn(new Position(0, 0));
+        when(paddleModel3.moveUpTwo()).thenReturn(new Position(0, 0));
+        paddleModelList.add(paddleModel1);
+        paddleModelList.add(paddleModel2);
+        paddleModelList.add(paddleModel3);
+        paddleController1.moveUpTwo();
+        verify(paddleModel, times(1)).moveUpTwo();
+        verify(paddleModel1, times(1)).moveUpTwo();
+        verify(paddleModel2, times(1)).moveUpTwo();
+        verify(paddleModel3, times(1)).moveUpTwo();
+    }
+    @Test
+    public void moveDownOneTest(){
+        PaddleModel paddleModel1= mock(PaddleModel.class);
+        PaddleModel paddleModel2= mock(PaddleModel.class);
+        PaddleModel paddleModel3= mock(PaddleModel.class);
+        when(paddleModel.moveDownOne()).thenReturn(new Position(0, 0));
+        when(paddleModel1.moveDownOne()).thenReturn(new Position(0, 0));
+        when(paddleModel2.moveDownOne()).thenReturn(new Position(0, 0));
+        when(paddleModel3.moveDownOne()).thenReturn(new Position(0, 0));
+        paddleModelList.add(paddleModel1);
+        paddleModelList.add(paddleModel2);
+        paddleModelList.add(paddleModel3);
+        paddleController1.moveDownOne();
+        verify(paddleModel, times(1)).moveDownOne();
+        verify(paddleModel1, times(1)).moveDownOne();
+        verify(paddleModel2, times(1)).moveDownOne();
+        verify(paddleModel3, times(1)).moveDownOne();
+    }
+    @Test
+    public void moveDownTwoTest(){
+        PaddleModel paddleModel1= mock(PaddleModel.class);
+        PaddleModel paddleModel2= mock(PaddleModel.class);
+        PaddleModel paddleModel3= mock(PaddleModel.class);
+        when(paddleModel.moveDownTwo()).thenReturn(new Position(0, 0));
+        when(paddleModel1.moveDownTwo()).thenReturn(new Position(0, 0));
+        when(paddleModel2.moveDownTwo()).thenReturn(new Position(0, 0));
+        when(paddleModel3.moveDownTwo()).thenReturn(new Position(0, 0));
+        paddleModelList.add(paddleModel1);
+        paddleModelList.add(paddleModel2);
+        paddleModelList.add(paddleModel3);
+        paddleController1.moveDownTwo();
+        verify(paddleModel, times(1)).moveDownTwo();
+        verify(paddleModel1, times(1)).moveDownTwo();
+        verify(paddleModel2, times(1)).moveDownTwo();
+        verify(paddleModel3, times(1)).moveDownTwo();
+
     }
 }
 

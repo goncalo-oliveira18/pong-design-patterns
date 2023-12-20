@@ -1,10 +1,12 @@
 package Pong.controller.game.elements;
 
+import Pong.GUI.GUI;
+import Pong.Game;
 import Pong.model.command.Command;
 import Pong.model.game.CourtModel;
+import Pong.model.game.elements.BallModel;
 import Pong.model.game.elements.PaddleModel;
 import Pong.model.game.elements.Position;
-import Pong.model.game.elements.BallModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -130,4 +132,28 @@ public class BallControllerTest {
         assertEquals(command2, ballController.commandList.get(1));
     }
 
+    @Test
+    public void handleCollisionWithPaddleTest(){
+        BallController ballControllerSpy = spy(ballController);
+        when(ball.getPosition()).thenReturn(new Position(0, 0));
+        doReturn(1).when(ballControllerSpy).calculatePenetrationDepth(any(), any());
+        ballControllerSpy.handleCollisionWithPaddle(ball, paddle);
+        verify(ball, times(1)).setPosition(any(Position.class));
+        verify(ball, times(2)).getPosition();
+        verify(ball, times(1)).getXDirection();
+        doReturn(0).when(ballControllerSpy).calculatePenetrationDepth(any(), any());
+        doReturn(-1).when(ballControllerSpy).calculatePenetrationDepth(any(), any());
+        verifyNoMoreInteractions(ball);
+    }
+    @Test
+    public void execute(){
+        Game game = mock(Game.class);
+        GUI gui = mock(GUI.class);
+        BallController ballControllerSpy = spy(ballController);
+        doNothing().when(ballControllerSpy).executeCommands();
+        doNothing().when(ballControllerSpy).move();
+        ballControllerSpy.execute(game , gui);
+        verify(ballControllerSpy, times(1)).executeCommands();
+        verify(ballControllerSpy, times(1)).move();
+    }
 }

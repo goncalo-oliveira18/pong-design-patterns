@@ -1,0 +1,161 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PowerBoxModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.game.elements.power</a>
+</div>
+
+<h1>Coverage Summary for Class: PowerBoxModel (Pong.model.game.elements.power)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PowerBoxModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$3HZoIilz</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$8pe0SFqK</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$954Z1r6j</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$c14m0Z2G</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$dteYFsHZ</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$JmXH3lhD</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$m9RZ3YMy</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$QtHszbY3</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$yskdPfkc</td>
+  </tr>
+  <tr>
+    <td class="name">PowerBoxModel$MockitoMock$32995134$auxiliary$zCSITcwA</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.game.elements.power;
+&nbsp;
+&nbsp;import Pong.model.game.elements.ElementModel;
+&nbsp;import com.googlecode.lanterna.TextColor;
+&nbsp;
+&nbsp;public abstract class PowerBoxModel&lt;T extends ElementModel&gt; extends ElementModel {
+&nbsp;    protected final PowerStrategy&lt;T&gt; strategy;
+&nbsp;    public PowerBoxModel(int x, int y, int width, int height, PowerStrategy&lt;T&gt; strategy) {
+<b class="fc">&nbsp;        super(x, y, width, height);</b>
+<b class="fc">&nbsp;        this.strategy = strategy;</b>
+&nbsp;    }
+&nbsp;    public PowerStrategy&lt;T&gt; getPowerStrategy(){
+<b class="fc">&nbsp;        return strategy;</b>
+&nbsp;    }
+&nbsp;    public abstract void applyPower(T element);
+&nbsp;    public abstract TextColor getColor();
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

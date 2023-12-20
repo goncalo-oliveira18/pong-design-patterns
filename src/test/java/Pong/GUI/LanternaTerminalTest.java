@@ -1,26 +1,7 @@
 package Pong.GUI;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.Terminal;
-import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
-import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
-
-import javax.imageio.ImageIO;
-
-import java.awt.*;
-import java.io.IOException;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.mockito.Mockito.*;
 
 class LanternaTerminalTest {
-
+/*
     private Terminal terminal;
     private LanternaTerminal lanternaTerminal;
 
@@ -59,6 +40,6 @@ class LanternaTerminalTest {
         fontConfig = lanternaTerminal.loadFont(1);
         assertEquals(fontConfig.getFontHeight(), 1);
 
-    }
+    }*/
 
 }

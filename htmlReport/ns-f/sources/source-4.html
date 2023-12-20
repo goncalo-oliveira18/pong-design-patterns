@@ -1,0 +1,211 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PaddleModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.game.elements</a>
+</div>
+
+<h1>Coverage Summary for Class: PaddleModel (Pong.model.game.elements)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PaddleModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (22/22)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$0DwPF5zE</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$57kxMauN</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$FBNkmJVq</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$fVNrhUVf</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$i7B0Fk25</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$ihWcVxLB</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$oNXyKHv1</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$oshpEpz5</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$PMcUKtbj</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$PZWWZr8f</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$uCPbSeQm</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$UyDbbrRF</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$VpwSNs6g</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$Z1QUXofw</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$z3Lco6j5</td>
+  </tr>
+  <tr>
+    <td class="name">PaddleModel$MockitoMock$1019042066$auxiliary$zRpsqvlK</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (22/22)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.game.elements;
+&nbsp;
+&nbsp;import com.googlecode.lanterna.TextColor;
+&nbsp;
+&nbsp;public class PaddleModel extends ElementModel {
+&nbsp;    private PaddleStrategy paddleStrategy;
+&nbsp;    boolean inversion;
+&nbsp;
+&nbsp;
+&nbsp;    public PaddleModel(int x, int y, int paddleWidth, int paddleHeight, PaddleStrategy paddleStrategy){
+<b class="fc">&nbsp;        super(x, y, paddleWidth,paddleHeight);</b>
+<b class="fc">&nbsp;        this.paddleStrategy = paddleStrategy;</b>
+<b class="fc">&nbsp;        inversion = false;</b>
+&nbsp;    }
+<b class="fc">&nbsp;    public boolean getInversion(){return inversion;}</b>
+&nbsp;    public void invert(){
+<b class="fc">&nbsp;        inversion = !inversion;</b>
+&nbsp;    }
+&nbsp;    public Position moveUpOne(){
+<b class="fc">&nbsp;        Position aux_position = new Position(position.getX(), position.getY());</b>
+<b class="fc">&nbsp;        if(!inversion)paddleStrategy.moveUpOne(aux_position);</b>
+<b class="fc">&nbsp;        else paddleStrategy.moveDownOne(aux_position);</b>
+<b class="fc">&nbsp;        return aux_position;</b>
+&nbsp;    }
+&nbsp;    public Position moveUpTwo(){
+<b class="fc">&nbsp;        Position aux_position = new Position(position.getX(), position.getY());</b>
+<b class="fc">&nbsp;        if(!inversion)paddleStrategy.moveUpTwo(aux_position);</b>
+<b class="fc">&nbsp;        else paddleStrategy.moveDownTwo(aux_position);</b>
+<b class="fc">&nbsp;        return aux_position;</b>
+&nbsp;    }
+&nbsp;    public Position moveDownOne(){
+<b class="fc">&nbsp;        Position aux_position = new Position(position.getX(), position.getY());</b>
+<b class="fc">&nbsp;        if(!inversion)paddleStrategy.moveDownOne(aux_position);</b>
+<b class="fc">&nbsp;        else paddleStrategy.moveUpOne(aux_position);</b>
+<b class="fc">&nbsp;        return aux_position;</b>
+&nbsp;    }
+&nbsp;    public Position moveDownTwo(){
+<b class="fc">&nbsp;        Position aux_position = new Position(position.getX(), position.getY());</b>
+<b class="fc">&nbsp;        if(!inversion)paddleStrategy.moveDownTwo(aux_position);</b>
+<b class="fc">&nbsp;        else paddleStrategy.moveUpTwo(aux_position);</b>
+<b class="fc">&nbsp;        return aux_position;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public TextColor getColor(){
+<b class="fc">&nbsp;        return paddleStrategy.getColor();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

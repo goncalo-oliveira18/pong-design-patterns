@@ -1,0 +1,139 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MenuModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.menu</a>
+</div>
+
+<h1>Coverage Summary for Class: MenuModel (Pong.model.menu)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MenuModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (10/10)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.menu;
+&nbsp;
+&nbsp;import Pong.model.Model;
+&nbsp;import Pong.model.command.menu.MenuCommand;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public abstract class MenuModel extends Model {
+&nbsp;    protected List&lt;MenuCommand&gt; options;
+&nbsp;    protected int numOption;
+&nbsp;    protected int currentOption;
+<b class="fc">&nbsp;    public MenuModel(){</b>
+<b class="fc">&nbsp;        currentOption = 0;</b>
+<b class="fc">&nbsp;        options = new ArrayList&lt;&gt;();</b>
+&nbsp;    }
+&nbsp;    public int getNumOptions(){
+<b class="fc">&nbsp;        return numOption;</b>
+&nbsp;    }
+&nbsp;    public MenuCommand getOption(int i) {
+<b class="fc">&nbsp;        return options.get(i);</b>
+&nbsp;    }
+&nbsp;    public int getCurrentOption(){
+<b class="fc">&nbsp;        return currentOption;</b>
+&nbsp;    }
+&nbsp;    public void setNextOption(){
+<b class="fc">&nbsp;        currentOption++;</b>
+<b class="fc">&nbsp;        if(currentOption &gt; numOption-1) currentOption = 0;</b>
+&nbsp;    }
+&nbsp;    public void setPreviousOption(){
+<b class="fc">&nbsp;        currentOption--;</b>
+<b class="fc">&nbsp;        if(currentOption &lt; 0) currentOption=numOption-1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

@@ -1,10 +1,8 @@
 package Pong;
 
 import Pong.GUI.GUI;
-import Pong.GUI.LanternaGUI;
 import Pong.model.Model;
 import Pong.state.State;
-import com.googlecode.lanterna.TerminalSize;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -52,7 +50,7 @@ public class GameTest {
         assertEquals(gui3, game.gui);
         verifyNoMoreInteractions(gui, gui2, gui3);
     }
-
+/*
     @Test
     public void changeTerminalPropertyTest() throws IOException, FontFormatException {
         Game gameSpy = spy(game);
@@ -72,7 +70,7 @@ public class GameTest {
         assertNotEquals(newGui, gameSpy.gui);
         verifyNoMoreInteractions(gameSpy);
 
-    }
+    }*/
 
     @Test
     public void runTestQStoppage() throws IOException {

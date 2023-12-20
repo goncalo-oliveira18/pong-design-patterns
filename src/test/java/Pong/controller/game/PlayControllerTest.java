@@ -141,7 +141,7 @@ public class PlayControllerTest {
 
     @Test
     public void addCommandTest(){
-        assert(playController.commandList.isEmpty());
+        assertTrue(playController.commandList.isEmpty());
         playController.addCommand(command1);
         assertEquals(1, playController.commandList.size());
         assertEquals(command1, playController.commandList.get(0));

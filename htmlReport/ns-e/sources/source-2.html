@@ -1,0 +1,169 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PlayModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.game</a>
+</div>
+
+<h1>Coverage Summary for Class: PlayModel (Pong.model.game)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PlayModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (11/11)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PlayModel$MockitoMock$1465794784</td>
+  </tr>
+  <tr>
+    <td class="name">PlayModel$MockitoMock$1465794784$auxiliary$3Lr0Mngh</td>
+  </tr>
+  <tr>
+    <td class="name">PlayModel$MockitoMock$1465794784$auxiliary$bv035X8Y</td>
+  </tr>
+  <tr>
+    <td class="name">PlayModel$MockitoMock$1465794784$auxiliary$fSTAEWZj</td>
+  </tr>
+  <tr>
+    <td class="name">PlayModel$MockitoMock$1465794784$auxiliary$k5F4UyVP</td>
+  </tr>
+  <tr>
+    <td class="name">PlayModel$MockitoMock$1465794784$auxiliary$KmsGP8jX</td>
+  </tr>
+  <tr>
+    <td class="name">PlayModel$MockitoMock$1465794784$auxiliary$lfba6nUA</td>
+  </tr>
+  <tr>
+    <td class="name">PlayModel$MockitoMock$1465794784$auxiliary$QKIptKps</td>
+  </tr>
+  <tr>
+    <td class="name">PlayModel$MockitoMock$1465794784$auxiliary$x44aagez</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (11/11)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.game;
+&nbsp;
+&nbsp;import Pong.model.Model;
+&nbsp;import Pong.model.creator.factory.CourtFactory;
+&nbsp;
+&nbsp;public class PlayModel extends Model {
+&nbsp;    boolean restartedFlag;
+&nbsp;    private CourtFactory courtFactory;
+&nbsp;    private CourtModel courtModel;
+&nbsp;    private ScoreBoardModel scoreBoardModel;
+<b class="fc">&nbsp;    public PlayModel(CourtFactory courtFactory){</b>
+<b class="fc">&nbsp;        this.courtFactory = courtFactory;</b>
+<b class="fc">&nbsp;        restartCourtModel();</b>
+<b class="fc">&nbsp;        restartedFlag = false;</b>
+&nbsp;    }
+&nbsp;    public void restartCourtModel(){
+<b class="fc">&nbsp;        courtModel = courtFactory.createModel();</b>
+<b class="fc">&nbsp;        restartedFlag = true;</b>
+&nbsp;    }
+<b class="fc">&nbsp;    public boolean getRestartedFlag(){return restartedFlag;}</b>
+<b class="fc">&nbsp;    public void setRestartedFlagFalse(){restartedFlag = false;}</b>
+&nbsp;    public CourtModel getCourtModel(){
+<b class="fc">&nbsp;        return courtModel;</b>
+&nbsp;    }
+&nbsp;    public ScoreBoardModel getScoreBoardModel(){
+<b class="fc">&nbsp;        return scoreBoardModel;</b>
+&nbsp;    }
+&nbsp;    public void setScoreBoardModel(ScoreBoardModel scoreBoardModel){
+<b class="fc">&nbsp;        this.scoreBoardModel = scoreBoardModel;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > CourtFactory</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.creator.factory</a>
+</div>
+
+<h1>Coverage Summary for Class: CourtFactory (Pong.model.creator.factory)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">CourtFactory</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (9/9)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">CourtFactory$MockitoMock$1562815824</td>
+  </tr>
+  <tr>
+    <td class="name">CourtFactory$MockitoMock$1562815824$auxiliary$bDbR8obq</td>
+  </tr>
+  <tr>
+    <td class="name">CourtFactory$MockitoMock$1562815824$auxiliary$q2nPiBYq</td>
+  </tr>
+  <tr>
+    <td class="name">CourtFactory$MockitoMock$1562815824$auxiliary$v3KiWnsl</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (9/9)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.creator.factory;
+&nbsp;
+&nbsp;import Pong.model.creator.elements.SpikeCreator;
+&nbsp;import Pong.model.game.CourtModel;
+&nbsp;import Pong.model.creator.elements.BallCreator;
+&nbsp;import Pong.model.creator.elements.PaddleCreator;
+&nbsp;
+&nbsp;public class CourtFactory extends Factory&lt;CourtModel&gt;{
+&nbsp;    private BallCreator ballCreator;
+&nbsp;    private PaddleCreator paddleCreator;
+&nbsp;    private SpikeCreator spikeCreator;
+&nbsp;
+<b class="fc">&nbsp;    public CourtFactory(){</b>
+<b class="fc">&nbsp;        ballCreator = new BallCreator();</b>
+<b class="fc">&nbsp;        paddleCreator = new PaddleCreator();</b>
+<b class="fc">&nbsp;        spikeCreator = new SpikeCreator();</b>
+&nbsp;    }
+&nbsp;    @Override
+&nbsp;    public CourtModel createModel() {
+<b class="fc">&nbsp;        CourtModel courtModel = new CourtModel();</b>
+<b class="fc">&nbsp;        ballCreator.create(courtModel.getBalls());</b>
+<b class="fc">&nbsp;        paddleCreator.create(courtModel.getPaddles());</b>
+<b class="fc">&nbsp;        spikeCreator.create(courtModel.getSpikes());</b>
+<b class="fc">&nbsp;        return courtModel;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

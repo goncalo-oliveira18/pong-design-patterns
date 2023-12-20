@@ -1,0 +1,212 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > CollisionHandler</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.controller.game</a>
+</div>
+
+<h1>Coverage Summary for Class: CollisionHandler (Pong.controller.game)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">CollisionHandler</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (31/31)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">CollisionHandler$MockitoMock$509821475</td>
+  </tr>
+  <tr>
+    <td class="name">CollisionHandler$MockitoMock$509821475$auxiliary$2DC4DLMJ</td>
+  </tr>
+  <tr>
+    <td class="name">CollisionHandler$MockitoMock$509821475$auxiliary$aF0HgyNI</td>
+  </tr>
+  <tr>
+    <td class="name">CollisionHandler$MockitoMock$509821475$auxiliary$BivKmIZm</td>
+  </tr>
+  <tr>
+    <td class="name">CollisionHandler$MockitoMock$509821475$auxiliary$fS8TuZLw</td>
+  </tr>
+  <tr>
+    <td class="name">CollisionHandler$MockitoMock$509821475$auxiliary$lDDS1DDI</td>
+  </tr>
+  <tr>
+    <td class="name">CollisionHandler$MockitoMock$509821475$auxiliary$M2FAteLx</td>
+  </tr>
+  <tr>
+    <td class="name">CollisionHandler$MockitoMock$509821475$auxiliary$QM2upTGf</td>
+  </tr>
+  <tr>
+    <td class="name">CollisionHandler$MockitoMock$509821475$auxiliary$TNsAwyiT</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (31/31)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.controller.game;
+&nbsp;import Pong.controller.game.elements.BallController;
+&nbsp;import Pong.controller.game.elements.PaddleController;
+&nbsp;import Pong.controller.game.elements.PowerBoxController;
+&nbsp;import Pong.model.command.Command;
+&nbsp;import Pong.model.command.game.*;
+&nbsp;import Pong.model.game.elements.BallModel;
+&nbsp;import Pong.model.game.elements.PaddleModel;
+&nbsp;import Pong.model.game.elements.power.PowerBoxBallModel;
+&nbsp;import Pong.model.game.elements.power.PowerBoxPaddleModel;
+&nbsp;import com.googlecode.lanterna.TextColor;
+&nbsp;
+&nbsp;public class CollisionHandler {
+&nbsp;    private BallController ballController;
+&nbsp;    private PowerBoxController powerBoxController;
+&nbsp;    private ScoreBoardController scoreBoardController;
+&nbsp;    private PlayController playController;
+&nbsp;    PaddleModel lastTouched;
+<b class="fc">&nbsp;    public CollisionHandler(BallController ballController, PowerBoxController powerBoxController, ScoreBoardController scoreBoardController, PlayController playController){</b>
+<b class="fc">&nbsp;        this.ballController = ballController;</b>
+<b class="fc">&nbsp;        this.powerBoxController = powerBoxController;</b>
+<b class="fc">&nbsp;        this.scoreBoardController = scoreBoardController;</b>
+<b class="fc">&nbsp;        this.playController = playController;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void onBallHitLeftSide() {
+<b class="fc">&nbsp;        Command commandScore = new RightScoreCommand(scoreBoardController.getModel());</b>
+<b class="fc">&nbsp;        Command commandPlay = new RestartCourtCommand(playController.getModel());</b>
+<b class="fc">&nbsp;        scoreBoardController.addCommand(commandScore);</b>
+<b class="fc">&nbsp;        playController.addCommand(commandPlay);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void onBallHitSpike() {
+&nbsp;        Command commandScore;
+<b class="fc">&nbsp;        if(lastTouched.getColor() == TextColor.ANSI.BLUE){</b>
+<b class="fc">&nbsp;            commandScore = new RightScoreCommand(scoreBoardController.getModel());</b>
+&nbsp;        }
+&nbsp;        else {
+<b class="fc">&nbsp;            commandScore = new LeftScoreCommand(scoreBoardController.getModel());</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Command commandPlay = new RestartCourtCommand(playController.getModel());</b>
+<b class="fc">&nbsp;        scoreBoardController.addCommand(commandScore);</b>
+<b class="fc">&nbsp;        playController.addCommand(commandPlay);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void onBallHitRightSide() {
+<b class="fc">&nbsp;        Command commandScore = new LeftScoreCommand(scoreBoardController.getModel());</b>
+<b class="fc">&nbsp;        Command commandPlay = new RestartCourtCommand(playController.getModel());</b>
+<b class="fc">&nbsp;        scoreBoardController.addCommand(commandScore);</b>
+<b class="fc">&nbsp;        playController.addCommand(commandPlay);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void onBallHitPaddle(BallModel ball, PaddleModel paddle) {
+<b class="fc">&nbsp;        Command commandBall = new InvertBallDirCommand(ball);</b>
+<b class="fc">&nbsp;        Command commandPlay = new CreatePowerBoxCommand(playController);</b>
+<b class="fc">&nbsp;        ballController.addCommand(commandBall);</b>
+<b class="fc">&nbsp;        playController.addCommand(commandPlay);</b>
+<b class="fc">&nbsp;        lastTouched = paddle;</b>
+<b class="fc">&nbsp;        ballController.handleCollisionWithPaddle(ball, paddle);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void onBallHitPowerBoxBall(PowerBoxBallModel powerBox, BallModel ball) {
+<b class="fc">&nbsp;        Command command = new PowerBoxBallHitCommand(powerBox, ball);</b>
+<b class="fc">&nbsp;        powerBoxController.addCommand(command);</b>
+<b class="fc">&nbsp;        powerBoxController.addPowerBoxBallRemoval(powerBox);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void onBallHitPowerBoxPaddle(PowerBoxPaddleModel powerBox) {
+<b class="fc">&nbsp;        Command command = new PowerBoxPaddleHitCommand(powerBox, lastTouched);</b>
+<b class="fc">&nbsp;        powerBoxController.addCommand(command);</b>
+<b class="fc">&nbsp;        powerBoxController.addPowerBoxPaddleRemoval(powerBox);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

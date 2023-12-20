@@ -1,0 +1,191 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > BallModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.game.elements</a>
+</div>
+
+<h1>Coverage Summary for Class: BallModel (Pong.model.game.elements)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">BallModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (9/9)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$6Pj7OlEM</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$9IL316bp</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$au02mYWS</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$cW09IOil</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$DcyKXyz6</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$DkaKojUu</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$g1uonP76</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$K30RXPbl</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$kfYrTqxg</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$VgOYXPF5</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$VZ1plN4h</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$W2tmSB2S</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$WF2JjGTl</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$XspssfMh</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$YchIVLfx</td>
+  </tr>
+  <tr>
+    <td class="name">BallModel$MockitoMock$1575383071$auxiliary$zhVN4hpY</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (9/9)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.game.elements;
+&nbsp;
+&nbsp;import java.util.Random;
+&nbsp;
+&nbsp;public class BallModel extends AutoYMovableModel {
+&nbsp;    private int x_direction;
+&nbsp;    public BallModel(int x, int y, int width, int height){
+<b class="fc">&nbsp;        super(x, y, width, height);</b>
+<b class="fc">&nbsp;        Random random = new Random();</b>
+<b class="fc">&nbsp;        x_direction = random.nextBoolean() ? 1 : -1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public BallModel(int x, int y, int diameter) {
+<b class="fc">&nbsp;        super(x, y, diameter, diameter);</b>
+<b class="fc">&nbsp;        Random random = new Random();</b>
+<b class="fc">&nbsp;        x_direction = random.nextBoolean() ? 1 : -1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setXDirection(int x_direction){
+<b class="fc">&nbsp;        this.x_direction = x_direction;</b>
+&nbsp;    }
+<b class="fc">&nbsp;    public int getXDirection(){return x_direction;}</b>
+&nbsp;    @Override
+&nbsp;    public Position move(){
+<b class="fc">&nbsp;        return new Position(position.getX() + x_direction * speed, position.getY() + y_direction * speed);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

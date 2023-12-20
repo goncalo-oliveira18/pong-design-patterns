@@ -1,0 +1,215 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PlayController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.controller.game</a>
+</div>
+
+<h1>Coverage Summary for Class: PlayController (Pong.controller.game)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PlayController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (11/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (33/33)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082</td>
+  </tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082$auxiliary$CzlEdNYm</td>
+  </tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082$auxiliary$EgdzRzWp</td>
+  </tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082$auxiliary$FFcw5YhB</td>
+  </tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082$auxiliary$FK4h7UuF</td>
+  </tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082$auxiliary$nwmjsTnn</td>
+  </tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082$auxiliary$syol8Knb</td>
+  </tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082$auxiliary$U5i3NS80</td>
+  </tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082$auxiliary$uoxLcEY0</td>
+  </tr>
+  <tr>
+    <td class="name">PlayController$MockitoMock$176326082$auxiliary$xhMhxShe</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (11/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (33/33)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.controller.game;
+&nbsp;
+&nbsp;import Pong.GUI.GUI;
+&nbsp;import Pong.Game;
+&nbsp;import Pong.controller.game.elements.*;
+&nbsp;import Pong.model.game.PlayModel;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public class PlayController extends CmdControlled&lt;PlayModel&gt;{
+&nbsp;    CourtController courtController;
+&nbsp;    ScoreBoardController scoreBoardController;
+&nbsp;    List&lt;ElementController&gt; controllerList;
+&nbsp;    CollisionDetector collisionDetector;
+&nbsp;    CollisionHandler collisionHandler;
+&nbsp;    private GUI gui;
+&nbsp;    public PlayController(PlayModel model, GUI gui) {
+<b class="fc">&nbsp;        super(model);</b>
+<b class="fc">&nbsp;        controllerList = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        scoreBoardController = createScoreBoardController();</b>
+<b class="fc">&nbsp;        this.gui = gui;</b>
+<b class="fc">&nbsp;        createControllers();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void createControllers(){
+<b class="fc">&nbsp;        PaddleController paddleController = createPaddleController();</b>
+<b class="fc">&nbsp;        PowerBoxController powerBoxController = createPowerBoxController();</b>
+<b class="fc">&nbsp;        BallController ballController = createBallController();</b>
+<b class="fc">&nbsp;        SpikeController spikeController = createSpikeController();</b>
+<b class="fc">&nbsp;        controllerList.add(paddleController);</b>
+<b class="fc">&nbsp;        controllerList.add(powerBoxController);</b>
+<b class="fc">&nbsp;        controllerList.add(ballController);</b>
+<b class="fc">&nbsp;        controllerList.add(spikeController);</b>
+<b class="fc">&nbsp;        courtController = createCourtController();</b>
+&nbsp;
+<b class="fc">&nbsp;        collisionHandler = new CollisionHandler(ballController, powerBoxController, scoreBoardController, this);</b>
+<b class="fc">&nbsp;        collisionDetector = new CollisionDetector(model.getCourtModel(), collisionHandler);</b>
+&nbsp;
+<b class="fc">&nbsp;        gui.getObservers().clear();</b>
+<b class="fc">&nbsp;        gui.addObserver(paddleController);</b>
+&nbsp;    }
+&nbsp;    private CourtController createCourtController(){
+<b class="fc">&nbsp;        return new CourtController(model.getCourtModel(), controllerList);</b>
+&nbsp;    }
+&nbsp;    private ScoreBoardController createScoreBoardController(){
+<b class="fc">&nbsp;        return new ScoreBoardController(model.getScoreBoardModel());</b>
+&nbsp;    }
+&nbsp;    private PaddleController createPaddleController(){
+<b class="fc">&nbsp;        return new PaddleController(model.getCourtModel());</b>
+&nbsp;    }
+&nbsp;    private BallController createBallController(){
+<b class="fc">&nbsp;        return new BallController(model.getCourtModel());</b>
+&nbsp;    }
+&nbsp;    private PowerBoxController createPowerBoxController(){
+<b class="fc">&nbsp;        return new PowerBoxController(model.getCourtModel());</b>
+&nbsp;    }
+&nbsp;    private SpikeController createSpikeController(){
+<b class="fc">&nbsp;        return new SpikeController(model.getCourtModel());</b>
+&nbsp;    }
+<b class="fc">&nbsp;    public CourtController getCourtController(){return courtController;}</b>
+<b class="fc">&nbsp;    public ScoreBoardController getScoreBoardController(){return scoreBoardController;}</b>
+&nbsp;    @Override
+&nbsp;    public void execute(Game game, GUI gui) {
+<b class="fc">&nbsp;        executeCommands();</b>
+<b class="fc">&nbsp;        if(model.getRestartedFlag()){</b>
+<b class="fc">&nbsp;            createControllers();</b>
+<b class="fc">&nbsp;            model.setRestartedFlagFalse();</b>
+&nbsp;        }
+<b class="fc">&nbsp;        collisionDetector.checkBallCollisions();</b>
+<b class="fc">&nbsp;        courtController.execute(game, gui);</b>
+<b class="fc">&nbsp;        scoreBoardController.execute(game,gui);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

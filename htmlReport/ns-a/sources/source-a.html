@@ -1,0 +1,157 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > StartCommand</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.command.menu</a>
+</div>
+
+<h1>Coverage Summary for Class: StartCommand (Pong.model.command.menu)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">StartCommand</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">StartCommand$MockitoMock$661207237</td>
+  </tr>
+  <tr>
+    <td class="name">StartCommand$MockitoMock$661207237$auxiliary$AjKnSBQe</td>
+  </tr>
+  <tr>
+    <td class="name">StartCommand$MockitoMock$661207237$auxiliary$Kmadk6oK</td>
+  </tr>
+  <tr>
+    <td class="name">StartCommand$MockitoMock$661207237$auxiliary$voJuHPqC</td>
+  </tr>
+  <tr>
+    <td class="name">StartCommand$MockitoMock$661207237$auxiliary$zlEJgt3Y</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.command.menu;
+&nbsp;
+&nbsp;import Pong.Game;
+&nbsp;import Pong.model.creator.factory.PlayFactory;
+&nbsp;import Pong.model.menu.GameLengthMenuModel;
+&nbsp;import Pong.model.menu.InstructionModel;
+&nbsp;import Pong.state.game.GameState;
+&nbsp;import Pong.state.menu.GameLengthState;
+&nbsp;import Pong.state.menu.InstructionState;
+&nbsp;import Pong.state.menu.MenuState;
+&nbsp;
+&nbsp;import java.awt.*;
+&nbsp;import java.io.IOException;
+&nbsp;
+&nbsp;public class StartCommand extends MenuCommand {
+&nbsp;    private Game game;
+&nbsp;
+<b class="fc">&nbsp;    public StartCommand(Game game) {</b>
+<b class="fc">&nbsp;        this.game = game;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public String getText() {
+<b class="fc">&nbsp;        return &quot;Start&quot;;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void execute() throws IOException, FontFormatException {
+<b class="fc">&nbsp;        game.setState(new GameLengthState(new GameLengthMenuModel(game), game.getGUI()));</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

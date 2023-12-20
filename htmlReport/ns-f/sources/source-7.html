@@ -1,0 +1,169 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Position</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.game.elements</a>
+</div>
+
+<h1>Coverage Summary for Class: Position (Pong.model.game.elements)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Position</td>
+<td class="coverageStat">
+  <span class="percent">
+    85.7%
+  </span>
+  <span class="absValue">
+    (6/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    91.7%
+  </span>
+  <span class="absValue">
+    (11/12)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Position$MockitoMock$203651904</td>
+  </tr>
+  <tr>
+    <td class="name">Position$MockitoMock$203651904$auxiliary$11XtD6vs</td>
+  </tr>
+  <tr>
+    <td class="name">Position$MockitoMock$203651904$auxiliary$GDxRiUHO</td>
+  </tr>
+  <tr>
+    <td class="name">Position$MockitoMock$203651904$auxiliary$pUtBmQmv</td>
+  </tr>
+  <tr>
+    <td class="name">Position$MockitoMock$203651904$auxiliary$sOy02vKc</td>
+  </tr>
+  <tr>
+    <td class="name">Position$MockitoMock$203651904$auxiliary$swBAZSwQ</td>
+  </tr>
+  <tr>
+    <td class="name">Position$MockitoMock$203651904$auxiliary$ZwWOwlBc</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    85.7%
+  </span>
+  <span class="absValue">
+    (6/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    91.7%
+  </span>
+  <span class="absValue">
+    (11/12)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.game.elements;
+&nbsp;
+&nbsp;import java.util.Objects;
+&nbsp;
+&nbsp;public class Position {
+&nbsp;    private int x;
+&nbsp;    private int y;
+<b class="fc">&nbsp;    public Position(int x, int y){</b>
+<b class="fc">&nbsp;        this.x=x;</b>
+<b class="fc">&nbsp;        this.y=y;</b>
+&nbsp;    }
+&nbsp;    public void setX(int x){
+<b class="fc">&nbsp;        this.x=x;</b>
+&nbsp;    }
+&nbsp;    public void setY(int y){
+<b class="fc">&nbsp;        this.y=y;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getX(){
+<b class="fc">&nbsp;        return x;</b>
+&nbsp;    }
+&nbsp;    public int getY(){
+<b class="fc">&nbsp;        return y;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public boolean equals(Object o) {
+<b class="fc">&nbsp;        if (this == o) return true;</b>
+<b class="fc">&nbsp;        if (!(o instanceof Position)) return false;</b>
+<b class="fc">&nbsp;        Position position = (Position) o;</b>
+<b class="fc">&nbsp;        return x == position.x &amp;&amp; y == position.y;</b>
+&nbsp;    }
+&nbsp;    @Override
+<b class="nc">&nbsp;    public int hashCode(){return Objects.hash(x,y);}</b>
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,217 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Game</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong</a>
+</div>
+
+<h1>Coverage Summary for Class: Game (Pong)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Game</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (10/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    93.5%
+  </span>
+  <span class="absValue">
+    (29/31)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$9J9xM3dE</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$aExtHVEm</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$cWc4FymR</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$DklziGok</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$m3Ux9U99</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$M8yUw5rO</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$uVg7dwTg</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$wwm5Fp1P</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$WX6HwIdv</td>
+  </tr>
+  <tr>
+    <td class="name">Game$MockitoMock$2015328380$auxiliary$x5huh8lc</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (10/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    93.5%
+  </span>
+  <span class="absValue">
+    (29/31)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong;
+&nbsp;
+&nbsp;import Pong.GUI.GUI;
+&nbsp;import Pong.GUI.LanternaGUI;
+&nbsp;import Pong.GUI.LanternaTerminal;
+&nbsp;import Pong.model.menu.MainMenuModel;
+&nbsp;import Pong.state.menu.MenuState;
+&nbsp;import Pong.state.State;
+&nbsp;import com.googlecode.lanterna.TerminalSize;
+&nbsp;
+&nbsp;import java.awt.*;
+&nbsp;import java.io.IOException;
+&nbsp;import java.util.logging.Logger;
+&nbsp;
+&nbsp;import static java.util.logging.Level.INFO;
+&nbsp;
+&nbsp;public class Game {
+<b class="fc">&nbsp;    public static Logger logger = Logger.getLogger(Game.class.getName());</b>
+&nbsp;    State state;
+&nbsp;    GUI gui;
+<b class="fc">&nbsp;    public static final TerminalSize DEFAULT_TERMINAL_SIZE = new TerminalSize(30, 18);</b>
+&nbsp;    public static final int DEFAULT_FONT_SIZE = 40;
+&nbsp;    int endingResult;
+&nbsp;    public void setEndingResult(int endingResult){
+<b class="fc">&nbsp;        this.endingResult = endingResult;</b>
+&nbsp;    }
+<b class="fc">&nbsp;    public int getEndingResult(){return endingResult;}</b>
+<b class="fc">&nbsp;    public Game(GUI gui) throws IOException, FontFormatException {</b>
+&nbsp;       // changeTerminalProperty(DEFAULT_TERMINAL_SIZE, DEFAULT_FONT_SIZE);
+<b class="fc">&nbsp;        this.gui = gui;</b>
+<b class="fc">&nbsp;        setState(new MenuState(new MainMenuModel(this), gui));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setState(State state) {
+<b class="fc">&nbsp;        this.state = state;</b>
+&nbsp;    }
+&nbsp;    public void changeTerminalProperty(TerminalSize size, int fontSize) throws IOException, FontFormatException {
+<b class="fc">&nbsp;        changeGui(new LanternaGUI(new LanternaTerminal(size.getColumns(), size.getRows(), fontSize).getScreen()));</b>
+&nbsp;    }
+&nbsp;    public void changeTerminalProperty() throws IOException, FontFormatException {
+<b class="fc">&nbsp;        changeGui(new LanternaGUI(new LanternaTerminal().getScreen()));</b>
+&nbsp;    }
+&nbsp;    void changeGui (GUI newGUI) throws IOException {
+<b class="fc">&nbsp;        if (gui != null) {</b>
+<b class="fc">&nbsp;            gui.close();</b>
+&nbsp;        }
+<b class="fc">&nbsp;        this.gui = newGUI;</b>
+&nbsp;    }
+&nbsp;    public void run() throws IOException {
+<b class="fc">&nbsp;        int FPS = 50;</b>
+<b class="fc">&nbsp;        int frameTime = 1000 / FPS;</b>
+&nbsp;
+<b class="fc">&nbsp;        boolean running = true;</b>
+<b class="fc">&nbsp;        while(running &amp;&amp; this.state!=null){</b>
+<b class="fc">&nbsp;            gui.clear();</b>
+<b class="fc">&nbsp;            long startTime = System.currentTimeMillis();</b>
+<b class="fc">&nbsp;            running = gui.getNextAction();</b>
+<b class="fc">&nbsp;            state.update(this, gui);</b>
+&nbsp;
+<b class="fc">&nbsp;            long elapsedTime = System.currentTimeMillis() - startTime;</b>
+<b class="fc">&nbsp;            long sleepTime = frameTime - elapsedTime;</b>
+&nbsp;            try {
+<b class="fc">&nbsp;                if (sleepTime &gt; 0) Thread.sleep(sleepTime);</b>
+<b class="nc">&nbsp;            } catch (InterruptedException e) {</b>
+<b class="nc">&nbsp;                logger.log(INFO, &quot;something has gone terribly wrong&quot;, e);</b>
+<b class="fc">&nbsp;            }</b>
+<b class="fc">&nbsp;            gui.refresh();</b>
+<b class="fc">&nbsp;        }</b>
+<b class="fc">&nbsp;        gui.close();</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public GUI getGUI(){return gui;}</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

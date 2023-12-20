@@ -1,0 +1,158 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PowerStrategyBallCreator</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.creator.elements.power</a>
+</div>
+
+<h1>Coverage Summary for Class: PowerStrategyBallCreator (Pong.model.creator.elements.power)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PowerStrategyBallCreator</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PowerStrategyBallCreator$MockitoMock$1287703025</td>
+  </tr>
+  <tr>
+    <td class="name">PowerStrategyBallCreator$MockitoMock$1287703025$auxiliary$HJ8UtqON</td>
+  </tr>
+  <tr>
+    <td class="name">PowerStrategyBallCreator$MockitoMock$1287703025$auxiliary$NAmfkwrz</td>
+  </tr>
+  <tr>
+    <td class="name">PowerStrategyBallCreator$MockitoMock$1287703025$auxiliary$PVxgW9Jq</td>
+  </tr>
+  <tr>
+    <td class="name">PowerStrategyBallCreator$MockitoMock$1287703025$auxiliary$RcQSjJvv</td>
+  </tr>
+  <tr>
+    <td class="name">PowerStrategyBallCreator$MockitoMock$1287703025$auxiliary$V5rdcd0v</td>
+  </tr>
+  <tr>
+    <td class="name">PowerStrategyBallCreator$MockitoMock$1287703025$auxiliary$YwcQ8Cp8</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.creator.elements.power;
+&nbsp;
+&nbsp;import Pong.model.game.elements.BallModel;
+&nbsp;import Pong.model.game.elements.power.PowerStrategy;
+&nbsp;import Pong.model.game.elements.power.ReflectionPower;
+&nbsp;import Pong.model.game.elements.power.SpeedPower;
+&nbsp;import Pong.model.game.elements.power.TeleportPower;
+&nbsp;
+<b class="fc">&nbsp;public class PowerStrategyBallCreator implements PowerStrategyCreator&lt;BallModel&gt; {</b>
+&nbsp;    @Override
+&nbsp;    public PowerStrategy&lt;BallModel&gt; createPowerStrategy(int option) {
+<b class="fc">&nbsp;        if(option == 0) return createReflectionPower();</b>
+<b class="fc">&nbsp;        else if(option == 1)return createSpeedPower();</b>
+<b class="fc">&nbsp;        else return createTeleportPower();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public PowerStrategy&lt;BallModel&gt; createReflectionPower(){
+<b class="fc">&nbsp;        return new ReflectionPower();</b>
+&nbsp;    }
+&nbsp;    public PowerStrategy&lt;BallModel&gt; createSpeedPower(){
+<b class="fc">&nbsp;        return new SpeedPower();</b>
+&nbsp;    }
+&nbsp;    public PowerStrategy&lt;BallModel&gt; createTeleportPower(){
+<b class="fc">&nbsp;        return new TeleportPower();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

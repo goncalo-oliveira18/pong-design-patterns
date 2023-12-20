@@ -1,0 +1,160 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > CourtController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.controller.game</a>
+</div>
+
+<h1>Coverage Summary for Class: CourtController (Pong.controller.game)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">CourtController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">CourtController$MockitoMock$126015689</td>
+  </tr>
+  <tr>
+    <td class="name">CourtController$MockitoMock$126015689$auxiliary$0at0dLvI</td>
+  </tr>
+  <tr>
+    <td class="name">CourtController$MockitoMock$126015689$auxiliary$GYUePysb</td>
+  </tr>
+  <tr>
+    <td class="name">CourtController$MockitoMock$126015689$auxiliary$I3u4Cgyz</td>
+  </tr>
+  <tr>
+    <td class="name">CourtController$MockitoMock$126015689$auxiliary$kcUtE8Wd</td>
+  </tr>
+  <tr>
+    <td class="name">CourtController$MockitoMock$126015689$auxiliary$Xnalor8a</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.controller.game;
+&nbsp;
+&nbsp;import Pong.GUI.GUI;
+&nbsp;import Pong.Game;
+&nbsp;import Pong.controller.Controller;
+&nbsp;import Pong.controller.game.elements.ElementController;
+&nbsp;import Pong.model.game.CourtModel;
+&nbsp;import Pong.model.creator.factory.CourtRandomFactory;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public class CourtController extends Controller&lt;CourtModel&gt; {
+&nbsp;    List&lt;ElementController&gt; elementControllerList;
+&nbsp;    CourtRandomFactory randomCourtFactory;
+&nbsp;    public CourtController(CourtModel model, List&lt;ElementController&gt; elementControllerList) {
+<b class="fc">&nbsp;        super(model);</b>
+<b class="fc">&nbsp;        randomCourtFactory = new CourtRandomFactory(model);</b>
+<b class="fc">&nbsp;        this.elementControllerList = elementControllerList;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void createRandomElements(){
+<b class="fc">&nbsp;        randomCourtFactory.createElements();</b>
+&nbsp;    }
+&nbsp;    @Override
+&nbsp;    public void execute(Game game, GUI gui) {
+<b class="fc">&nbsp;        for(ElementController controller : elementControllerList){</b>
+<b class="fc">&nbsp;            controller.execute(game, gui);</b>
+<b class="fc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > CourtModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Pong.model.game</a>
+</div>
+
+<h1>Coverage Summary for Class: CourtModel (Pong.model.game)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">CourtModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (17/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (31/31)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">CourtModel$MockitoMock$437126955</td>
+  </tr>
+  <tr>
+    <td class="name">CourtModel$MockitoMock$437126955$auxiliary$0ydvQpR4</td>
+  </tr>
+  <tr>
+    <td class="name">CourtModel$MockitoMock$437126955$auxiliary$3Ilft9PI</td>
+  </tr>
+  <tr>
+    <td class="name">CourtModel$MockitoMock$437126955$auxiliary$EOQmIOJn</td>
+  </tr>
+  <tr>
+    <td class="name">CourtModel$MockitoMock$437126955$auxiliary$f8kpoC8s</td>
+  </tr>
+  <tr>
+    <td class="name">CourtModel$MockitoMock$437126955$auxiliary$Fi7swVNu</td>
+  </tr>
+  <tr>
+    <td class="name">CourtModel$MockitoMock$437126955$auxiliary$Uh0rP88Z</td>
+  </tr>
+  <tr>
+    <td class="name">CourtModel$MockitoMock$437126955$auxiliary$WDmYKPzO</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (17/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (31/31)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Pong.model.game;
+&nbsp;
+&nbsp;import Pong.model.Model;
+&nbsp;import Pong.model.creator.factory.RandomFactory;
+&nbsp;import Pong.model.game.elements.BallModel;
+&nbsp;import Pong.model.game.elements.PaddleModel;
+&nbsp;import Pong.model.game.elements.SpikeModel;
+&nbsp;import Pong.model.game.elements.power.PowerBoxBallModel;
+&nbsp;import Pong.model.game.elements.power.PowerBoxPaddleModel;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public class CourtModel extends Model {
+&nbsp;    private List&lt;PaddleModel&gt; paddleList;
+&nbsp;    private List&lt;BallModel&gt; ballList;
+&nbsp;    private List&lt;PowerBoxBallModel&gt; powerBoxBallList;
+&nbsp;    private List&lt;PowerBoxPaddleModel&gt; powerBoxPaddleList;
+&nbsp;    private List&lt;SpikeModel&gt; spikeList;
+<b class="fc">&nbsp;    static int PADDLE_HEIGHT=8;</b>
+<b class="fc">&nbsp;    static int PADDLE_WIDTH=2;</b>
+<b class="fc">&nbsp;    static int BALL_DIAMETER=1;</b>
+<b class="fc">&nbsp;    static int POWERBOX_HEIGHT=3;</b>
+<b class="fc">&nbsp;    static int POWERBOX_WIDTH=3;</b>
+<b class="fc">&nbsp;    static int SPIKE_WIDTH = 2;</b>
+<b class="fc">&nbsp;    static int SPIKE_HEIGHT = 2;</b>
+<b class="fc">&nbsp;    static int COURT_HEIGHT=68;</b>
+<b class="fc">&nbsp;    static int COURT_WIDTH=110;</b>
+<b class="fc">&nbsp;    static int MAX_NUM_POWERBOXES = 5;</b>
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;    public CourtModel(){</b>
+<b class="fc">&nbsp;        ballList = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        paddleList = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        powerBoxBallList = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        powerBoxPaddleList = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        spikeList = new ArrayList&lt;&gt;();</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public static int getPaddleHeight(){return PADDLE_HEIGHT;}</b>
+<b class="fc">&nbsp;    public static int getCourtHeight(){return COURT_HEIGHT;}</b>
+<b class="fc">&nbsp;    public static int getPowerBoxHeight(){return POWERBOX_HEIGHT;}</b>
+<b class="fc">&nbsp;    public static int getSpikeWidth(){return SPIKE_WIDTH;}</b>
+<b class="fc">&nbsp;    public static int getSpikeHeight(){return SPIKE_HEIGHT;}</b>
+<b class="fc">&nbsp;    public static int getPaddleWidth(){return PADDLE_WIDTH;}</b>
+<b class="fc">&nbsp;    public static int getCourtWidth(){return COURT_WIDTH;}</b>
+<b class="fc">&nbsp;    public static int getPowerBoxWidth(){return POWERBOX_WIDTH;}</b>
+<b class="fc">&nbsp;    public static int getBallDiameter(){return BALL_DIAMETER;}</b>
+<b class="fc">&nbsp;    public static int getMaxNumberOfPowerBoxes(){return MAX_NUM_POWERBOXES;}</b>
+&nbsp;    public List&lt;PaddleModel&gt; getPaddles(){
+<b class="fc">&nbsp;        return paddleList;</b>
+&nbsp;    }
+<b class="fc">&nbsp;    public List&lt;BallModel&gt; getBalls(){return ballList;}</b>
+<b class="fc">&nbsp;    public List&lt;PowerBoxBallModel&gt; getPowerBoxesBall(){return powerBoxBallList;}</b>
+<b class="fc">&nbsp;    public List&lt;PowerBoxPaddleModel&gt; getPowerBoxesPaddle(){return powerBoxPaddleList;}</b>
+<b class="fc">&nbsp;    public List&lt;SpikeModel&gt; getSpikes(){return spikeList;}</b>
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2023-12-20 15:18</div>
+</div>
+</body>
+</html>

@@ -12,7 +12,7 @@ import java.awt.*;
 import java.io.IOException;
 
 public abstract class MenuController<T extends MenuModel> extends Controller<T> implements KeyObserver {
-    protected MenuCommand selectedMenuCommand;
+    MenuCommand selectedMenuCommand;
     public MenuController(T model) {
         super(model);
         selectedMenuCommand = new NullCommand();

@@ -1,5 +1,6 @@
 package Pong.controller.game.elements;
 
+import Pong.model.command.Command;
 import Pong.model.game.CourtModel;
 import Pong.model.game.elements.PaddleModel;
 import Pong.model.game.elements.Position;
@@ -7,6 +8,8 @@ import Pong.model.game.elements.BallModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.awt.*;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
@@ -18,6 +21,10 @@ public class BallControllerTest {
     private BallModel ball;
     private PaddleModel paddle;
     private CourtModel model;
+    private Command command1;
+    private Command command2;
+    private Command command3;
+
     @BeforeEach
     public void setUp(){
         model = mock(CourtModel.class);
@@ -26,7 +33,9 @@ public class BallControllerTest {
         when(model.getBalls()).thenReturn(ballModelList);
         ballController = new BallController(model);
         paddle=mock(PaddleModel.class);
-
+        command1 = mock(Command.class);
+        command2 = mock(Command.class);
+        command3 = mock(Command.class);
     }
     @Test
     public void executeTest(){
@@ -56,5 +65,69 @@ public class BallControllerTest {
 
     }
 
+    @Test
+    public void executeCommandsNoExceptionTest() throws IOException, FontFormatException {
+        ballController.commandList.add(command1);
+        ballController.commandList.add(command2);
+        ballController.commandList.add(command3);
+
+        try{
+            ballController.executeCommands();
+        }catch (RuntimeException e){
+            fail();
+        }
+        verify(command1, times(1)).execute();
+        verify(command2, times(1)).execute();
+        verify(command3, times(1)).execute();
+        verifyNoMoreInteractions(command1, command2, command3);
+    }
+    @Test
+    public void executeCommandsIOExceptionTest() throws IOException, FontFormatException {
+        ballController.commandList.add(command1);
+        ballController.commandList.add(command2);
+        ballController.commandList.add(command3);
+        boolean exceptionThrown = false;
+        doThrow(IOException.class).when(command3).execute();
+        try{
+            ballController.executeCommands();
+        }catch (RuntimeException e){
+            exceptionThrown = true;
+        }
+        verify(command1, times(1)).execute();
+        verify(command2, times(1)).execute();
+        verify(command3, times(1)).execute();
+        verifyNoMoreInteractions(command1, command2, command3);
+        assertTrue(exceptionThrown);
+    }
+    @Test
+    public void executeTestFontFormatException() throws IOException, FontFormatException {
+        ballController.commandList.add(command1);
+        ballController.commandList.add(command2);
+        ballController.commandList.add(command3);
+        boolean exceptionThrown = false;
+        doThrow(FontFormatException.class).when(command3).execute();
+        try {
+            ballController.executeCommands();
+        } catch (RuntimeException e) {
+            exceptionThrown = true;
+        }
+        verify(command1, times(1)).execute();
+        verify(command2, times(1)).execute();
+        verify(command3, times(1)).execute();
+        verifyNoMoreInteractions(command1, command2, command3);
+        assertTrue(exceptionThrown);
+    }
+
+    @Test
+    public void addCommandTest(){
+        assert(ballController.commandList.isEmpty());
+        ballController.addCommand(command1);
+        assertEquals(1, ballController.commandList.size());
+        assertEquals(command1, ballController.commandList.get(0));
+        ballController.addCommand(command2);
+        assertEquals(2, ballController.commandList.size());
+        assertEquals(command1, ballController.commandList.get(0));
+        assertEquals(command2, ballController.commandList.get(1));
+    }
 
 }

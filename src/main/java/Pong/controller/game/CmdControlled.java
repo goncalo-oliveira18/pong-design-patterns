@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class CmdControlled<T> extends Controller<T> implements CmdControlledInterface {
-    protected List<Command> commandList;
+    List<Command> commandList;
     public CmdControlled(T model){
         super(model);
         commandList = new ArrayList<>();

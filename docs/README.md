@@ -645,14 +645,19 @@ We have fixed all the errors reported by error-prone. No other major code smells
 
 ### TESTING
 
+###### Link to Test Summary report
+[Test summary](../build/reports/tests/test/index.html)
 - Screenshot of implemented Tests.<br>
 <p align="center" justify="center">
-  <img src="image/Testing/Tests.png"/>
+  <img src="image/Testing/TestSummary.png"/>
 </p>
 <p align="center">
   <b><i>Image 15. Tests implemented</i></b>
 </p>
 <br/>
+
+###### Link to Test Coverage report
+[Test coverage](../htmlReport/index.html)
 
 - Screenshot of Tests coverage.
 <p align="center" justify="center">
@@ -662,3 +667,16 @@ We have fixed all the errors reported by error-prone. No other major code smells
   <b><i>Image 16. Tests coverage</i></b>
 </p>
 <br/>
+
+###### Link to Mutation Testing report
+[Mutation tests](../build/reports/pitest/index.html)
+
+- Screenshot of mutation testing report.
+<p align="center" justify="center">
+  <img src="image/Testing/Pitest.png"/>
+</p>
+<p align="center">
+  <b><i>Image 16. Mutation Testing</i></b>
+</p>
+<br/>
+

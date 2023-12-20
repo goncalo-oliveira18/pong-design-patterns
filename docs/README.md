@@ -646,7 +646,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
 ### TESTING
 
 ###### Link to Test Summary report
-[Test summary](../build/reports/tests/test/index.html)
+[Test summary](../htmlReports/tests/test/index.html)
 - Screenshot of implemented Tests.<br>
 <p align="center" justify="center">
   <img src="image/Testing/TestSummary.png"/>
@@ -657,7 +657,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
 <br/>
 
 ###### Link to Test Coverage report
-[Test coverage](../htmlReport/index.html)
+[Test coverage](../htmlReports/coverage/index.html)
 
 - Screenshot of Tests coverage.
 <p align="center" justify="center">
@@ -669,7 +669,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
 <br/>
 
 ###### Link to Mutation Testing report
-[Mutation tests](../build/reports/pitest/index.html)
+[Mutation tests](../htmlReports/pitest/index.html)
 
 - Screenshot of mutation testing report.
 <p align="center" justify="center">

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>BallModel.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package Pong.model.game.elements;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Random;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public class BallModel extends AutoYMovableModel {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private int x_direction;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public BallModel(int x, int y, int width, int height){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        super(x, y, width, height);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Random random = new Random();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_10'/>
+10
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_10'>1</a>
+<span>
+1. &#60;init&#62; : negated conditional &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        x_direction = random.nextBoolean() ? 1 : -1;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public BallModel(int x, int y, int diameter) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        super(x, y, diameter, diameter);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Random random = new Random();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_16'/>
+16
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_16'>1</a>
+<span>
+1. &#60;init&#62; : negated conditional &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        x_direction = random.nextBoolean() ? 1 : -1;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public void setXDirection(int x_direction){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.x_direction = x_direction;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_22'/>
+22
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_22'>1</a>
+<span>
+1. getXDirection : replaced int return with 0 for Pong/model/game/elements/BallModel::getXDirection &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>    public int getXDirection(){return x_direction;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Position move(){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_25'/>
+25
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_25'>5</a>
+<span>
+1. move : Replaced integer multiplication with division &rarr; SURVIVED<br/>
+2. move : Replaced integer multiplication with division &rarr; SURVIVED<br/>
+3. move : Replaced integer addition with subtraction &rarr; KILLED<br/>
+4. move : replaced return value with null for Pong/model/game/elements/BallModel::move &rarr; KILLED<br/>
+5. move : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        return new Position(position.getX() + x_direction * speed, position.getY() + y_direction * speed);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1cee2e10_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1cee2e10_10'>10</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_10'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>none</span></span> negated conditional &rarr; SURVIVED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1cee2e10_16'>16</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_16'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>none</span></span> negated conditional &rarr; SURVIVED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1cee2e10_22'>22</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_22'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getXDirection<br/><b>Killed by : </b>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testBallConstructor()]</span></span> replaced int return with 0 for Pong/model/game/elements/BallModel::getXDirection &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1cee2e10_25'>25</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1cee2e10_25'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>move<br/><b>Killed by : </b>none</span></span> Replaced integer multiplication with division &rarr; SURVIVED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>move<br/><b>Killed by : </b>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testMove()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>move<br/><b>Killed by : </b>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testMove()]</span></span> replaced return value with null for Pong/model/game/elements/BallModel::move &rarr; KILLED</p> <p class='SURVIVED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>move<br/><b>Killed by : </b>none</span></span> Replaced integer multiplication with division &rarr; SURVIVED</p> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>move<br/><b>Killed by : </b>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testMove()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testMove()] (0 ms)</li><li>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testBallConstructor()] (0 ms)</li><li>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testGetDirection()] (0 ms)</li><li>Pong.controller.BallControllerJqwik.[engine:jqwik]/[class:Pong.controller.BallControllerJqwik]/[property:checkBallUpperCollisions2(Pong.model.game.elements.BallModel)] (37 ms)</li><li>Pong.controller.BallControllerJqwik.[engine:jqwik]/[class:Pong.controller.BallControllerJqwik]/[property:checkBallUpperCollisions1(Pong.model.game.elements.BallModel)] (41 ms)</li><li>Pong.controller.BallControllerJqwik.[engine:jqwik]/[class:Pong.controller.BallControllerJqwik]/[property:checkBallNoCollisions(Pong.model.game.elements.BallModel)] (47 ms)</li><li>Pong.controller.BallControllerJqwik.[engine:jqwik]/[class:Pong.controller.BallControllerJqwik]/[property:checkBallLowerCollisions2(Pong.model.game.elements.BallModel)] (77 ms)</li><li>Pong.controller.BallControllerJqwik.[engine:jqwik]/[class:Pong.controller.BallControllerJqwik]/[property:checkBallLowerCollisions1(Pong.model.game.elements.BallModel)] (126 ms)</li><li>Pong.model.creator.elements.BallCreatorTest.[engine:junit-jupiter]/[class:Pong.model.creator.elements.BallCreatorTest]/[method:createBallTest()] (0 ms)</li><li>Pong.model.command.menu.MediumGameCommandTest.[engine:junit-jupiter]/[class:Pong.model.command.menu.MediumGameCommandTest]/[method:executeTest()] (0 ms)</li><li>Pong.model.command.menu.ShortGameCommandTest.[engine:junit-jupiter]/[class:Pong.model.command.menu.ShortGameCommandTest]/[method:executeTest()] (1 ms)</li><li>Pong.model.command.menu.LongGameCommandTest.[engine:junit-jupiter]/[class:Pong.model.command.menu.LongGameCommandTest]/[method:executeTest()] (1 ms)</li><li>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:setHeightTest()] (0 ms)</li><li>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:setWidthTest()] (0 ms)</li><li>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:getHeightTest()] (0 ms)</li><li>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testSetGetSpeed()] (0 ms)</li><li>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testSetDirection()] (0 ms)</li><li>Pong.model.game.elements.BallModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.BallModelTest]/[method:testCollisionWithPaddle()] (3 ms)</li><li>Pong.model.game.elements.power.TeleportPowerModelTest.[engine:junit-jupiter]/[class:Pong.model.game.elements.power.TeleportPowerModelTest]/[method:applyPowerTest()] (0 ms)</li><li>Pong.view.game.CourtViewTest.[engine:junit-jupiter]/[class:Pong.view.game.CourtViewTest]/[method:drawElementsTest()] (0 ms)</li><li>Pong.view.game.CourtViewTest.[engine:junit-jupiter]/[class:Pong.view.game.CourtViewTest]/[method:drawPaddles()] (1 ms)</li><li>Pong.view.game.CourtViewTest.[engine:junit-jupiter]/[class:Pong.view.game.CourtViewTest]/[method:drawSpikes()] (0 ms)</li><li>Pong.view.game.CourtViewTest.[engine:junit-jupiter]/[class:Pong.view.game.CourtViewTest]/[method:drawBalls()] (1 ms)</li><li>Pong.view.game.CourtViewTest.[engine:junit-jupiter]/[class:Pong.view.game.CourtViewTest]/[method:drawPowerBoxes()] (1 ms)</li><li>Pong.controller.CollisionDetectorJqwik.[engine:jqwik]/[class:Pong.controller.CollisionDetectorJqwik]/[property:noPointOneTest(Pong.model.game.elements.Position)] (61 ms)</li><li>Pong.controller.CollisionDetectorJqwik.[engine:jqwik]/[class:Pong.controller.CollisionDetectorJqwik]/[property:pointTwoTest(Pong.model.game.elements.Position)] (76 ms)</li><li>Pong.controller.CollisionDetectorJqwik.[engine:jqwik]/[class:Pong.controller.CollisionDetectorJqwik]/[property:noPointTwoTest(Pong.model.game.elements.Position)] (80 ms)</li><li>Pong.controller.CollisionDetectorJqwik.[engine:jqwik]/[class:Pong.controller.CollisionDetectorJqwik]/[property:pointOneTest(Pong.model.game.elements.Position)] (83 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

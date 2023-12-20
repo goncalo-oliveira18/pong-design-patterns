@@ -32,10 +32,6 @@ public class SpykeControllerTest {
             gui=mock(GUI.class);
 
         }
-        @Test
-        public void executeTest(){
-            assertTrue(true);
-        }
 
         @Test
         public void moveSpikeTest(){
@@ -49,7 +45,7 @@ public class SpykeControllerTest {
             verifyNoMoreInteractions(spikemodel);
         }
         @Test
-        public void execute(){
+        public void executeTest(){
             SpikeController spikeControllerSpy = spy(spikeController);
             doNothing().when(spikeControllerSpy).move();
             spikeControllerSpy.execute(game,gui);

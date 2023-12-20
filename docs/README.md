@@ -27,7 +27,7 @@ In this exciting multiplayer game, the goal is to defeat your opponent by collec
 Along the game, different Power Boxes spawn randomly within the court, influencing the ball or the paddles. Each player gets a point once the opponent misses the ball. There's also a spike moving up and down in the middle of the court with the ability to destroy the ball when both collide.
 
 ### AUTHORS
-This project was developed by [Pedro Gonçalo Oliveira] (up202208345@fe.up.pt), [Tomás Silva] (up202005846@fe.up.pt) and [Tomás Vinhas] (up202208437@fe.up.pt) for LDTS 2023⁄24.
+This project was developed by [Pedro Gonçalo Oliveira] (up202208345@fe.up.pt) and [Tomás Vinhas] (up202208437@fe.up.pt) for LDTS 2023⁄24.
 
 ### HOW TO PLAY
 - `Q`: Close Game Window
@@ -135,7 +135,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
   <img src="image/UML/State.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 6. State UML diagram</i></b>
+  <b><i>Image 5. State UML diagram</i></b>
 </p>
 <br/>
 
@@ -178,7 +178,7 @@ The following figures show how the pattern’s roles were mapped to the applicat
   <img src="image/UML/MVC.png"/>
 </p>
 <p align="center">
-  <b><i>Image 7. MVC Diagram</i></b>
+  <b><i>Image 6. MVC Diagram</i></b>
 </p>
 <br/>
 
@@ -186,7 +186,7 @@ The following figures show how the pattern’s roles were mapped to the applicat
   <img src="image/UML/Model.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 8. Model classes UML Diagram</i></b>
+  <b><i>Image 7. Model classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -194,7 +194,7 @@ The following figures show how the pattern’s roles were mapped to the applicat
   <img src="image/UML/Controller.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 9. Controller classes UML Diagram</i></b>
+  <b><i>Image 8. Controller classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -202,7 +202,7 @@ The following figures show how the pattern’s roles were mapped to the applicat
   <img src="image/UML/View.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 10. View classes UML Diagram</i></b>
+  <b><i>Image 9. View classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -303,7 +303,7 @@ The following figures show how the pattern’s roles were mapped to the applicat
   <img src="image/UML/Composite.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 11. Composite Pattern Diagram</i></b>
+  <b><i>Image 10. Composite Pattern Diagram</i></b>
 </p>
 <br/>
 
@@ -347,7 +347,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
   <img src="image/UML/PowerStrategy.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 12. PowerStrategy classes UML Diagram</i></b>
+  <b><i>Image 11. PowerStrategy classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -397,7 +397,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
   <img src="image/UML/Observer.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 13. Observer Pattern classes UML Diagram</i></b>
+  <b><i>Image 12. Observer Pattern classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -450,7 +450,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
   <img src="image/UML/PaddleStrategy.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 14. PaddleStrategy classes UML Diagram</i></b>
+  <b><i>Image 13. PaddleStrategy classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -494,7 +494,7 @@ The following figure shows how the pattern’s roles were mapped to the applicat
 <img src="image/UML/Creator.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 15. Creator classes UML Diagram</i></b>
+  <b><i>Image 14. Creator classes UML Diagram</i></b>
 </p>
 <br/>
 The classes related to Abstract Factory can be found in the following files:
@@ -524,9 +524,6 @@ The use of the Factory Method Pattern in the current design allows the following
 
 - Separation of Concerns: The creation logic for each type of game element is encapsulated within its respective factory, promoting a clean separation of concerns.
 
->**Note**: At the moment, we are considering a change regarding the Abstract Factory classes: a CourtFactory, could possibly also create a CourtModel. The only problem is that, currently, RandomCourtFactory isn't a usual Factory Class, as it only adds PowerBoxes randomly throughout the game. In fact, it doesn't create the initial state of it.
-Not only that, but we are also studying the possibility of implementing Creator classes for View and Controller classes, in order to allow a separation of concerns, scalability and extensibility. It hasn't yet been implemented due to concerns regarding its complexity, which is a big liability, and a tight deadline.
-
 ------
 #### Command Design Pattern for Menus
 
@@ -547,10 +544,10 @@ The **Command Design Pattern** was chosen to address the issues related to the i
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
 <p align="center" justify="center">
-  <img src="image/UML/PaddleStrategy.drawio.png"/>
+  <img src="image/UML/MenuCommand.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 14. PaddleStrategy classes UML Diagram</i></b>
+  <b><i>Image 15. MenuCommand classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -603,10 +600,10 @@ The **Command Design Pattern** was chosen to address the inflexibility and enhan
 The following figure shows how the pattern’s roles were mapped to the application classes.
 
 <p align="center" justify="center">
-  <img src="image/UML/PaddleStrategy.drawio.png"/>
+  <img src="image/UML/InGameActionsCommand.drawio.png"/>
 </p>
 <p align="center">
-  <b><i>Image 14. PaddleStrategy classes UML Diagram</i></b>
+  <b><i>Image 16. In Game Actions Command classes UML Diagram</i></b>
 </p>
 <br/>
 
@@ -652,7 +649,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
   <img src="image/Testing/TestSummary.png"/>
 </p>
 <p align="center">
-  <b><i>Image 15. Tests implemented</i></b>
+  <b><i>Image 17. Tests implemented</i></b>
 </p>
 <br/>
 
@@ -664,7 +661,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
   <img src="image/Testing/TestCoverage.png"/>
 </p>
 <p align="center">
-  <b><i>Image 16. Tests coverage</i></b>
+  <b><i>Image 18. Tests coverage</i></b>
 </p>
 <br/>
 
@@ -676,7 +673,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
   <img src="image/Testing/Pitest.png"/>
 </p>
 <p align="center">
-  <b><i>Image 16. Mutation Testing</i></b>
+  <b><i>Image 19. Mutation Testing</i></b>
 </p>
 <br/>
 

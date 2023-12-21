@@ -36,7 +36,7 @@ This project was developed by [Pedro Gonçalo Oliveira] (up202208345@fe.up.pt), 
   
 <br>
 
-### MENUS
+### Menus
 
 <p align="center" justify="center">
   <img src="docs/image/Features/Menu.png"/>
@@ -69,16 +69,16 @@ This project was developed by [Pedro Gonçalo Oliveira] (up202208345@fe.up.pt), 
   <img src="docs/image/Features/WinnerMenu.png"/>
 </p>
 <p align="center">
-  <b><i>Image 3. Winner Menu</i></b>
+  <b><i>Image 4. Winner Menu</i></b>
 </p>
 <br/>
 
-### COURT
+### Court
 
 <p align="center" justify="center">
   <img src="docs/image/Features/Court.gif"/>
 </p>
 <p align="center">
-  <b><i>Image 4. Court's Display</i></b>
+  <b><i>Image 5. Court's Display</i></b>
 </p>
 <br>

@@ -3,6 +3,7 @@ package Pong.controller.game;
 import Pong.GUI.GUI;
 import Pong.Game;
 import Pong.controller.Controller;
+import Pong.model.Model;
 import Pong.model.command.Command;
 
 import java.awt.*;
@@ -10,7 +11,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class CmdControlled<T> extends Controller<T> implements CmdControlledInterface {
+public abstract class CmdControlled<T extends Model> extends Controller<T> implements CmdControlledInterface {
     List<Command> commandList;
     public CmdControlled(T model){
         super(model);

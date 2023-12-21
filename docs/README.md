@@ -18,6 +18,9 @@
     - [Command Design Pattern for Menus](#command-design-pattern-for-menus)
     - [Command Design Pattern for In_Game Actions](#command-design-pattern-for-in-game-actions)
 - [Code Smells](#code-smells)
+  - [Duplicate PowerBoxModel Classes](#duplicate-powerboxmodel-classes)
+  - [Repeated Code in Command-Controlled Classes](#repeated-code-in-command-controlled-classes)
+  - [Unnecessary Generic Template in ElementController Classes](#unnecessary-generic-template-in-elementcontroller-classes)
 - [Testing](#testing)
 
 
@@ -230,6 +233,7 @@ Controller classes:
 - [PowerBoxController](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/controller/game/elements/PowerBoxController.java)
 
 Model classes:
+- [Model](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/Model.java)
 - [MenuModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/menu/MenuModel.java)
 - [MainMenuModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/menu/MainMenuModel.java)
 - [InstructionModel](https://github.com/FEUP-LDTS-2023/project-l06gr02/blob/master/src/main/java/Pong/model/menu/InstructionModel.java)
@@ -638,12 +642,79 @@ However, its implementation also came with a liability:
 
 ## Code Smells
 
-We have fixed all the errors reported by error-prone. No other major code smells identified.
+We have fixed all the errors reported by error-prone. However, some code smells were identified.
+
+### Duplicate PowerBoxModel Classes
+
+**Problem Description**
+
+In the Pong game implementation, there exists a code smell related to the need for two distinct classes: PowerBoxPaddleModel and PowerBoxBallModel. This arises due to the specific nature of applying power to either a paddle or a ball. In fact, as each PowerBox has a PowerStrategy, knowing if a PowerBox should receive a Paddle or a Ball would defeat the purpose of the Strategy Design, hence the inability to merge the two. While the current design achieves its purpose, having separate classes for each type of PowerBox introduces duplication and may seem inelegant.
+
+**Possible Issues**
+
+- Duplication: Maintaining two nearly identical classes can lead to code duplication, making the codebase harder to manage.
+- Maintenance Challenges: Any changes or additions to the PowerBox logic may require modifications in both PowerBoxPaddleModel and PowerBoxBallModel, leading to potential errors.
+
+**Possible Solution Approach: Command Pattern** 
+In the context of the PowerBox dilemma, the Command Pattern could be employed to encapsulate the application of power, making it more flexible and extensible.
+
+**Steps for Implementation**
+
+- Command Interface: Create a PowerCommand interface with an execute method that accepts the element to apply power to.
+- Concrete Commands: Implement concrete commands such as PowerToPaddleCommand and PowerToBallCommand that implement the PowerCommand interface.
+- PowerBoxModel Refactoring: Refactor PowerBoxModel to accept a PowerCommand and execute it when needed.
+
+**Consequences**
+
+By applying the Command Pattern, the code smell associated with having distinct classes for PowerBoxPaddleModel and PowerBoxBallModel can be mitigated. This approach provides a cleaner and more extensible solution, reducing duplication and promoting better code maintainability.
+
+### Repeated Code in Command-Controlled Classes
+
+**Problem Description**
+
+In the Pong game implementation, there is a code smell related to the repetition of code in classes that receive in-game action commands (PlayController, ScoreboardController, BallController, and PowerBoxController). To address the need for a common interface (CmdControlledInterface), two abstract classes (CmdControlled and CmdControlledElement) were introduced. However, the code repetition remains a concern, and the current solution introduces unnecessary complexity.
+
+**Possible Issues**
+
+- Code Duplication: Repeating code in multiple classes increases the likelihood of errors and makes maintenance more challenging.
+-  Complex Hierarchy: The introduction of two abstract classes for sharing code may result in a more complex class hierarchy.
+
+**Possible Solution Approach: Composition over Inheritance**
+The composition over inheritance principle suggests that classes should achieve code reuse by composing behavior using interfaces or helper classes instead of relying on a complex hierarchy. This approach often leads to more flexible and maintainable code.
+
+**Steps for Implementation**
+
+- Extract Common Functionality: Identify the common functionality in the classes (PlayController, ScoreboardController, BallController, and PowerBoxController).
+- Create Helper Class or Interface: Create a separate helper class or interface to encapsulate the common functionality.
+- Use Composition: Have each class use an instance of the helper class or implement the interface to leverage the shared behavior.
+
+**Consequences**
+
+By applying the composition over inheritance principle, the code smell related to code repetition in classes that implement the CmdControlledInterface would be effectively addressed. This solution would simplify the class hierarchy, promoting cleaner code, and adhering to SOLID principles.
+
+### Unnecessary Generic Template in ElementController Classes
+
+**Problem Description**
+
+In the Pong game implementation, there is a code smell related to the unnecessary use of a generic template T in the ElementController classes (BallController, PowerBoxController, PaddleController, and SpikeController). These controllers are designed to control lists of element models within a CourtModel. However, due to the generic template requirement, they receive a CourtModel in their constructors, which adds unnecessary complexity.
+
+**Possible Issues**
+
+- Unnecessary Complexity: Requiring a generic template T (which extends Model) in ElementController classes, along with receiving a CourtModel, introduces unnecessary complexity.
+- Misalignment with Responsibility: The controllers' primary responsibility is to control lists of element models, and the use of a generic template might not align with this core functionality.
+
+**Possible Solution Approach: Simplify Controller Constructors**
+
+- Remove Generic Template: Since the controllers are designed to handle lists of specific element models, there is no need for a generic template T.
+- Directly Receive Lists: Instead of receiving a CourtModel, the controllers should directly receive lists of the respective element models.
+
+**Consequences**
+
+By simplifying the constructors of ElementController classes and removing the unnecessary generic template, the code becomes more straightforward and aligns better with the controllers' primary responsibilities. This solution adheres to the principle of keeping classes focused on their core functionality and reduces unnecessary complexity.
 
 ### TESTING
 
-###### Link to Test Summary report
-[Test summary](../htmlReports/tests/test/index.html)
+###### Link to Test Summary report [here](../htmlReports/tests/test/index.html)
 - Screenshot of implemented Tests.<br>
 <p align="center" justify="center">
   <img src="image/Testing/TestSummary.png"/>
@@ -653,8 +724,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
 </p>
 <br/>
 
-###### Link to Test Coverage report
-[Test coverage](../htmlReports/coverage/index.html)
+###### Link to Test Coverage report [here](../htmlReports/coverage/index.html)
 
 - Screenshot of Tests coverage.
 <p align="center" justify="center">
@@ -665,8 +735,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
 </p>
 <br/>
 
-###### Link to Mutation Testing report
-[Mutation tests](../htmlReports/pitest/index.html)
+###### Link to Mutation Testing report [here](../htmlReports/pitest/index.html)
 
 - Screenshot of mutation testing report.
 <p align="center" justify="center">

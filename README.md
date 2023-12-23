@@ -7,7 +7,7 @@ In this exciting multiplayer game, the goal is to defeat your opponent by collec
 Along the game, different Power Boxes spawn randomly within the court, influencing the ball or the paddles. Each player gets a point once the opponent misses the ball. There's also a spike moving up and down in the middle of the court with the ability to destroy the ball when both collide.
 
 ### AUTHORS
-This project was developed by [Pedro Gonçalo Oliveira] (up202208345@fe.up.pt), [Tomás Silva] (up202005846@fe.up.pt) and [Tomás Vinhas] (up202208437@fe.up.pt) for LDTS 2023⁄24.
+This project was developed by [Pedro Gonçalo Oliveira] (up202208345@fe.up.pt) and [Tomás Vinhas] (up202208437@fe.up.pt) for LDTS 2023⁄24.
 
 >For a more detailed version of this description click [here](./docs/README.md).
 ### HOW TO PLAY
